@@ -7,10 +7,17 @@ Components are created on first use and then reused, so building the container i
 
 from __future__ import annotations
 
+import logging
+import sys
+from datetime import timedelta
 from functools import cached_property
+from pathlib import Path
+
+from mcp import StdioServerParameters
 
 from hiresense.brief_parsing import BriefParseTask, RuleBasedBriefParser
 from hiresense.clock import Clock, SystemClock
+from hiresense.data_loading import ProfileLoader
 from hiresense.evidence_scoring import (
     EvidenceLexicon,
     EvidenceMatcher,
@@ -29,8 +36,10 @@ from hiresense.llm import (
 )
 from hiresense.models import RunLimits
 from hiresense.profile_normalization import CityNormalizer, DataQualityChecker, ProfileNormalizer
+from hiresense.profile_tools import ProfileCatalog, ProfileTools
 from hiresense.ranking import EvidenceReranker, RelevanceModel, create_relevance_model
 from hiresense.retrieval import (
+    ProfileSearchIndex,
     QueryExpander,
     SearchTokenizer,
     SkillVocabulary,
@@ -41,13 +50,17 @@ from hiresense.safety import InjectionDetector
 from hiresense.second_opinion import SecondOpinionTask
 from hiresense.settings import LLMMode, LLMProvider, Settings
 from hiresense.storage import (
+    ApprovalRepository,
     AssessmentRepository,
     Database,
     RequirementRepository,
     RunRepository,
+    ShortlistRepository,
     TraceStepRepository,
 )
 from hiresense.tracing import TracePayloadCleaner, TraceRecorder
+
+logger = logging.getLogger(__name__)
 
 
 class Container:
@@ -98,6 +111,19 @@ class Container:
         return ProfileNormalizer(
             self.city_normalizer, DataQualityChecker(), self.settings.as_of_date
         )
+
+    @cached_property
+    def profile_catalog(self) -> ProfileCatalog:
+        """Every profile, loaded, normalised and indexed for search."""
+        path = self.settings.data_dir / "profiles.json"
+        loaded = ProfileLoader().load_file(path)
+        if loaded.issues:
+            logger.info("%s: %d load issues (fields ignored or dropped)", path, len(loaded.issues))
+        profiles = [self.profile_normalizer.normalize(profile) for profile in loaded.profiles]
+        index = ProfileSearchIndex(
+            self.tokenizer, self.embedder, self.settings.vector_index, self.query_expander
+        )
+        return ProfileCatalog(profiles, index)
 
     # --- evidence scoring ---
 
@@ -163,6 +189,15 @@ class Container:
     @cached_property
     def assessment_repository(self) -> AssessmentRepository:
         return AssessmentRepository(self.database, self.clock)
+
+    @cached_property
+    def approval_repository(self) -> ApprovalRepository:
+        lifetime = timedelta(hours=self.settings.approval_token_hours)
+        return ApprovalRepository(self.database, self.clock, lifetime)
+
+    @cached_property
+    def shortlist_repository(self) -> ShortlistRepository:
+        return ShortlistRepository(self.database, self.approval_repository, self.clock)
 
     @cached_property
     def trace_step_repository(self) -> TraceStepRepository:
@@ -233,3 +268,41 @@ class Container:
     @cached_property
     def second_opinion_task(self) -> SecondOpinionTask:
         return SecondOpinionTask(self.injection_detector)
+
+    # --- profile tools (MCP) ---
+
+    @cached_property
+    def profile_tools(self) -> ProfileTools:
+        return ProfileTools(
+            self.profile_catalog,
+            self.shortlist_repository,
+            self.city_normalizer,
+            self.tokenizer,
+            self.injection_detector,
+        )
+
+    @cached_property
+    def mcp_server_parameters(self) -> StdioServerParameters:
+        """How the agent starts the profile server: a separate process, over stdio.
+
+        The server gets this process's data, storage and model settings explicitly, so both
+        sides use the same database. It never calls the LLM, so it runs in mock mode and
+        needs no API key.
+        """
+        settings = self.settings
+        return StdioServerParameters(
+            command=sys.executable,
+            args=["-m", "hiresense.mcp_server"],
+            cwd=str(Path.cwd()),
+            env={
+                "LLM_MODE": "mock",
+                "DATABASE_PATH": str(settings.database_path.resolve()),
+                "DATA_DIR": str(settings.data_dir.resolve()),
+                "CONFIG_DIR": str(settings.config_dir.resolve()),
+                "MODEL_CACHE_DIR": str(settings.model_cache_dir.resolve()),
+                "EMBEDDING_MODEL": settings.embedding_model,
+                "VECTOR_INDEX": settings.vector_index.value,
+                "AS_OF_DATE": str(settings.as_of_date),
+                "APPROVAL_TOKEN_HOURS": str(settings.approval_token_hours),
+            },
+        )

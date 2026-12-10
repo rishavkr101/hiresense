@@ -443,3 +443,67 @@ reading, and marks B2 blocking.
 **Why.** A requirement that can't be traced to the brief is one the agent made up, and a
 made-up must-have silently excludes good candidates. The quote makes every requirement
 checkable by the recruiter.
+
+---
+
+## D23. MCP is the only door to candidate data
+
+**Decision.** Three tools on an MCP server built with the official Python SDK (2.x,
+`MCPServer`): `search_profiles`, `read_profile` and `save_shortlist`. The agent reaches them
+through `ProfileToolsClient`, which in the real system starts the server as a separate
+process over stdio; tests connect the same server in-process. The tool logic lives in
+`profile_tools/` as plain Python, and the server is a thin layer over it. An independent
+client (`tools/mcp_client_demo.py`) uses only the SDK and plain dictionaries.
+
+- **Search returns summaries, never profiles:** id, title, city, years and the best-matching
+  sentence (a description or summary before a bare title; never a line flagged as an
+  instruction). Filters (cities, remote, min/max years) drop only **known** mismatches. A
+  candidate whose city isn't recognised, who works remotely with no city, or whose years
+  are unknown or contradicted is kept, with a note saying what couldn't be checked: the
+  same rule as the evidence scorer, "unknown never excludes". Profiles too thin for search
+  to find are listed separately, so the agent can send them to provisional review.
+- **Read returns the profile unchanged,** plus data-quality notes and the lines that look
+  like instructions. Unchanged, so evidence quotes stay exact substrings; flagged, so every
+  LLM prompt can leave those lines out. The trace records what was noticed about a profile,
+  never its text.
+
+**Why.** With one door, the save rule below can't be bypassed by any caller, and an
+independent client can use exactly what the agent uses.
+
+**At scale.** Search here ranks all 250 profiles, then screens; at 10M profiles the
+filters would run inside the search engine (Elasticsearch/OpenSearch filters, with
+geocoded locations) before ranking.
+
+---
+
+## D24. Saving needs the recruiter's token, checked inside the server
+
+**Decision.** When the recruiter approves a shortlist, a random token is issued
+(`ApprovalRepository.approve_shortlist`) and only its SHA-256 hash is stored, with a
+fingerprint of the exact shortlist approved. `save_shortlist` redeems the token and saves
+in one transaction, and is refused if the token is missing, unknown, for another run,
+already used, expired (24 hours by default), or if the shortlist differs in any way from
+the one approved, down to a rationale. A refusal spends nothing; a shortlist has at most
+5 members and names each candidate once. Schema version 2 adds the columns (the first
+migration: an existing database upgrades on open).
+
+**Why.** "Never save without approval" written in a prompt is a request; written here it
+is a guarantee. The fingerprint closes the gap where an agent (or a bug) changes the
+shortlist after the recruiter has seen it. A stolen copy of the database can't approve
+anything, because it holds only hashes.
+
+---
+
+## D25. Tool calls: timeout, three tries, then the run carries on
+
+**Decision.** Each call has a timeout (30 s) and up to 3 attempts with growing waits
+(0.5 s, then 1 s). A deliberate refusal is never retried: the server tags it
+(`[refused]`, `[not_found]`, `[invalid_input]`) and the client raises
+`ToolCallRejectedError`. Anything else (a timeout, a server crash, a dropped connection)
+is retried; if every attempt fails, `ToolCallFailedError` is raised. Either way the call
+is one trace step with its attempts and errors, and the agent decides what to do next: a
+failed tool call never ends a run by itself (design test 23).
+
+**Why.** Retrying a refusal wastes time and returns the same answer; not retrying a
+passing failure gives up too early. Tags make the difference explicit instead of guessing
+from error text.

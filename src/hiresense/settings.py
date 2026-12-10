@@ -72,6 +72,11 @@ class Settings(BaseSettings):
 
     # --- Storage and files ---
     database_path: Path = Path(".data/hiresense.db")
+    approval_token_hours: PositiveFloat = 24.0  # a recruiter's approval token expires after this
+
+    # --- MCP tool calls (the agent's client) ---
+    mcp_call_timeout_seconds: PositiveFloat = 30.0
+    mcp_call_attempts: int = Field(default=3, ge=1, le=10)  # a failed call is tried again
     data_dir: Path = Path("data")
     config_dir: Path = Path("config")
 

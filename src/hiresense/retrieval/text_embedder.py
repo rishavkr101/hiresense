@@ -15,7 +15,7 @@ import hashlib
 import logging
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Protocol
+from typing import Final, Protocol
 
 import numpy as np
 import numpy.typing as npt
@@ -84,6 +84,9 @@ class HashingEmbedder:
         return _normalise(vectors)
 
 
+HASHING_EMBEDDER: Final = "hashing"  # EMBEDDING_MODEL value that selects the fallback
+
+
 def create_embedder(
     model_name: str, cache_dir: Path, tokenizer: SearchTokenizer, *, allow_fallback: bool = True
 ) -> TextEmbedder:
@@ -92,6 +95,8 @@ def create_embedder(
     The fallback is logged loudly and visible in ``embedder.name``, because results from it
     are keyword-like and must not be mistaken for semantic search.
     """
+    if model_name == HASHING_EMBEDDER:  # chosen on purpose: no download (tests, quick demos)
+        return HashingEmbedder(tokenizer)
     try:
         return FastEmbedEmbedder(model_name, cache_dir)
     except Exception as error:  # download or runtime failure: any cause means "unavailable"

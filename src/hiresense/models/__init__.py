@@ -21,10 +21,17 @@ from hiresense.models.requirement_assessment import (
     Verdict,
 )
 from hiresense.models.shortlist_run import RunLimits, RunStatus, RunUsage, ShortlistRun
+from hiresense.models.shortlist_submission import (
+    MAX_SHORTLIST_MEMBERS,
+    SavedShortlist,
+    ShortlistMember,
+    ShortlistSubmission,
+)
 from hiresense.models.trace_step import LLMCallUsage, StepAction, TraceStep
 from hiresense.models.year_month import YearMonth
 
 __all__ = [
+    "MAX_SHORTLIST_MEMBERS",
     "AssessmentFlag",
     "AssessmentRecord",
     "CandidateProfile",
@@ -43,7 +50,10 @@ __all__ = [
     "RunLimits",
     "RunStatus",
     "RunUsage",
+    "SavedShortlist",
+    "ShortlistMember",
     "ShortlistRun",
+    "ShortlistSubmission",
     "StepAction",
     "TraceStep",
     "Verdict",

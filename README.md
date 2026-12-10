@@ -6,7 +6,8 @@ judges each must-have against evidence quoted from the profile, and recommends a
 
 > Work in progress: being built in phases. Done so far: project setup, dataset, answer key,
 > retrieval, evidence scorer, cross-encoder reranker, storage and run trace, LLM gateway
-> (brief parsing and second opinion).
+> (brief parsing and second opinion), MCP server with an approval-gated save, and an
+> independent MCP client.
 
 ## Setup (no credentials needed)
 
@@ -26,6 +27,7 @@ Two small local models run on CPU with no API key: an embedding model for semant
 ~80 MB). Both are downloaded once into `.cache/models` on first use. If one can't be
 downloaded, the system falls back (a built-in offline embedder; retrieval order instead of
 reranking) and logs it. Tests never download them.
+
 LLM modes (`LLM_MODE`):
 
 | Mode | What happens | Needs |
@@ -38,6 +40,22 @@ To go live, copy `.env.example` to `.env` and set `LLM_MODE=live` and `LLM_API_K
 provider is switchable: `LLM_PROVIDER=anthropic` (default) or `openai_compatible` with
 `LLM_BASE_URL` (Groq, OpenAI...). Every model used must have a price in
 `config/prices.yaml`.
+
+## MCP server and an independent client
+
+Candidate data is reached only through three MCP tools: `search_profiles`, `read_profile`
+and `save_shortlist`. Saving is refused unless it carries the recruiter's approval token
+for exactly that shortlist; the check is inside the server.
+
+```bash
+uv run python -m hiresense.mcp_server              # serve the tools over stdio
+uv run python -m tools.mcp_client_demo             # independent client: list, search, read,
+                                                   # and the approval gate in action
+uv run python -m tools.mcp_client_demo --hashing   # the same, without the embedding model
+```
+
+Any MCP client can launch the server with the command `uv run python -m hiresense.mcp_server`
+from the repository folder.
 
 ## Development checks
 
@@ -71,7 +89,10 @@ src/hiresense/
                             budget check, fallback
   brief_parsing/            brief -> requirements (LLM task, and a rule-based parser as fallback)
   second_opinion/           the LLM's check of "not found" must-haves (can only raise a verdict)
-  storage/                  SQLite: runs, requirements, verdict history (the only code with SQL)
+  profile_tools/            search, read, save: the only operations on candidate data
+  mcp_server/               those three as MCP tools (python -m hiresense.mcp_server, stdio)
+  mcp_client/               the agent's MCP client: timeout, retries, one trace step per call
+  storage/                  SQLite: runs, requirements, verdicts, approvals, shortlists (only SQL)
   tracing/                  recording each agent step (tokens, cost, latency), JSONL export
   safety/                   detecting instructions hidden in profile text
   evaluation/               the answer key's models and checks, ranking metrics

@@ -21,6 +21,7 @@ from hiresense.retrieval.keyword_index import KeywordIndex, ScoredProfile
 from hiresense.retrieval.query_expansion import QueryExpander
 from hiresense.retrieval.skill_vocabulary import RequirementTerms, SkillVocabulary
 from hiresense.retrieval.text_embedder import (
+    HASHING_EMBEDDER,
     FastEmbedEmbedder,
     HashingEmbedder,
     TextEmbedder,
@@ -35,6 +36,7 @@ from hiresense.retrieval.vector_index import (
 )
 
 __all__ = [
+    "HASHING_EMBEDDER",
     "EvidenceUnit",
     "FastEmbedEmbedder",
     "FlatVectorIndex",
