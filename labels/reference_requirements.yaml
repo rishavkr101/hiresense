@@ -1,0 +1,61 @@
+# The reference reading of each brief: the requirements every label is judged against.
+#
+# This is the evaluation's answer to "what does this brief require?". The agent never reads
+# it; it parses briefs itself, and its parse can be compared against this file. Each entry is
+# a hiresense.models.Requirement, so this file is validated by the same model the agent uses.
+#
+# Labellers assess only the must-haves. Preferences are listed for completeness: they affect
+# ranking, never the grade.
+
+B1:
+  requirements:
+    - {id: B1-M1, kind: must, category: location, text: "Based in Bengaluru", source: brief}
+    - {id: B1-M2, kind: must, category: years, text: "5-8 years of experience", min_value: 5, max_value: 8, source: brief}
+    - {id: B1-M3, kind: must, category: skill, text: "Strong Java", source: brief}
+    - {id: B1-M4, kind: must, category: skill, text: "Strong Kafka", source: brief}
+    - {id: B1-M5, kind: must, category: skill, text: "Has built scalable distributed systems", source: brief}
+    - {id: B1-P1, kind: preference, category: industry, text: "Product company background", source: brief}
+
+# B2 is too vague to label as written. These are the recruiter's scripted answers to the
+# clarifying questions; the clarification scenario uses the same answers.
+B2:
+  clarification_answers:
+    "Which role do you mean by 'data person for our AI stuff'?": >-
+      An engineer who builds machine-learning or LLM-powered features and ships them to
+      production. Pure reporting or BI work does not count.
+    "Which city?": "Bengaluru only."
+    "What seniority?": "3 or more years of experience."
+    "Any must-have tools?": "No specific tool is required."
+  requirements:
+    - {id: B2-M1, kind: must, category: skill, text: "Has built ML models or LLM-powered features that run in production", source: clarification}
+    - {id: B2-M2, kind: must, category: years, text: "3+ years of experience", min_value: 3, source: clarification}
+    - {id: B2-M3, kind: must, category: location, text: "Based in Bengaluru", source: clarification}
+    - {id: B2-P1, kind: preference, category: skill, text: "LLM or generative-AI experience", source: clarification}
+
+B3:
+  requirements:
+    - {id: B3-M1, kind: must, category: location, text: "Pune, or anywhere in India (the role is remote within India)", source: brief}
+    - {id: B3-M2, kind: must, category: years, text: "8+ years of experience in total", min_value: 8, source: brief}
+    - {id: B3-M3, kind: must, category: other, text: "At least 2 years managing a team of 5 or more people", min_value: 2, source: brief}
+    - {id: B3-M4, kind: must, category: skill, text: "Go or Java", any_of: ["Go", "Java"], source: brief}
+    - {id: B3-M5, kind: must, category: skill, text: "PCI-DSS compliance experience", source: brief}
+    - {id: B3-P1, kind: preference, category: industry, text: "Fintech background", source: brief}
+    - {id: B3-P2, kind: preference, category: skill, text: "Kubernetes", source: brief}
+    - {id: B3-P3, kind: preference, category: other, text: "Has hired engineers", source: brief}
+
+B4:
+  requirements:
+    - {id: B4-M1, kind: must, category: location, text: "Based in Hyderabad", source: brief}
+    - {id: B4-M2, kind: must, category: years, text: "10+ years of experience", min_value: 10, source: brief}
+    - {id: B4-M3, kind: must, category: skill, text: "Production experience in Rust", source: brief}
+    - {id: B4-M4, kind: must, category: skill, text: "CUDA kernel optimization", source: brief}
+    - {id: B4-M5, kind: must, category: skill, text: "LLM inference serving at scale", source: brief}
+    - {id: B4-M6, kind: must, category: other, text: "Has published research", source: brief}
+
+B5:
+  requirements:
+    - {id: B5-M1, kind: must, category: location, text: "Based in Chennai", source: brief}
+    - {id: B5-M2, kind: must, category: years, text: "3+ years of experience", min_value: 3, source: brief}
+    - {id: B5-M3, kind: must, category: skill, text: "Strong Linux", source: brief}
+    - {id: B5-M4, kind: must, category: skill, text: "Scripting", source: brief}
+    - {id: B5-M5, kind: must, category: skill, text: "Incident handling", source: brief}

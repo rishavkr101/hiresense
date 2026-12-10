@@ -1,0 +1,9 @@
+# Words that make a profile *look* relevant to a brief. Used only to pick realistic
+# lookalike profiles for labelling (hard negatives), so "not qualified" labels are not
+# trivially easy. Matching is case-insensitive on whole words.
+
+B1: [java, kafka, spring, microservices, distributed, backend, streaming, event-driven, jvm]
+B2: [machine learning, ml, ai, llm, data, python, model, models, nlp, analytics, genai]
+B3: [manager, management, payments, pci, fintech, go, golang, java, team, hiring, hired]
+B4: [rust, cuda, gpu, inference, llm, ml, research, kernel, kernels, c++, triton]
+B5: [linux, sre, devops, on-call, incident, incidents, bash, shell, scripting, ansible, kubernetes]
