@@ -25,10 +25,11 @@ class Strategy(StrEnum):
     STRICT = "S0_strict"  # the must-have terms as written, with the city and years filters
     EXPANDED_TERMS = "S1_expand_terms"  # plus true synonyms (Kafka: Apache Kafka, Confluent)
     MEANING = "S2_meaning"  # what each must-have means, plus related skills, hybrid search
-    RELAXED = "S3_relaxed"  # no city or years filter: skill first, those are checked after
 
 
-LADDER: Final = (Strategy.STRICT, Strategy.EXPANDED_TERMS, Strategy.MEANING, Strategy.RELAXED)
+# No rung drops the city or years filter: the filters read location and years exactly as the
+# scorer does, so a looser search would only read people the scorer then excludes (D27).
+LADDER: Final = (Strategy.STRICT, Strategy.EXPANDED_TERMS, Strategy.MEANING)
 
 
 class SearchPlan(BaseModel):
@@ -42,7 +43,6 @@ class SearchPlan(BaseModel):
     expand_terms: bool = False
     filters: SearchFilters = SearchFilters()
     added_terms: tuple[str, ...] = ()  # what this strategy added to the query
-    relaxed: tuple[str, ...] = ()  # what this strategy stopped filtering on
 
 
 class RoundObservation(BaseModel):

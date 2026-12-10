@@ -2,7 +2,7 @@
 
 Stopping, in this order:
 1. enough: at least ``target_qualified`` candidates meet every must-have;
-2. stalled: two broad searches in a row (meaning or relaxed) found almost nothing usable.
+2. stalled: two meaning searches in a row found almost nothing usable.
    Counted are new candidates not excluded by a failed must-have, as a share of the page:
    hybrid search always returns a full page, so new ids alone never dwindle. Keyword
    searches coming back short is not a stall: on a hard brief it is the expected signal to
@@ -42,7 +42,7 @@ class NextStep:
     reason: str
 
 
-_BROAD_STRATEGIES = frozenset({Strategy.MEANING, Strategy.RELAXED})
+_BROAD_STRATEGIES = frozenset({Strategy.MEANING})
 
 
 class StoppingRules:
@@ -125,6 +125,5 @@ def _why_change(last: RoundObservation, following: Strategy) -> str:
     purpose = {
         Strategy.EXPANDED_TERMS: "adding synonyms",
         Strategy.MEANING: "searching by meaning, with related skills",
-        Strategy.RELAXED: "dropping the city and years filters; they are checked afterwards",
     }.get(following, "trying the next strategy")
     return f"{found}; {purpose}"

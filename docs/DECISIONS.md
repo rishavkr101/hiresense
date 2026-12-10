@@ -525,36 +525,45 @@ decision visible in the trace and each piece testable on its own.
 
 ---
 
-## D27. A fixed strategy ladder, chosen by rules for now
+## D27. A strategy ladder of three rungs, chosen by rules for now
 
-**Decision.** Four strategies, each a little broader than the last:
+**Decision.** Three strategies, each a little broader than the last:
 
 | Strategy | Search | Filters |
 |---|---|---|
 | S0 strict | keyword, the must-haves as written | city, years |
 | S1 expand terms | keyword plus synonyms from the vocabulary | city, years |
 | S2 meaning | hybrid; the must-have definitions plus related skills (C++ for Rust) | city, years |
-| S3 relaxed | as S2 | none: city and years are checked afterwards, never assumed |
 
 A rule-based planner keeps a strategy while it returns full, useful pages (next page) and
-moves one rung up when a round is thin. Every change is a `revise_strategy` trace step with
-the observation that triggered it. An LLM planner comes in P8b, choosing between the same
-rungs; the rules stay as its fallback.
+moves one rung up when a round is thin. The path depends on what each search returned, so
+briefs take different paths (B1 stops after S0; B4 climbs to S2). Every change is a
+`revise_strategy` trace step with the observation that triggered it. An LLM planner comes
+in P8b, choosing among the same moves; the rules stay as its fallback.
+
+The filters read location and years exactly as the evidence scorer does: anyone whose city
+or years are unknown passes, and "Pune or remote India" means anywhere in the country, so
+no city filter at all. A fourth rung that dropped the filters was removed: measured on all
+five briefs, it changed no shortlist and no provisional list and only added profile reads
+(B2: 36 reads with it, 21 without). It had looked useful on B3 only because the filter was
+stricter than the scorer and hid a grade-3 fit in Hyderabad; that filter is fixed.
 
 **Why.** A ladder makes "change strategy" concrete, cheap to test (design test 8) and easy
 to explain to a recruiter. Related skills only widen *who is read*; the scorer still marks
-an adjacent skill "not met", so relaxing a search never relaxes a verdict.
+an adjacent skill "not met", so a broader search never relaxes a verdict. Relaxing what the
+role requires is a different act: it belongs to the recruiter, as a proposed change to a
+must-have that needs their approval (P8b), not to an automatic rung.
 
 ---
 
 ## D28. Stopping: rounds drive the loop, steps are a ceiling
 
 **Decision.** The search stops at the first of: 5 candidates meet every must-have; two
-*broad* searches (S2, S3) in a row find under 10% new usable candidates (stalled); 6
-search rounds (`MAX_ROUNDS`); the ladder is exhausted. `MAX_STEPS=150` counts every trace
-step, each profile read included, and only guards against a runaway; token and cost caps
-stay. A limit reached while searching stops the search, and the candidates found so far
-still become a draft, marked partial with the reason.
+meaning searches (S2) in a row find under 10% new usable candidates (stalled); 6 search
+rounds (`MAX_ROUNDS`); the ladder is exhausted. `MAX_STEPS=150` counts every trace step,
+each profile read included, and only guards against a runaway; token and cost caps stay. A
+limit reached while searching stops the search, and the candidates found so far still
+become a draft, marked partial with the reason.
 
 **Why.** A search reads up to 15 profiles, each a trace step, so a 12-step cap ended every
 run after one search. "Stalled" counts usable candidates, because hybrid search always

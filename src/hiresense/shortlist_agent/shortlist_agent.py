@@ -214,7 +214,6 @@ class ShortlistAgent:
                 "query": plan.query,
                 "mode": plan.mode.value,
                 "added_terms": list(plan.added_terms),
-                "relaxed": list(plan.relaxed),
             },
         )
         update = {"strategy_index": LADDER.index(step.strategy), "pending_search": plan}

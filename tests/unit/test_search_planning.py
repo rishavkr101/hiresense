@@ -10,6 +10,7 @@ from hiresense.models import Requirement
 from hiresense.profile_normalization import CityNormalizer
 from hiresense.retrieval import SearchMode, SearchTokenizer, SkillVocabulary
 from hiresense.shortlist_agent import (
+    LADDER,
     AgentMemory,
     NextStepKind,
     RoundObservation,
@@ -91,12 +92,28 @@ def test_meaning_search_uses_definitions_and_related_skills() -> None:
     assert plan.filters.cities == ("Hyderabad",)
 
 
-def test_relaxed_drops_the_filters_and_says_so() -> None:
-    plan = STRATEGIES.plan(Strategy.RELAXED, B4)
+def test_no_rung_drops_the_city_or_years_filter() -> None:
+    assert Strategy.MEANING is LADDER[-1]
+    for strategy in LADDER:
+        plan = STRATEGIES.plan(strategy, B4)
+        assert (plan.filters.cities, plan.filters.min_years) == (("Hyderabad",), 10)
+
+
+def test_city_or_remote_in_the_country_does_not_filter_on_city() -> None:
+    """The scorer accepts any city in the country for "Pune or remote India"; a Pune-only
+    filter would hide people it accepts (a grade-3 fit in Hyderabad was hidden this way)."""
+    b3 = (_requirement("M1", "location", "Pune or remote (India)"), *B4[2:])
+
+    plan = STRATEGIES.plan(Strategy.STRICT, b3)
 
     assert plan.filters.cities == ()
-    assert plan.filters.min_years is None
-    assert plan.relaxed == ("city filter (Hyderabad)", "years filter")
+    assert not plan.filters.include_remote
+
+
+def test_one_city_still_filters_on_that_city() -> None:
+    plan = STRATEGIES.plan(Strategy.STRICT, B4)
+
+    assert plan.filters.cities == ("Hyderabad",)
 
 
 # --- stopping ---
@@ -109,11 +126,11 @@ def test_enough_qualified_candidates_stop_the_search() -> None:
     assert not decision.partial
 
 
-def test_two_broad_searches_that_find_nothing_usable_stop_the_search() -> None:
+def test_two_meaning_searches_that_find_nothing_usable_stop_the_search() -> None:
     """Design test 10: stop on stall."""
     memory = _memory(
         _observation(Strategy.MEANING, hits=10, viable=0, qualified=1),
-        _observation(Strategy.RELAXED, hits=10, viable=0, qualified=1, round_number=2),
+        _observation(Strategy.MEANING, hits=10, viable=0, qualified=1, round_number=2),
     )
 
     decision = RULES.check(memory)
@@ -166,7 +183,6 @@ def test_a_productive_page_is_followed_by_the_next_page_of_the_same_strategy() -
     [
         (Strategy.STRICT, Strategy.EXPANDED_TERMS),
         (Strategy.EXPANDED_TERMS, Strategy.MEANING),
-        (Strategy.MEANING, Strategy.RELAXED),
     ],
 )
 def test_a_thin_round_moves_one_rung_up(last: Strategy, following: Strategy) -> None:
@@ -176,6 +192,6 @@ def test_a_thin_round_moves_one_rung_up(last: Strategy, following: Strategy) -> 
 
 
 def test_after_the_last_rung_the_planner_finishes() -> None:
-    step = PLANNER.next_step(_memory(_observation(Strategy.RELAXED, hits=3, viable=1)))
+    step = PLANNER.next_step(_memory(_observation(Strategy.MEANING, hits=3, viable=1)))
 
     assert step.kind is NextStepKind.FINISH

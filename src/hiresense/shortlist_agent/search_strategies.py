@@ -8,9 +8,10 @@ changes:
 - S2 meaning: hybrid search on what each must-have means (its definition), plus related
   skills (C++ for Rust). Evidence of a related skill alone is still "not met", flagged
   "adjacent": these terms only help find people who are worth reading.
-- S3 relaxed: no city or years filter. The filters can only drop people whose city or years
-  are known not to fit, but a strict search may have missed people a looser one finds; the
-  evidence scorer still checks city and years for everyone it reads.
+
+Every rung keeps the city and years filters. They screen out only people whose city or years
+are known not to fit, read the same way the evidence scorer reads them; anyone unknown passes
+and is checked by the scorer.
 """
 
 from __future__ import annotations
@@ -54,21 +55,13 @@ class SearchStrategies:
             )
         meanings = [r.meaning for r in searched]
         related = self._related_skills(searched)
-        if strategy is Strategy.MEANING:
-            return SearchPlan(
-                strategy=strategy,
-                query=_join([*meanings, *related]),
-                mode=SearchMode.HYBRID,
-                expand_terms=True,
-                filters=filters,
-                added_terms=(*(r.meaning for r in searched if r.definition), *related),
-            )
         return SearchPlan(
             strategy=strategy,
             query=_join([*meanings, *related]),
             mode=SearchMode.HYBRID,
             expand_terms=True,
-            relaxed=_filter_names(filters),
+            filters=filters,
+            added_terms=(*(r.meaning for r in searched if r.definition), *related),
         )
 
     def _filters(self, must_haves: Sequence[Requirement]) -> SearchFilters:
@@ -82,9 +75,13 @@ class SearchStrategies:
                 include_remote = include_remote or self._cities.mentions_remote(requirement.text)
             elif requirement.category is RequirementCategory.YEARS:
                 min_years, max_years = requirement.min_value, requirement.max_value
+        if include_remote:
+            # "Pune or remote India" means anywhere in the country, which is how the scorer
+            # reads it too: a city filter here would hide people the scorer would accept.
+            cities = []
         return SearchFilters(
             cities=tuple(dict.fromkeys(cities)),
-            include_remote=include_remote and bool(cities),
+            include_remote=False,
             min_years=min_years,
             max_years=max_years,
         )
@@ -121,12 +118,3 @@ def _join(parts: Iterable[str]) -> str:
 def _without_repeats(terms: Sequence[str], requirements: Sequence[Requirement]) -> tuple[str, ...]:
     already = " ".join(r.text.lower() for r in requirements)
     return tuple(t for t in dict.fromkeys(terms) if t and t.lower() not in already)
-
-
-def _filter_names(filters: SearchFilters) -> tuple[str, ...]:
-    names: list[str] = []
-    if filters.cities:
-        names.append(f"city filter ({', '.join(filters.cities)})")
-    if filters.min_years is not None or filters.max_years is not None:
-        names.append("years filter")
-    return tuple(names)
