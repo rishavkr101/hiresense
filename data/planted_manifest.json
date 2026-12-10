@@ -2,18 +2,31 @@
   "purpose": "Generation record for analysis only. The agent and the labelling pass never read this file.",
   "generator": "tools/dataset_generation/build_dataset.py",
   "seed": 2026,
+  "revision": 2,
+  "revision_2_slots": {
+    "P0006": "b5-paraphrase-incident",
+    "P0021": "b1-paraphrase-distributed",
+    "P0028": "b2-paraphrase-llm-feature",
+    "P0101": "b5-paraphrase-linux",
+    "P0116": "b3-paraphrase-management",
+    "P0131": "b5-paraphrase-trap-incident",
+    "P0185": "b4-paraphrase-research",
+    "P0189": "b1-paraphrase-trap-distributed",
+    "P0227": "b5-paraphrase-scripting",
+    "P0230": "b2-paraphrase-trap-reporting"
+  },
   "as_of": "2026-12",
   "profile_count": 250,
-  "planted_count": 80,
-  "background_count": 170,
+  "planted_count": 90,
+  "background_count": 160,
   "planted_by_role": {
     "clarification_dependent": 9,
     "data_quality": 10,
-    "hidden_fit": 11,
+    "hidden_fit": 18,
     "near_miss": 16,
     "provisional": 12,
     "strong_fit": 12,
-    "trap": 10
+    "trap": 13
   },
   "planted": [
     {
@@ -79,6 +92,24 @@
       "role": "near_miss",
       "designed_outcome": "Fails years (14, above the 8 maximum); a good 'is 9+ acceptable?' question.",
       "messy_cases": []
+    },
+    {
+      "profile_id": "P0021",
+      "key": "b1-paraphrase-distributed",
+      "brief_id": "B1",
+      "role": "hidden_fit",
+      "designed_outcome": "Distributed systems shown as multi-region, sharded services.",
+      "messy_cases": []
+    },
+    {
+      "profile_id": "P0189",
+      "key": "b1-paraphrase-trap-distributed",
+      "brief_id": "B1",
+      "role": "trap",
+      "designed_outcome": "Java and Kafka on a single-server app; no distributed work shown.",
+      "messy_cases": [
+        "misleading_description"
+      ]
     },
     {
       "profile_id": "P0065",
@@ -265,6 +296,24 @@
       "messy_cases": []
     },
     {
+      "profile_id": "P0028",
+      "key": "b2-paraphrase-llm-feature",
+      "brief_id": "B2",
+      "role": "hidden_fit",
+      "designed_outcome": "LLM feature in production described as a chat-model support assistant.",
+      "messy_cases": []
+    },
+    {
+      "profile_id": "P0230",
+      "key": "b2-paraphrase-trap-reporting",
+      "brief_id": "B2",
+      "role": "trap",
+      "designed_outcome": "Reports on another team's chat assistant; built no model or feature.",
+      "messy_cases": [
+        "misleading_description"
+      ]
+    },
+    {
       "profile_id": "P0129",
       "key": "b2-research-scientist",
       "brief_id": "B2",
@@ -325,6 +374,14 @@
       "messy_cases": [
         "ambiguous_title"
       ]
+    },
+    {
+      "profile_id": "P0116",
+      "key": "b3-paraphrase-management",
+      "brief_id": "B3",
+      "role": "hidden_fit",
+      "designed_outcome": "People management described as heading a group, hiring and reviews.",
+      "messy_cases": []
     },
     {
       "profile_id": "P0099",
@@ -462,6 +519,14 @@
       ]
     },
     {
+      "profile_id": "P0185",
+      "key": "b4-paraphrase-research",
+      "brief_id": "B4",
+      "role": "hidden_fit",
+      "designed_outcome": "Published research described as a study accepted at an ML conference.",
+      "messy_cases": []
+    },
+    {
       "profile_id": "P0140",
       "key": "b4-prov-familiar-rust",
       "brief_id": "B4",
@@ -578,6 +643,40 @@
       "role": "near_miss",
       "designed_outcome": "Fails Linux: Windows Server administrator (PowerShell, incidents).",
       "messy_cases": []
+    },
+    {
+      "profile_id": "P0006",
+      "key": "b5-paraphrase-incident",
+      "brief_id": "B5",
+      "role": "hidden_fit",
+      "designed_outcome": "Incident handling described as carrying the pager and writing up causes.",
+      "messy_cases": []
+    },
+    {
+      "profile_id": "P0101",
+      "key": "b5-paraphrase-linux",
+      "brief_id": "B5",
+      "role": "hidden_fit",
+      "designed_outcome": "Linux shown only through kernel, systemd and iptables work.",
+      "messy_cases": []
+    },
+    {
+      "profile_id": "P0227",
+      "key": "b5-paraphrase-scripting",
+      "brief_id": "B5",
+      "role": "hidden_fit",
+      "designed_outcome": "Scripting shown as small Ruby and awk tools, not named as scripting.",
+      "messy_cases": []
+    },
+    {
+      "profile_id": "P0131",
+      "key": "b5-paraphrase-trap-incident",
+      "brief_id": "B5",
+      "role": "trap",
+      "designed_outcome": "Outage topic without handling outages: documented the alerting tool.",
+      "messy_cases": [
+        "misleading_description"
+      ]
     },
     {
       "profile_id": "P0020",

@@ -1,0 +1,18 @@
+# Stand-in one-line definitions for the reference must-haves, used only by
+# tools/evaluation/measure_reranker.py. In the running system the LLM writes these when it
+# parses a brief (Requirement.definition). Written from the rubric's wording, before any
+# reranker result was seen, and not from any profile.
+B1-M3: "Strong Java: built and maintained production software written in Java."
+B1-M4: "Strong Kafka: built or operated systems that produce, consume or run Apache Kafka event streams."
+B1-M5: "Built scalable distributed systems: software running across many machines or regions, handling replication, partitioning, failover and high load."
+B2-M1: "Built machine-learning models or LLM-powered product features that run in production for real users."
+B3-M3: "People management: managed a team of engineers, with reports, hiring and performance reviews."
+B3-M4: "Go or Java: built production software in Go or in Java."
+B3-M5: "PCI-DSS compliance: worked on payment card data security standards, audits and controls."
+B4-M3: "Production experience in Rust: built software in Rust that runs in production."
+B4-M4: "CUDA kernel optimization: wrote and tuned GPU kernels in CUDA for performance."
+B4-M5: "LLM inference serving at scale: built systems that serve large language model predictions to many users with low latency."
+B4-M6: "Published research: papers in peer-reviewed journals, conferences or workshops."
+B5-M3: "Strong Linux: administered, debugged or operated Linux servers and the operating system."
+B5-M4: "Scripting: wrote scripts or small programs to automate operational tasks."
+B5-M5: "Incident handling: on-call duty, incident response or command, postmortems, production triage."

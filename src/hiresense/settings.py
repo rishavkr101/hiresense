@@ -55,10 +55,11 @@ class Settings(BaseSettings):
     # letting pydantic-settings try to JSON-decode it as a complex type.
     as_of_date: Annotated[YearMonth, NoDecode] = Field(default_factory=lambda: YearMonth(2026, 12))
 
-    # --- Retrieval ---
+    # --- Retrieval and ranking (local models, downloaded once, no API key) ---
     vector_index: VectorIndexKind = VectorIndexKind.FLAT
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
-    embedding_cache_dir: Path = Path(".cache/embeddings")  # model download, ~90 MB, once
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"  # ~90 MB
+    reranker_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"  # cross-encoder, ~80 MB
+    model_cache_dir: Path = Path(".cache/models")
 
     # --- Storage and files ---
     database_path: Path = Path(".data/hiresense.db")

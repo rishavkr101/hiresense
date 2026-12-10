@@ -55,6 +55,7 @@ class SelectionReason(StrEnum):
     LOOKALIKE = "lookalike"  # shares keywords with the brief
     DATA_QUALITY = "data_quality"  # messy record
     RANDOM = "random"  # random background profile
+    ADDED_LATER = "added_later"  # planted in a later dataset revision, labelled separately
 
 
 @dataclass(frozen=True, slots=True)

@@ -5,7 +5,7 @@ judges each must-have against evidence quoted from the profile, and recommends a
 **for human approval**.
 
 > Work in progress: being built in phases. Done so far: project setup, dataset, answer key,
-> retrieval.
+> retrieval, evidence scorer and cross-encoder reranker.
 
 ## Setup (no credentials needed)
 
@@ -17,9 +17,11 @@ uv run pytest    # run the test suite
 ```
 
 By default the service runs in **mock mode** (`LLM_MODE=mock`) and makes no LLM calls.
-Semantic search uses a small local embedding model (all-MiniLM-L6-v2, ~90 MB), downloaded
-once into `.cache/embeddings` on first use; if it can't be downloaded, a built-in offline
-fallback is used and logged. Tests never download it.
+Two small local models run on CPU with no API key: an embedding model for semantic search
+(all-MiniLM-L6-v2, ~90 MB) and a cross-encoder for reranking (ms-marco-MiniLM-L-6-v2,
+~80 MB). Both are downloaded once into `.cache/models` on first use. If one can't be
+downloaded, the system falls back (a built-in offline embedder; retrieval order instead of
+reranking) and logs it. Tests never download them.
 To use a live model, copy `.env.example` to `.env` and set `LLM_MODE=live` and `LLM_API_KEY`.
 
 ## Development checks
@@ -33,17 +35,23 @@ uv run mypy              # strict type check
 ## Layout
 
 ```
-config/                     data-driven settings: city spellings, search vocabulary, skill aliases
+config/                     data-driven settings: cities, search and skill vocabulary, evidence
+                            words, injection patterns
 docs/DECISIONS.md           design decisions and their reasons
 data/                       profiles, briefs, generation manifest; see data/DATASET.md
-labels/                     the answer key: rubric, 150 labels, tune/holdout split;
+labels/                     the answer key: rubric, 160 labels, tune/holdout split;
                             see labels/LABELLING_NOTES.md
 src/hiresense/
   settings.py               typed settings from environment variables (the only place env is read)
+  container.py              the one place that builds and wires all components
   models/                   core data models and their validation rules
   data_loading/             reading profiles.json and briefs.json, tolerating messy records
   profile_normalization/    canonical city, dated job history, data-quality flags
   retrieval/                hybrid search: BM25 keyword + embedding search, fused (RRF)
+  evidence_scoring/         met / not met / unknown per must-have, with an exact quote and the
+                            reason for any "not met": the rubric as code (no LLM, no weights)
+  ranking/                  cross-encoder: orders candidates and second-opinion cases by meaning
+  safety/                   detecting instructions hidden in profile text
   evaluation/               the answer key's models and checks, ranking metrics
 tools/dataset_generation/   builds data/ (a development tool, not part of the service)
 tools/labelling/            selects profiles to label, checks and splits labels
@@ -72,4 +80,19 @@ Measure retrieval against the tune labels (writes `reports/retrieval.md`):
 
 ```bash
 uv run python -m tools.evaluation.measure_retrieval
+```
+
+Measure the evidence scorer against the keyword baseline, and the cross-encoder reranker
+(write `reports/evidence_scorer.md` and `reports/reranker.md`):
+
+```bash
+uv run python -m tools.evaluation.measure_evidence_scorer
+uv run python -m tools.evaluation.measure_reranker
+```
+
+Label profiles added in a later dataset revision, without touching existing labels:
+
+```bash
+uv run python -m tools.labelling.label_additions prepare --packet-dir PACKET_DIR
+uv run python -m tools.labelling.label_additions finalize --packet-dir PACKET_DIR
 ```

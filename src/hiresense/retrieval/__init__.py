@@ -19,6 +19,7 @@ from hiresense.retrieval.hybrid_search import (
 )
 from hiresense.retrieval.keyword_index import KeywordIndex, ScoredProfile
 from hiresense.retrieval.query_expansion import QueryExpander
+from hiresense.retrieval.skill_vocabulary import RequirementTerms, SkillVocabulary
 from hiresense.retrieval.text_embedder import (
     FastEmbedEmbedder,
     HashingEmbedder,
@@ -43,11 +44,13 @@ __all__ = [
     "MatchedUnit",
     "ProfileSearchIndex",
     "QueryExpander",
+    "RequirementTerms",
     "ScoredProfile",
     "SearchHit",
     "SearchMode",
     "SearchQuery",
     "SearchTokenizer",
+    "SkillVocabulary",
     "TextEmbedder",
     "UnitSource",
     "VectorIndex",

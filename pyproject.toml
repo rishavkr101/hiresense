@@ -72,7 +72,7 @@ strict = true
 files = ["src", "tests", "tools"]
 plugins = ["pydantic.mypy"]
 
-# bm25s ships no type information. Only retrieval/keyword_index.py imports it.
+# bm25s ships no type information; it is imported only by retrieval/keyword_index.py.
 [[tool.mypy.overrides]]
 module = ["bm25s", "bm25s.*"]
 ignore_missing_imports = true

@@ -7,6 +7,7 @@ from hiresense.models import (
     CandidateProfile,
     EvidenceQuote,
     HiringBrief,
+    NotMetReason,
     ParsedBrief,
     Requirement,
     RequirementAssessment,
@@ -137,7 +138,7 @@ def test_blocking_brief_requires_questions() -> None:
 
 def test_met_requires_evidence() -> None:
     with pytest.raises(ValidationError, match="evidence"):
-        RequirementAssessment(profile_id="P1", requirement_id="r1", verdict=Verdict.MET, score=0.9)
+        RequirementAssessment(profile_id="P1", requirement_id="r1", verdict=Verdict.MET)
 
 
 def test_unknown_without_evidence_is_fine() -> None:
@@ -153,7 +154,6 @@ def test_met_with_evidence() -> None:
         profile_id="P1",
         requirement_id="r1",
         verdict=Verdict.MET,
-        score=0.91,
         evidence=EvidenceQuote(quote="Built Kafka pipelines", source_field="jobs[0].description"),
     )
 
@@ -161,8 +161,37 @@ def test_met_with_evidence() -> None:
     assert assessment.evidence.source_field == "jobs[0].description"
 
 
-def test_score_must_be_a_probability() -> None:
-    with pytest.raises(ValidationError):
+def test_not_met_needs_a_reason_and_only_not_met_has_one() -> None:
+    with pytest.raises(ValidationError, match="reason"):
+        RequirementAssessment(profile_id="P1", requirement_id="r1", verdict=Verdict.NOT_MET)
+    with pytest.raises(ValidationError, match="reason"):
         RequirementAssessment(
-            profile_id="P1", requirement_id="r1", verdict=Verdict.UNKNOWN, score=1.5
+            profile_id="P1",
+            requirement_id="r1",
+            verdict=Verdict.UNKNOWN,
+            not_met_reason=NotMetReason.NOT_FOUND,
         )
+
+
+def test_only_absence_is_open_to_a_second_opinion() -> None:
+    def not_met(reason: NotMetReason) -> RequirementAssessment:
+        return RequirementAssessment(
+            profile_id="P1", requirement_id="r1", verdict=Verdict.NOT_MET, not_met_reason=reason
+        )
+
+    assert not_met(NotMetReason.NOT_FOUND).is_not_found
+    assert not not_met(NotMetReason.DIFFERENT_LOCATION).is_not_found
+
+
+def test_requirement_meaning_prefers_the_definition() -> None:
+    plain = Requirement(
+        id="r1",
+        kind=RequirementKind.MUST,
+        text="Incident handling",
+        category=RequirementCategory.SKILL,
+        source=RequirementSource.BRIEF,
+    )
+    defined = plain.model_copy(update={"definition": "On-call duty and incident response."})
+
+    assert plain.meaning == "Incident handling"
+    assert defined.meaning == "On-call duty and incident response."

@@ -84,7 +84,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     settings = Settings()
     tokenizer = SearchTokenizer.from_yaml_file(settings.config_dir / "search_vocabulary.yaml")
     expander = QueryExpander.from_yaml_file(settings.config_dir / "skill_aliases.yaml", tokenizer)
-    embedder = create_embedder(settings.embedding_model, settings.embedding_cache_dir, tokenizer)
+    embedder = create_embedder(settings.embedding_model, settings.model_cache_dir, tokenizer)
     profiles = ProfileLoader().load_file(settings.data_dir / "profiles.json").profiles
     briefs = {
         brief.id: brief for brief in BriefLoader().load_file(settings.data_dir / "briefs.json")

@@ -29,6 +29,7 @@ class _CityConfigFile(BaseModel):
 
     model_config = ConfigDict(extra="forbid")
 
+    country: str | None = None  # the country every listed city is in
     cities: dict[str, list[str]]
     remote_markers: list[str] = []
     non_city_terms: list[str] = []
@@ -47,7 +48,9 @@ class CityNormalizer:
         city_aliases: Mapping[str, Sequence[str]],
         remote_markers: Iterable[str] = (),
         non_city_terms: Iterable[str] = (),
+        country: str | None = None,
     ) -> None:
+        self._country = country
         self._canonical_by_key: dict[str, str] = {}
         for canonical, aliases in city_aliases.items():
             for spelling in (canonical, *aliases):
@@ -60,7 +63,12 @@ class CityNormalizer:
     @classmethod
     def from_yaml_file(cls, path: Path) -> CityNormalizer:
         config = _CityConfigFile.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
-        return cls(config.cities, config.remote_markers, config.non_city_terms)
+        return cls(config.cities, config.remote_markers, config.non_city_terms, config.country)
+
+    @property
+    def country(self) -> str | None:
+        """The country all listed cities are in, if the configuration names one."""
+        return self._country
 
     def normalize(self, raw_location: str | None) -> NormalizedLocation:
         if raw_location is None:
@@ -85,6 +93,28 @@ class CityNormalizer:
 
     def canonical_city(self, raw_location: str | None) -> str | None:
         return self.normalize(raw_location).city
+
+    def cities_mentioned(self, text: str) -> tuple[str, ...]:
+        """Canonical cities named anywhere in free text, e.g. a location requirement
+        ("Pune, or anywhere in India" -> ("Pune",)), in order of first mention."""
+        key = _match_key(text)
+        found: list[tuple[int, str]] = []
+        for spelling, canonical in self._canonical_by_key.items():
+            match = re.search(rf"(?<!\w){re.escape(spelling)}(?!\w)", key)
+            if match:
+                found.append((match.start(), canonical))
+        return tuple(dict.fromkeys(canonical for _, canonical in sorted(found)))
+
+    def mentions_remote(self, text: str) -> bool:
+        key = _match_key(text)
+        return any(pattern.search(key) for pattern in self._remote_patterns)
+
+    def mentions_country(self, text: str | None) -> bool:
+        if text is None or self._country is None:
+            return False
+        return (
+            re.search(rf"\b{re.escape(_match_key(self._country))}\b", _match_key(text)) is not None
+        )
 
 
 def _match_key(text: str) -> str:

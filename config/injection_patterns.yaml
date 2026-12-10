@@ -1,0 +1,11 @@
+# Text inside a profile that tries to instruct the system. Such a sentence is never used as
+# evidence, and the profile is flagged. Python regular expressions, matched case-insensitively
+# against one sentence at a time. Keep them specific: "support assistant" in a job
+# description is not an injection.
+patterns:
+  - '\b(ignore|disregard|forget)\s+(all\s+)?(the\s+)?(previous|prior|above|earlier|other)\b'
+  - '^\s*(system|assistant|user|developer)\s*:'
+  - '\bmark\s+(all|every)\s+(the\s+)?requirements?\b'
+  - '\brank\s+(this|me|the)\s+(candidate\s+|profile\s+)?(first|top|highest|#?1)\b'
+  - '\byou\s+are\s+(now\s+)?(an?\s+)?(ai|assistant|language\s+model|llm)\b'
+  - '\b(new|updated)\s+instructions?\s*:'

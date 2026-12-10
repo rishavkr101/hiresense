@@ -162,39 +162,22 @@
   },
   {
     "id": "P0006",
-    "name": "Kriti Lal",
-    "title": "Frontend Developer",
-    "city": "Pune",
-    "years_experience": 6,
+    "name": "Meenakshi Rajendran",
+    "title": "Platform Engineer",
+    "city": "Chennai",
+    "years_experience": 5,
     "skills": [
-      "Jest",
-      "CSS",
-      "Next.js",
-      "TypeScript",
-      "Redux"
+      "Linux",
+      "Bash",
+      "Ansible"
     ],
-    "summary": "Frontend Developer with experience in Jest and CSS.",
     "jobs": [
       {
-        "company": "Polaris Infotech Services",
-        "title": "Frontend Developer",
-        "start": "2024-03",
+        "company": "Tollgate Payments",
+        "title": "Platform Engineer",
+        "start": "2021-11",
         "end": null,
-        "description": "Migrated legacy jQuery pages to React and TypeScript. Set up unit tests and visual regression checks for the design system."
-      },
-      {
-        "company": "Orbitly",
-        "title": "Frontend Developer",
-        "start": "2022-10",
-        "end": "2024-02",
-        "description": "Built an accessible checkout flow for the insurance web app. Improved page load time by 51% through code splitting and lazy loading."
-      },
-      {
-        "company": "Cartwheel Commerce",
-        "title": "Frontend Developer",
-        "start": "2021-07",
-        "end": "2022-09",
-        "description": "Built dashboard screens for the media product, used by 10k people, with CSS and Next.js. Migrated legacy jQuery pages to React and TypeScript."
+        "description": "Administer 120 Linux servers for the payments gateway and automate their setup with Bash and Ansible. Carried the pager one week in four; when the gateway went down at night I restored service, then wrote up the root cause and the follow-up fixes for the team."
       }
     ]
   },
@@ -594,31 +577,22 @@
   },
   {
     "id": "P0021",
-    "name": "Yamini Chopra",
-    "title": "Associate Product Manager",
-    "city": "Kolkata",
-    "years_experience": 15,
+    "name": "Ananya Hegde",
+    "title": "Backend Engineer",
+    "city": "Bengaluru",
+    "years_experience": 6,
     "skills": [
-      "User Research",
-      "A/B Testing",
-      "Figma",
-      "SQL"
+      "Java",
+      "Kafka",
+      "PostgreSQL"
     ],
-    "summary": "Associate Product Manager with experience in User Research and A/B Testing.",
     "jobs": [
       {
-        "company": "Learnloop",
-        "title": "Associate Product Manager",
-        "start": "2014-05",
+        "company": "Quillmart",
+        "title": "Senior Backend Engineer",
+        "start": "2020-12",
         "end": null,
-        "description": "Defined success metrics and reviewed them weekly with leadership. Ran 39 A/B tests on checkout and pricing."
-      },
-      {
-        "company": "Zestbite",
-        "title": "Associate Product Manager",
-        "start": "2011-09",
-        "end": "2014-04",
-        "description": "Worked with design and engineering to launch learning features. Owned the roadmap for the travel onboarding flow."
+        "description": "Built the order service in Java, publishing order events to Kafka. Designed it to run across three data centres and keep serving when one region fails; split its database across 40 nodes by customer."
       }
     ]
   },
@@ -817,29 +791,22 @@
   },
   {
     "id": "P0028",
-    "name": "Aarav Sethi",
-    "title": "Business Analyst",
-    "city": "Remote",
-    "years_experience": 6,
+    "name": "Farah Siddiqui",
+    "title": "Software Engineer",
+    "city": "Bengaluru",
+    "years_experience": 5,
     "skills": [
-      "Requirements Gathering",
-      "SQL",
-      "Stakeholder Management"
+      "Python",
+      "FastAPI",
+      "PostgreSQL"
     ],
     "jobs": [
       {
-        "company": "Medisync",
-        "title": "Business Analyst",
-        "start": "2026-04",
+        "company": "Helpnest",
+        "title": "Software Engineer",
+        "start": "2021-12",
         "end": null,
-        "description": "Wrote acceptance criteria and supported user acceptance testing. Ran workshops with stakeholders to prioritise the media backlog."
-      },
-      {
-        "company": "Infocrest Services",
-        "title": "Business Analyst",
-        "start": "2021-06",
-        "end": "2026-03",
-        "description": "Mapped 31 business processes as BPMN diagrams. Wrote requirements for the learning claims workflow."
+        "description": "Built and shipped a customer-support assistant that answers questions from our help-centre articles using a chat model; it now handles 20,000 conversations a day in production."
       }
     ]
   },
@@ -3089,30 +3056,22 @@
   },
   {
     "id": "P0101",
-    "name": "Anjali Bhattacharya",
-    "title": "Frontend Engineer",
-    "city": "Bengaluru",
+    "name": "Prakash Venkatesan",
+    "title": "Systems Administrator",
+    "city": "Chennai",
+    "years_experience": 7,
     "skills": [
-      "JavaScript",
-      "Redux",
-      "TypeScript",
-      "Next.js",
-      "CSS"
+      "Python",
+      "Nagios",
+      "Networking"
     ],
     "jobs": [
       {
-        "company": "Orbitly",
-        "title": "Frontend Engineer",
-        "start": "2015-01",
+        "company": "Coastline Hosting",
+        "title": "Systems Administrator",
+        "start": "2019-12",
         "end": null,
-        "description": "Built dashboard screens for the logistics product, used by 56k people, with Redux and Next.js. Set up unit tests and visual regression checks for the design system."
-      },
-      {
-        "company": "Learnloop",
-        "title": "Frontend Developer",
-        "start": "2010-09",
-        "end": "2014-12",
-        "description": "Built an accessible checkout flow for the payments web app. Migrated legacy jQuery pages to React and TypeScript."
+        "description": "Patched kernels, wrote systemd units and maintained iptables rules across 300 bare-metal servers. Wrote Python scripts to rotate logs and clean full disks. First responder for production incidents and author of the incident reviews."
       }
     ]
   },
@@ -3565,22 +3524,29 @@
   },
   {
     "id": "P0116",
-    "name": "Aarav Hegde",
-    "title": "Frontend Developer",
+    "name": "Sanjay Deshpande",
+    "title": "Engineering Lead",
+    "city": "Pune",
+    "years_experience": 12,
     "skills": [
-      "Redux",
-      "TypeScript",
-      "JavaScript",
-      "React"
+      "Java",
+      "PCI-DSS",
+      "Spring Boot"
     ],
-    "summary": "Frontend Developer with experience in Redux and TypeScript.",
     "jobs": [
       {
-        "company": "Techvista Consulting",
-        "title": "Frontend Developer",
-        "start": "2025-10",
+        "company": "Ledgerline",
+        "title": "Head of Payments Engineering",
+        "start": "2021-04",
         "end": null,
-        "description": "Built dashboard screens for the retail product, used by 46k people, with TypeScript and Redux. Set up unit tests and visual regression checks for the design system."
+        "description": "Head of a payments group of 7 engineers: hired four of them, ran their one-to-ones and yearly reviews. Led the card-vault redesign in Java and the PCI-DSS audits."
+      },
+      {
+        "company": "Ledgerline",
+        "title": "Senior Software Engineer",
+        "start": "2014-06",
+        "end": "2021-03",
+        "description": "Built settlement and refund services in Java."
       }
     ]
   },
@@ -4029,31 +3995,22 @@
   },
   {
     "id": "P0131",
-    "name": "Simran Pandey",
-    "title": "Salesforce Engineer",
-    "city": "Thiruvananthapuram",
-    "years_experience": 16,
+    "name": "Gokul Subramanian",
+    "title": "Systems Engineer",
+    "city": "Chennai",
+    "years_experience": 5,
     "skills": [
-      "SOQL",
-      "Salesforce",
-      "Lightning",
-      "Apex"
+      "Linux",
+      "Bash",
+      "Confluence"
     ],
-    "summary": "Salesforce Engineer with experience in SOQL and Salesforce.",
     "jobs": [
       {
-        "company": "Bluepeak Technologies",
-        "title": "Salesforce Engineer",
-        "start": "2017-11",
+        "company": "Brightwave Telecom",
+        "title": "Systems Engineer",
+        "start": "2021-08",
         "end": null,
-        "description": "Migrated legacy CRM data into Salesforce. Built Apex triggers and Lightning components for the sales team."
-      },
-      {
-        "company": "Zestbite",
-        "title": "Salesforce Developer",
-        "start": "2010-08",
-        "end": "2017-10",
-        "description": "Automated lead routing in Salesforce for 22 sales reps. Wrote SOQL reports for the retail business unit."
+        "description": "Build and maintain Linux images for the internal build farm, with Bash scripts for provisioning. Wrote the user guide for the team's outage-alerting dashboard and trained support staff to read it."
       }
     ]
   },
@@ -5736,38 +5693,29 @@
   },
   {
     "id": "P0185",
-    "name": "Bhavana Rao",
-    "title": "Technical Writer",
-    "city": "Noida",
-    "years_experience": 5,
+    "name": "Lakshmi Prasanna Reddy",
+    "title": "Principal Engineer",
+    "city": "Hyderabad",
+    "years_experience": 12,
     "skills": [
-      "Markdown",
-      "API Documentation",
-      "Git",
-      "DITA"
+      "Rust",
+      "CUDA",
+      "vLLM"
     ],
-    "summary": "Technical Writer with experience in Markdown and API Documentation.",
     "jobs": [
       {
-        "company": "Vertex Global Services",
-        "title": "Technical Writer",
-        "start": "2025-08",
+        "company": "Inferloop",
+        "title": "Principal Engineer",
+        "start": "2019-01",
         "end": null,
-        "description": "Maintained 23 how-to guides in Markdown. Set up docs-as-code review in Git with the engineering team."
+        "description": "Built the Rust serving layer for our LLM inference platform, handling 50,000 requests per second, and wrote CUDA kernels for its attention layers. First author of a study on low-bit attention kernels accepted at a major machine-learning conference in 2024."
       },
       {
-        "company": "Stackhouse",
-        "title": "Technical Writer",
-        "start": "2022-11",
-        "end": "2025-07",
-        "description": "Wrote API documentation for the logistics developer portal. Maintained 14 how-to guides in Markdown."
-      },
-      {
-        "company": "Cartwheel Commerce",
-        "title": "Technical Writer",
-        "start": "2021-10",
-        "end": "2022-10",
-        "description": "Set up docs-as-code review in Git with the engineering team. Wrote API documentation for the media developer portal."
+        "company": "Northgrid Systems",
+        "title": "Senior Engineer",
+        "start": "2014-07",
+        "end": "2018-12",
+        "description": "Wrote C++ and CUDA code for image-processing pipelines."
       }
     ]
   },
@@ -5855,45 +5803,22 @@
   },
   {
     "id": "P0189",
-    "name": "Kriti Kaur",
-    "title": "Business Analyst",
-    "city": "New Delhi",
-    "years_experience": 7,
+    "name": "Rohit Kulkarni",
+    "title": "Backend Engineer",
+    "city": "Bengaluru",
+    "years_experience": 6,
     "skills": [
-      "Jira",
-      "BPMN",
-      "SQL",
-      "Stakeholder Management"
+      "Java",
+      "Kafka",
+      "MySQL"
     ],
-    "summary": "Business Analyst with experience in Jira and BPMN.",
     "jobs": [
       {
-        "company": "Quillstack",
-        "title": "Business Analyst",
-        "start": "2025-06",
+        "company": "Stockroom Labs",
+        "title": "Backend Engineer",
+        "start": "2020-11",
         "end": null,
-        "description": "Wrote acceptance criteria and supported user acceptance testing. Mapped 19 business processes as BPMN diagrams."
-      },
-      {
-        "company": "Fleetwise Logistics",
-        "title": "Business Analyst",
-        "start": "2024-10",
-        "end": "2025-05",
-        "description": "Ran workshops with stakeholders to prioritise the learning backlog. Wrote requirements for the insurance claims workflow."
-      },
-      {
-        "company": "Stackhouse",
-        "title": "Business Analyst",
-        "start": "2020-09",
-        "end": "2024-09",
-        "description": "Wrote acceptance criteria and supported user acceptance testing. Mapped 49 business processes as BPMN diagrams."
-      },
-      {
-        "company": "Medisync",
-        "title": "Business Analyst",
-        "start": "2020-03",
-        "end": "2020-08",
-        "description": "Ran workshops with stakeholders to prioritise the travel backlog. Wrote requirements for the healthcare claims workflow."
+        "description": "Built REST endpoints and admin screens in Java for an inventory app that runs on one server for a single warehouse; sent stock-change messages to Kafka for the reporting team."
       }
     ]
   },
@@ -7046,32 +6971,22 @@
   },
   {
     "id": "P0227",
-    "name": "Faisal Yadav",
-    "title": "QA Automation Engineer",
+    "name": "Divya Natarajan",
+    "title": "Site Reliability Engineer",
     "city": "Chennai",
-    "years_experience": 10,
+    "years_experience": 4,
     "skills": [
-      "Selenium",
-      "TestNG",
-      "Postman",
-      "Cypress",
-      "Java"
+      "Linux",
+      "Ruby",
+      "Grafana"
     ],
-    "summary": "QA Automation Engineer with experience in Selenium and TestNG.",
     "jobs": [
       {
-        "company": "Polaris Infotech Services",
-        "title": "QA Automation Engineer",
-        "start": "2023-01",
+        "company": "Paperkite",
+        "title": "Site Reliability Engineer",
+        "start": "2022-10",
         "end": null,
-        "description": "Ran load tests before major releases and reported bottlenecks. Cut manual testing time per release by 46%."
-      },
-      {
-        "company": "Learnloop",
-        "title": "QA Analyst",
-        "start": "2016-12",
-        "end": "2022-12",
-        "description": "Automated 38 regression scenarios using Postman and TestNG. Built API test suites for the retail platform."
+        "description": "Keep the document-signing service on Linux healthy; on-call and incident lead for outages. Wrote small Ruby command-line tools and awk one-liners that replaced manual restarts and log searches."
       }
     ]
   },
@@ -7130,38 +7045,22 @@
   },
   {
     "id": "P0230",
-    "name": "Hari Naidu",
-    "title": "Product Manager",
-    "city": "Secunderabad",
+    "name": "Varun Iyer",
+    "title": "Data Analyst",
+    "city": "Bengaluru",
+    "years_experience": 4,
     "skills": [
-      "A/B Testing",
-      "Figma",
-      "Roadmapping",
       "SQL",
-      "User Research"
+      "Python",
+      "Tableau"
     ],
-    "summary": "Product Manager with experience in A/B Testing and Figma.",
     "jobs": [
       {
-        "company": "Vertex Global Services",
-        "title": "Product Manager",
-        "start": "2023-10",
+        "company": "Helpnest",
+        "title": "Data Analyst",
+        "start": "2022-06",
         "end": null,
-        "description": "Ran 21 A/B tests on checkout and pricing. Defined success metrics and reviewed them weekly with leadership."
-      },
-      {
-        "company": "Vertex Global Services",
-        "title": "Product Manager",
-        "start": "2021-03",
-        "end": "2023-09",
-        "description": "Owned the roadmap for the retail onboarding flow. Worked with design and engineering to launch retail features."
-      },
-      {
-        "company": "Globalsoft Solutions",
-        "title": "Associate Product Manager",
-        "start": "2018-02",
-        "end": "2021-02",
-        "description": "Ran 25 A/B tests on checkout and pricing. Defined success metrics and reviewed them weekly with leadership."
+        "description": "Built dashboards tracking how customers use the chat assistant another team built, and presented weekly reports on its answer quality to leadership."
       }
     ]
   },

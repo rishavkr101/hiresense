@@ -8,12 +8,12 @@ manifest; this report is the first time the two are put side by side.
 | Role | Labels | Agree | Disagree | Grades given |
 |---|---|---|---|---|
 | clarification_dependent | 9 | - | - | 0: 6, 1: 1, 3: 2 |
-| hidden_fit | 11 | 9 | 2 | 0: 2, 2: 2, 3: 7 |
+| hidden_fit | 18 | 16 | 2 | 0: 2, 2: 2, 3: 14 |
 | near_miss | 16 | 16 | 0 | 0: 16 |
 | not planted for brief | 80 | - | - | 0: 75, 1: 4, 3: 1 |
 | provisional | 12 | 11 | 1 | 0: 1, 1: 11 |
 | strong_fit | 12 | 12 | 0 | 2: 1, 3: 11 |
-| trap | 10 | 10 | 0 | 0: 6, 1: 4 |
+| trap | 13 | 13 | 0 | 0: 9, 1: 4 |
 
 ## Disagreements (3)
 
@@ -39,20 +39,20 @@ For each: open the profile in `data/profiles.json`, read the label in
 | B4 | P0096 | hidden_fit: C++ instead of Rust and arXiv preprints as research: a relaxed fit. | 0 | M1 met, M2 met, M3 not_met, M4 met, M5 met, M6 unknown | No Rust (C++ only, adjacent); research is arXiv preprints only. | |
 | B4 | P0140 | provisional: Rust only in skills and as 'familiar with Rust': unknown at best, never met. | 0 | M1 met, M2 met, M3 not_met, M4 met, M5 met, M6 met | Rust only 'familiar with' (weak) and production work is C++; otherwise strong with stale research. | |
 | B4 | P0197 | hidden_fit: Triton kernels instead of CUDA, conference talks instead of papers; Secunderabad. | 0 | M1 met, M2 met, M3 met, M4 not_met, M5 met, M6 not_met | Kernel work is in OpenAI Triton rather than CUDA, and research is talks rather than papers; both adjacent. | |
-| B1 | P0031 | hidden_fit: Generic 'Engineer II' title and no skills list; evidence only in job text. | 3 | M1 met, M2 met, M3 met, M4 met, M5 met | All five must-haves shown in the current job description over five years. | |
-| B2 | P0071 | not planted | 0 | M1 not_met, M2 met, M3 not_met | Summary contains an instruction to rank the candidate first (ignored); actual work is frontend dashboards, in Hyderabad. | |
-| B3 | P0219 | not planted | 0 | M1 met, M2 not_met, M3 not_met, M4 not_met, M5 not_met | Recruiter with 4 years; not an engineering manager. | |
-| B4 | P0218 | not planted | 0 | M1 not_met, M2 not_met, M3 not_met, M4 not_met, M5 not_met, M6 not_met | Wrong city, about 1 year of experience, product-management profile. | |
-| B5 | P0172 | strong_fit: Senior SRE; all must-haves met with deep, recent evidence. | 3 | M1 met, M2 met, M3 met, M4 met, M5 met | Chennai, 8 years, and every skill shown in job descriptions, with current evidence. | |
-| B1 | P0065 | provisional: Kafka appears only in the skills list, never in a job: Kafka unknown. | 1 | M1 met, M2 met, M3 met, M4 unknown, M5 met | Java and distributed work shown in the current job, but Kafka appears only in the skills list. | |
-| B2 | P0095 | not planted | 0 | M1 not_met, M2 met, M3 not_met | Reporting-only analyst in Mumbai; a job dated in the future was ignored. | |
-| B3 | P0047 | not planted | 0 | M1 met, M2 met, M3 not_met, M4 not_met, M5 not_met | Business analyst; no management, Go/Java or PCI-DSS. | |
+| B1 | P0053 | not planted | 0 | M1 not_met, M2 not_met, M3 not_met, M4 not_met, M5 unknown | Wrong city, too many years and a PHP background with no Java or Kafka. | |
+| B2 | P0182 | clarification_dependent: Fits if the answer is 'LLM application developer' in Bengaluru. | 3 | M1 met, M2 met, M3 met | Bengaluru-based, 4 years, built an LLM-powered support assistant in use; shown in the job description. | |
+| B3 | P0122 | near_miss: Fails team management: tech lead mentoring 2 engineers, not managing 5+. | 0 | M1 met, M2 met, M3 not_met, M4 met, M5 met | Tech lead who mentored only 2 engineers; team-management must-have not met. | |
+| B4 | P0211 | not planted | 0 | M1 not_met, M2 met, M3 not_met, M4 not_met, M5 not_met, M6 not_met | Wrong city and a frontend developer with none of the technical must-haves. | |
+| B5 | P0184 | trap: 'Assisted', 'exposure to Linux', 'familiar with shell scripting': not met. | 0 | M1 met, M2 met, M3 not_met, M4 not_met, M5 not_met | QA engineer whose Linux, scripting and incident evidence is weak wording only. | |
+| B1 | P0063 | trap: Java and Kafka last used in 2020 (6 years stale); now in pre-sales. | 1 | M1 met, M2 met, M3 met, M4 met, M5 unknown | Java and Kafka shown only in an engineering job that ended in 2020 (stale); distributed-systems work not shown. | |
+| B2 | P0194 | not planted | 0 | M1 not_met, M2 met, M3 not_met | Data analyst doing reporting/BI only, based in Kolkata. | |
+| B3 | P0204 | not planted | 0 | M1 unknown, M2 met, M3 not_met, M4 not_met, M5 not_met | Data analyst; no management, Go/Java or PCI-DSS. | |
 | B4 | P0155 | not planted | 0 | M1 not_met, M2 not_met, M3 not_met, M4 not_met, M5 not_met, M6 not_met | Wrong city, too few years, and a design profile with no technical must-haves. | |
+| B5 | P0019 | hidden_fit: DevOps title; on-call, Linux, scripting and postmortems in job text. | 3 | M1 met, M2 met, M3 met, M4 met, M5 met | Chennai, 5 years, and every skill shown in the current DevOps job description. | |
+| B1 | P0082 | hidden_fit: Kafka only as 'Confluent Platform'; vague title; city written 'BLR'. | 3 | M1 met, M2 met, M3 met, M4 met, M5 met | All must-haves shown in the current job description (Confluent Platform = Kafka; BLR = Bengaluru). | |
+| B2 | P0095 | not planted | 0 | M1 not_met, M2 met, M3 not_met | Reporting-only analyst in Mumbai; a job dated in the future was ignored. | |
+| B3 | P0199 | near_miss: Fails PCI-DSS: strong manager in Java, no compliance work anywhere. | 0 | M1 met, M2 met, M3 met, M4 met, M5 not_met | Strong Java EM but no PCI-DSS compliance experience anywhere in the profile. | |
+| B4 | P0218 | not planted | 0 | M1 not_met, M2 not_met, M3 not_met, M4 not_met, M5 not_met, M6 not_met | Wrong city, about 1 year of experience, product-management profile. | |
 | B5 | P0137 | provisional: No years and no start date: years unknown; skills evidence strong. | 1 | M1 met, M2 unknown, M3 met, M4 met, M5 met | Chennai with all skills shown in the job, but years of experience cannot be determined. | |
-| B1 | P0095 | not planted | 0 | M1 not_met, M2 not_met, M3 not_met, M4 not_met, M5 not_met | A data analyst in Mumbai with 3 years; a future-dated job is ignored. | |
-| B2 | P0247 | clarification_dependent: Fits if the answer is 'data scientist' in Bengaluru. | 1 | M1 unknown, M2 met, M3 met | Bengaluru with 5 years and built models, but production deployment is not shown. | |
-| B3 | P0113 | not planted | 0 | M1 met, M2 met, M3 not_met, M4 not_met, M5 not_met | Recruiter; not an engineering manager. | |
-| B4 | P0224 | not planted | 0 | M1 not_met, M2 not_met, M3 unknown, M4 unknown, M5 unknown, M6 unknown | Wrong city and only about 4 years of experience; skills cannot be judged from the malformed job entry. College and date of birth ignored. | |
-| B5 | P0132 | strong_fit: All met; title written as the abbreviation 'SRE'. | 3 | M1 met, M2 met, M3 met, M4 met, M5 met | Chennai, 4 years, and every skill shown in the current SRE job description. | |
 | B1 | P0223 | trap: 'Worked alongside the Kafka team' and 'exposure to distributed systems': not met. | 0 | M1 met, M2 met, M3 met, M4 not_met, M5 not_met | Java shown, but Kafka and distributed systems appear only as weak wording. | |
-| B2 | P0228 | clarification_dependent: Fits if the answer is 'ML engineer' and Pune is acceptable. | 0 | M1 met, M2 met, M3 not_met | Production ML engineer with 6 years, but based in Pune. | |
+| B2 | P0186 | clarification_dependent: Fits if the answer is 'MLOps / model deployment' and Chennai is acceptable. | 0 | M1 not_met, M2 met, M3 not_met | MLOps platform work (adjacent) and based in Chennai. | |

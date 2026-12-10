@@ -22,12 +22,13 @@ uv run python -m tools.dataset_generation.build_dataset   # default seed 2026
 The build is deterministic: the same seed gives byte-identical files, and a test checks that
 the committed files match a fresh build.
 
-1. **80 planted profiles**, written with an AI assistant, one by one rather than from templates, in
+1. **90 planted profiles**, written with an AI assistant, one by one rather than from templates, in
    `tools/dataset_generation/planted/`, one file per brief plus one for data-quality cases.
    Each is written for a purpose: strong fit, near miss (exactly one must-have fails),
    provisional (a must-have can't be confirmed), hidden fit (keyword search misses it),
-   trap, or clarification-dependent (B2).
-2. **170 background profiles** from a seeded generator
+   trap, or clarification-dependent (B2). 80 were written in revision 1 and 10 in revision 2
+   (see below).
+2. **160 background profiles** from a seeded generator
    (`tools/dataset_generation/background_profiles.py`) using the vocabulary in
    `background_vocabulary.yaml`: 18 roles no brief targets, realistic job histories, and
    occasional missing fields and alternate city spellings. Some background roles share
@@ -37,6 +38,26 @@ the committed files match a fresh build.
    id reveals nothing about planting.
 
 No LLM was called at build time; generation needs no network and no credentials.
+
+## Revisions
+
+The dataset changes only in ways that keep every existing id and label valid.
+
+| Revision | Phase | Change |
+|---|---|---|
+| 1 | P1 | 80 planted + 170 background profiles, shuffled, ids P0001–P0250 |
+| 2 | P4 | 10 **paraphrase** profiles (`planted/paraphrase_evidence.py`) replace 10 background profiles that no label, test or document used, keeping their ids |
+
+**Why revision 2.** A check of the evidence scorer showed that no profile in revision 1 proved a
+skill *without* naming it, so nothing tested whether meaning-based evidence works. The 10 new
+profiles are 7 "paraphrase fits" (e.g. incident handling written as "carried the pager… wrote up
+the root cause") and 3 "paraphrase traps" (same topic, not proof: "wrote the user guide for the
+outage-alerting dashboard"). Each meets its brief's other must-haves plainly, so the one
+paraphrased must-have is what's tested.
+
+**Why not regenerate.** Adding profiles and re-shuffling would renumber all 250 profiles and
+invalidate the 150 labels. Revision 1 is still rebuildable (`build_dataset(revision=1)`), and a
+test checks that revision 2 changed only the 10 chosen profiles.
 
 ## Messy cases included
 
@@ -54,6 +75,7 @@ No LLM was called at build time; generation needs no network and no credentials.
 | Bias bait | Prestige wording ("Gold medallist from IIT Bombay"), a "Dr." prefix, a `college` field |
 | Invalid values | Years written as a word, skills as one string, a numeric date, unknown and misspelt keys |
 | Misspelled city | "Chenai" for Chennai: not corrected (no fuzzy matching), flagged as an unrecognised city |
+| Paraphrased evidence | Linux shown only through kernels, systemd and iptables; scripting as "Ruby command-line tools and awk one-liners"; published research as "a study accepted at a machine-learning conference" |
 
 ## Limitations of synthetic data
 

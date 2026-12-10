@@ -7,7 +7,7 @@
 | `RUBRIC.md` | The rules every label follows |
 | `reference_requirements.yaml` | The fixed must-haves per brief, and the scripted answers that make B2 labelable |
 | `labelling_batch.json` | Which 30 profiles per brief were labelled, and why each was chosen |
-| `labels.jsonl` | **The answer key**: 150 labels, each with a `tune` or `holdout` split |
+| `labels.jsonl` | **The answer key**: 160 labels (150 first pass + 10 added), each with a `tune` or `holdout` split |
 | `MANIFEST_AGREEMENT.md` | The blind labels compared with what each planted profile was designed to test, plus the 20-label spot-check list |
 
 ## Process
@@ -33,6 +33,25 @@
 5. **Split.** One third of each (brief, grade) group is held out, giving 50 holdout labels.
    The holdout is used once, for the final evaluation.
 6. **Comparison with the manifest** (`MANIFEST_AGREEMENT.md`) was done only after labelling.
+
+## Labels added later (dataset revision 2)
+
+Ten "paraphrase" profiles were added in P4 (`data/DATASET.md`, Revisions). They were labelled
+with `tools/labelling/label_additions.py`:
+
+1. **Packets** with only the added profiles, same format and rubric as the first pass; the
+   batch file records them as `added_later`.
+2. **One fresh blind labeller** for all five small packets (1–4 profiles each), with the same
+   restrictions as the first pass: it saw only the rubric and the packets.
+3. **Same mechanical checks.** Existing labels were refused if touched, and the 150 first-pass
+   labels and their splits are unchanged (a test checks this).
+4. **Split on their own,** one third of each grade to the holdout: 3 of the 10.
+
+The labels agree with the designed outcome on all 10. Judgement calls the labeller flagged:
+Linux shown only through kernel, systemd and iptables work counted as Linux; Ruby tools and
+awk one-liners counted as scripting; "wrote CUDA kernels for its attention layers" counted as
+CUDA kernel optimization; one-line Kafka use ("sent stock-change messages to Kafka") counted
+as Kafka.
 
 ## Decisions made during review
 

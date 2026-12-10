@@ -49,6 +49,14 @@ class Requirement(BaseModel):
     min_value: float | None = Field(default=None, ge=0)
     max_value: float | None = Field(default=None, ge=0)
     source: RequirementSource
+    definition: str | None = Field(
+        default=None,
+        description=(
+            "One line saying what the requirement means in practice, written when the brief "
+            "is parsed (e.g. 'Incident handling: on-call duty, incident response, "
+            "postmortems'). Used for meaning matching; the text is used when absent."
+        ),
+    )
     version: int = Field(default=1, ge=1)
 
     @model_validator(mode="after")
@@ -66,6 +74,11 @@ class Requirement(BaseModel):
     @property
     def is_must_have(self) -> bool:
         return self.kind is RequirementKind.MUST
+
+    @property
+    def meaning(self) -> str:
+        """What meaning matching compares against: the definition, else the text."""
+        return self.definition or self.text
 
 
 class ParsedBrief(BaseModel):

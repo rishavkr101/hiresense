@@ -5,6 +5,7 @@
     "B1": {
       "P0001": "data_quality",
       "P0002": "lookalike",
+      "P0021": "added_later",
       "P0027": "planted",
       "P0031": "planted",
       "P0041": "planted",
@@ -28,6 +29,7 @@
       "P0163": "planted",
       "P0171": "planted",
       "P0181": "lookalike",
+      "P0189": "added_later",
       "P0196": "planted",
       "P0202": "random",
       "P0223": "planted",
@@ -40,6 +42,7 @@
       "P0015": "lookalike",
       "P0024": "lookalike",
       "P0026": "lookalike",
+      "P0028": "added_later",
       "P0030": "random",
       "P0039": "data_quality",
       "P0042": "data_quality",
@@ -61,6 +64,7 @@
       "P0191": "planted",
       "P0194": "lookalike",
       "P0228": "planted",
+      "P0230": "added_later",
       "P0233": "lookalike",
       "P0238": "lookalike",
       "P0247": "planted",
@@ -82,6 +86,7 @@
       "P0099": "planted",
       "P0113": "lookalike",
       "P0114": "planted",
+      "P0116": "added_later",
       "P0122": "planted",
       "P0133": "planted",
       "P0158": "planted",
@@ -120,6 +125,7 @@
       "P0173": "lookalike",
       "P0180": "random",
       "P0183": "lookalike",
+      "P0185": "added_later",
       "P0190": "lookalike",
       "P0197": "planted",
       "P0211": "random",
@@ -131,6 +137,7 @@
       "P0238": "planted"
     },
     "B5": {
+      "P0006": "added_later",
       "P0007": "data_quality",
       "P0019": "planted",
       "P0020": "planted",
@@ -142,9 +149,11 @@
       "P0075": "lookalike",
       "P0087": "lookalike",
       "P0090": "data_quality",
+      "P0101": "added_later",
       "P0110": "planted",
       "P0126": "planted",
       "P0130": "planted",
+      "P0131": "added_later",
       "P0132": "planted",
       "P0137": "planted",
       "P0138": "planted",
@@ -160,6 +169,7 @@
       "P0210": "planted",
       "P0215": "planted",
       "P0222": "planted",
+      "P0227": "added_later",
       "P0243": "lookalike"
     }
   }

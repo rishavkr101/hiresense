@@ -1,0 +1,21 @@
+# Words that say how strongly a sentence shows someone did the work. Matched on tokens from
+# the search tokenizer (lowercase, simple plurals folded), so "Owns" matches "own".
+
+# Doing the work: built, led, owned. Strength 1.0.
+strong_actions: [built, build, designed, design, led, lead, own, owned, architected, architect,
+  created, launched, ran, run, operated, operate, scaled, wrote, write, migrated, shipped,
+  delivered, managed, manage, drove, founded, authored, co-authored, published]
+
+# Taking part: developed, used, maintained. Strength 0.6.
+moderate_actions: [developed, develop, implemented, implement, used, use, maintained, maintain,
+  worked, supported, automated, configured, deployed, optimised, optimized, tuned, contributed,
+  contributor, handled, act, responded]
+
+# Not doing the work: if a sentence says only this, it is not evidence of experience
+# (rubric rule 2). Phrases, matched as consecutive tokens.
+weak_phrases: [exposure to, familiar with, familiarity with, worked alongside, alongside,
+  assisted, basic knowledge, interest in, interested in, learning, shadowed, observed,
+  understanding of, awareness of]
+
+# Words that negate a mention ("no Kafka experience").
+negations: ["no", without, never, "not"]

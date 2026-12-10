@@ -24,6 +24,7 @@ joined_phrases:
   oncall: on-call
   ci cd: ci/cd
   event driven: event-driven
+  high throughput: high-throughput
   post mortem: postmortem
   post-mortem: postmortem
   post mortems: postmortems

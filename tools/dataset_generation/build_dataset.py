@@ -5,6 +5,14 @@
 Deterministic: the same seed always produces byte-identical files (a test checks this).
 Planted and background profiles are shuffled together *before* ids are assigned, so an id
 says nothing about whether, or why, a profile was planted.
+
+Revisions. The dataset only changes in ways that keep every existing id and label valid:
+
+- **Revision 1** (P1): 80 planted and 170 background profiles, shuffled, ids P0001-P0250.
+- **Revision 2** (P4): 10 planted "paraphrase" profiles (``planted/paraphrase_evidence.py``)
+  replace 10 background profiles that were never labelled or referenced, keeping their ids
+  (``REVISION_2_SLOTS``). Re-shuffling would have renumbered every profile and invalidated
+  the 150 labels made against revision 1.
 """
 
 from __future__ import annotations
@@ -24,12 +32,28 @@ from tools.dataset_generation.background_profiles import (
     BackgroundVocabulary,
 )
 from tools.dataset_generation.hiring_briefs import HIRING_BRIEFS
-from tools.dataset_generation.planted import ALL_PLANTED
+from tools.dataset_generation.planted import ALL_PLANTED, paraphrase_evidence
 from tools.dataset_generation.planting import PlantedProfile, ProfileRecord
 
 DEFAULT_SEED = 2026
 AS_OF = YearMonth(2026, 12)
 TOTAL_PROFILES = 250
+REVISION = 2
+
+# Revision 2: id of a revision-1 background profile -> key of the planted profile replacing it.
+# Chosen once (seeded sample) among background ids that no label, test or document mentions.
+REVISION_2_SLOTS: dict[str, str] = {
+    "P0006": "b5-paraphrase-incident",
+    "P0021": "b1-paraphrase-distributed",
+    "P0028": "b2-paraphrase-llm-feature",
+    "P0101": "b5-paraphrase-linux",
+    "P0116": "b3-paraphrase-management",
+    "P0131": "b5-paraphrase-trap-incident",
+    "P0185": "b4-paraphrase-research",
+    "P0189": "b1-paraphrase-trap-distributed",
+    "P0227": "b5-paraphrase-scripting",
+    "P0230": "b2-paraphrase-trap-reporting",
+}
 
 PROFILES_FILE = "profiles.json"
 BRIEFS_FILE = "briefs.json"
@@ -51,8 +75,9 @@ class GeneratedDataset:
         }
 
 
-def build_dataset(seed: int = DEFAULT_SEED) -> GeneratedDataset:
-    _check_unique_keys(ALL_PLANTED)
+def build_dataset(seed: int = DEFAULT_SEED, revision: int = REVISION) -> GeneratedDataset:
+    """The dataset as of ``revision`` (earlier revisions are rebuilt for reproducibility checks)."""
+    _check_unique_keys((*ALL_PLANTED, *paraphrase_evidence.PLANTED))
     background_count = TOTAL_PROFILES - len(ALL_PLANTED)
     generator = BackgroundProfileGenerator(
         BackgroundVocabulary.from_yaml_file(), random.Random(seed), AS_OF
@@ -64,6 +89,8 @@ def build_dataset(seed: int = DEFAULT_SEED) -> GeneratedDataset:
         *((None, record) for record in background),
     ]
     random.Random(seed + 1).shuffle(entries)
+    if revision >= 2:
+        entries = _apply_revision_2(entries)
 
     profiles: list[dict[str, Any]] = []
     manifest_entries: list[dict[str, Any]] = []
@@ -76,8 +103,25 @@ def build_dataset(seed: int = DEFAULT_SEED) -> GeneratedDataset:
     return GeneratedDataset(
         profiles=profiles,
         briefs=[dict(brief) for brief in HIRING_BRIEFS],
-        manifest=_manifest(seed, len(profiles), manifest_entries),
+        manifest=_manifest(seed, revision, len(profiles), manifest_entries),
     )
+
+
+def _apply_revision_2(
+    entries: list[tuple[PlantedProfile | None, ProfileRecord]],
+) -> list[tuple[PlantedProfile | None, ProfileRecord]]:
+    """Puts each revision-2 profile in its slot; the slot must hold a background profile."""
+    by_key = {planted.key: planted for planted in paraphrase_evidence.PLANTED}
+    if set(REVISION_2_SLOTS.values()) != set(by_key):
+        raise ValueError("REVISION_2_SLOTS must name every revision-2 profile exactly once")
+    result = list(entries)
+    for profile_id, key in REVISION_2_SLOTS.items():
+        position = int(profile_id[1:]) - 1
+        if result[position][0] is not None:
+            raise ValueError(f"{profile_id} is planted in revision 1; it can't be replaced")
+        planted = by_key[key]
+        result[position] = (planted, planted.record)
+    return result
 
 
 def write_dataset(dataset: GeneratedDataset, output_dir: Path) -> None:
@@ -97,7 +141,9 @@ def _manifest_entry(profile_id: str, planted: PlantedProfile) -> dict[str, Any]:
     }
 
 
-def _manifest(seed: int, profile_count: int, entries: list[dict[str, Any]]) -> dict[str, Any]:
+def _manifest(
+    seed: int, revision: int, profile_count: int, entries: list[dict[str, Any]]
+) -> dict[str, Any]:
     return {
         "purpose": (
             "Generation record for analysis only. The agent and the labelling pass never read "
@@ -105,6 +151,8 @@ def _manifest(seed: int, profile_count: int, entries: list[dict[str, Any]]) -> d
         ),
         "generator": "tools/dataset_generation/build_dataset.py",
         "seed": seed,
+        "revision": revision,
+        "revision_2_slots": REVISION_2_SLOTS if revision >= 2 else {},
         "as_of": str(AS_OF),
         "profile_count": profile_count,
         "planted_count": len(entries),

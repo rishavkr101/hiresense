@@ -20,10 +20,12 @@ from hiresense.evaluation import (
     read_reference_labels,
 )
 from hiresense.models import RequirementSource
+from tools.dataset_generation.build_dataset import REVISION_2_SLOTS, build_dataset
 from tools.labelling.select_profiles import (
     KEYWORDS_FILE,
     PROFILES_PER_BRIEF,
     ProfileSelector,
+    SelectionReason,
     batch_document,
 )
 
@@ -87,25 +89,65 @@ def test_labels_cover_exactly_the_selected_profiles(
     }
 
     assert {label.key for label in labels} == selected
-    assert Counter(label.brief_id for label in labels) == dict.fromkeys(
-        batch["briefs"], PROFILES_PER_BRIEF
-    )
 
 
-def test_selection_is_reproducible(
+def test_first_pass_selected_thirty_per_brief_and_additions_are_revision_2(
     project_root: Path,
-    raw_profiles: list[Mapping[str, Any]],
-    requirements: ReferenceRequirements,
 ) -> None:
     batch = json.loads((project_root / "labels" / "labelling_batch.json").read_text("utf-8"))
-    manifest = json.loads((project_root / "data" / "planted_manifest.json").read_text("utf-8"))
+    for chosen in batch["briefs"].values():
+        added = {pid for pid, reason in chosen.items() if reason == SelectionReason.ADDED_LATER}
+        assert len(chosen) - len(added) == PROFILES_PER_BRIEF
+        assert added <= set(REVISION_2_SLOTS)
+
+
+def test_first_pass_selection_is_reproducible(
+    project_root: Path, requirements: ReferenceRequirements
+) -> None:
+    """The first pass chose from dataset revision 1, so it is re-run on a rebuild of it."""
+    batch = json.loads((project_root / "labels" / "labelling_batch.json").read_text("utf-8"))
+    first_pass = {
+        **batch,
+        "briefs": {
+            brief_id: {
+                pid: reason
+                for pid, reason in chosen.items()
+                if reason != SelectionReason.ADDED_LATER
+            }
+            for brief_id, chosen in batch["briefs"].items()
+        },
+    }
+    revision_1 = build_dataset(revision=1)
     keywords = yaml.safe_load(KEYWORDS_FILE.read_text(encoding="utf-8"))
 
-    selections = ProfileSelector(raw_profiles, manifest, keywords, batch["seed"]).select(
-        requirements.brief_ids
-    )
+    selections = ProfileSelector(
+        revision_1.profiles, revision_1.manifest, keywords, batch["seed"]
+    ).select(requirements.brief_ids)
 
-    assert batch_document(selections, batch["seed"]) == batch
+    assert batch_document(selections, batch["seed"]) == first_pass
+
+
+def test_revision_2_replaced_only_unlabelled_background_profiles(project_root: Path) -> None:
+    revision_1 = build_dataset(revision=1)
+    revision_2 = build_dataset()
+    planted_in_1 = {entry["profile_id"] for entry in revision_1.manifest["planted"]}
+    batch = json.loads((project_root / "labels" / "labelling_batch.json").read_text("utf-8"))
+    first_pass_ids = {
+        pid
+        for chosen in batch["briefs"].values()
+        for pid, reason in chosen.items()
+        if reason != SelectionReason.ADDED_LATER
+    }
+
+    changed = {
+        new["id"]
+        for old, new in zip(revision_1.profiles, revision_2.profiles, strict=True)
+        if old != new
+    }
+
+    assert changed == set(REVISION_2_SLOTS)
+    assert not changed & planted_in_1
+    assert not changed & first_pass_ids
 
 
 def test_about_a_third_of_each_brief_is_held_out(labels: list[ReferenceLabel]) -> None:

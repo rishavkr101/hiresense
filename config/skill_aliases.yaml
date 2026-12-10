@@ -1,25 +1,42 @@
-# Groups of terms that name the same skill or experience. Searching for any term in a
-# group also searches for the others (query expansion, strategy S1 "expand terms").
+# Skill vocabulary: what counts as the same skill, what is only adjacent, and what is
+# evidence too weak to confirm. This is data, not code: extend it without touching Python.
 #
-# Only true synonyms belong here. Adjacent skills (RabbitMQ for Kafka, C++ for Rust,
-# Triton for CUDA) are deliberately NOT aliases: they are a different skill, and using
-# them is a separate, flagged strategy that the recruiter must see.
+# skills      groups of true synonyms. Searching for any term also searches for the others
+#             (strategy S1, "expand terms"), and the evidence scorer accepts any of them.
+# adjacent    related but different skills (RabbitMQ is not Kafka, C++ is not Rust).
+#             Evidence of only these is "not met", flagged "adjacent". The B4 relaxed
+#             scenario may accept them, with the recruiter's approval.
+# unverified  evidence that can't confirm the skill on its own (an arXiv preprint is not
+#             peer-reviewed research): "unknown".
+#
+# Keys of adjacent and unverified must be keys of skills.
 
 skills:
   kafka: [apache kafka, kafka streams, kafka connect, confluent, confluent platform]
   java: [jvm, spring boot, spring]
   go: [golang]
+  rust: [rust-lang, tokio]
   kubernetes: [k8s, eks, gke, aks]
   pci-dss: [pci compliance, payment card industry]
   linux: [rhel, red hat, ubuntu, centos, debian, unix]
-  scripting: [bash, shell, shell scripting, perl, powershell]
-  incident handling: [incident response, incident commander, incident management, on-call, postmortem, sev-1, pagerduty]
+  scripting: [bash, shell, shell scripting, perl, powershell, python]
+  incident handling: [incident, incident response, incident commander, incident management, on-call, postmortem, sev-1, pagerduty, first responder]
   site reliability engineering: [sre, site reliability engineer]
-  distributed systems: [microservices, event-driven, high throughput, horizontally scaled]
-  llm inference serving: [inference serving, model serving, vllm, tensorrt-llm, text generation inference, llm serving]
+  distributed systems: [distributed, microservices, event-driven, high throughput, horizontally scaled]
+  llm inference serving: [llm inference, inference serving, model serving, vllm, tensorrt-llm, text generation inference, llm serving, inference engine]
   cuda: [cuda kernels, gpu kernels]
-  published research: [publications, papers, paper, peer-reviewed]
-  machine learning: [ml, model training, pytorch, tensorflow, scikit-learn]
-  large language models: [llm, llms, rag, langchain, generative ai, genai]
-  people management: [engineering manager, direct reports, people manager]
+  published research: [publications, published, papers, paper, peer-reviewed, neurips, icml, iclr, acl, emnlp, mlsys]
+  machine learning: [ml, model training, pytorch, tensorflow, scikit-learn, recommendation model, ranking model, fraud model]
+  large language models: [llm, llms, rag, langchain, generative ai, genai, retrieval-augmented]
+  people management: [managing a team, managed a team, manage a team, engineering manager, direct reports, people manager, line manager]
   fintech: [payments, financial technology]
+
+adjacent:
+  kafka: [rabbitmq, pulsar, apache pulsar, kinesis, activemq]
+  rust: [c++]
+  cuda: [triton, openai triton, opencl, rocm]
+  published research: [patent, patents, conference talk, tech talk, blog post]
+  pci-dss: [iso 27001]
+
+unverified:
+  published research: [arxiv, preprint, preprints]

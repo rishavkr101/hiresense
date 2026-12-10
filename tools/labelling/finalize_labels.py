@@ -38,17 +38,21 @@ HOLDOUT_FRACTION = 1 / 3
 
 
 def assign_splits(
-    labels: Iterable[ReferenceLabel], seed: int = DEFAULT_SEED
+    labels: Iterable[ReferenceLabel], seed: int = DEFAULT_SEED, *, by_brief: bool = True
 ) -> list[ReferenceLabel]:
-    """Returns the labels with ``split`` set, sorted by (brief, profile)."""
+    """Returns the labels with ``split`` set, sorted by (brief, profile).
+
+    Groups are (brief, grade); with ``by_brief=False`` just grade, for small batches where a
+    per-brief group would hold one or two labels and the rounding would hold out none.
+    """
     groups: dict[tuple[str, int], list[ReferenceLabel]] = defaultdict(list)
     for label in labels:
-        groups[(label.brief_id, int(label.grade))].append(label)
+        groups[(label.brief_id if by_brief else "all", int(label.grade))].append(label)
 
     result: list[ReferenceLabel] = []
-    for (brief_id, grade), members in sorted(groups.items()):
-        ordered = sorted(members, key=lambda label: label.profile_id)
-        random.Random(f"{seed}-{brief_id}-{grade}").shuffle(ordered)
+    for (group_name, grade), members in sorted(groups.items()):
+        ordered = sorted(members, key=lambda label: label.key)
+        random.Random(f"{seed}-{group_name}-{grade}").shuffle(ordered)
         holdout_count = round(len(ordered) * HOLDOUT_FRACTION)
         for position, label in enumerate(ordered):
             split = LabelSplit.HOLDOUT if position < holdout_count else LabelSplit.TUNE

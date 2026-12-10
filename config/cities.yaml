@@ -2,6 +2,10 @@
 # This is data, not code: add a city or spelling here without touching Python.
 # Matching ignores case and extra spaces.
 
+# Every city below is in this country. A location requirement such as "anywhere in India"
+# accepts any listed city, or location text that names the country.
+country: India
+
 # Canonical city name -> other spellings that mean the same city.
 cities:
   Bengaluru: [Bangalore, Banglore, BLR, Bangalore Urban]

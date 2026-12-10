@@ -13,17 +13,21 @@ from hiresense.models.brief_requirements import (
 from hiresense.models.candidate_profile import CandidateProfile, EmploymentRecord
 from hiresense.models.hiring_brief import HiringBrief
 from hiresense.models.requirement_assessment import (
+    AssessmentFlag,
     EvidenceQuote,
+    NotMetReason,
     RequirementAssessment,
     Verdict,
 )
 from hiresense.models.year_month import YearMonth
 
 __all__ = [
+    "AssessmentFlag",
     "CandidateProfile",
     "EmploymentRecord",
     "EvidenceQuote",
     "HiringBrief",
+    "NotMetReason",
     "ParsedBrief",
     "Requirement",
     "RequirementAssessment",
