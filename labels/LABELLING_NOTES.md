@@ -86,7 +86,8 @@ correctly excludes them; the scenario comparison is where they are expected to a
 - **Single labeller per brief, and an AI one.** Labels are not independent human judgements;
   there is no inter-annotator agreement score. Mitigations: a written rubric, blindness to
   the manifest, mechanical checks, the comparison with designed outcomes, and a 20-label
-  human spot-check (`MANIFEST_AGREEMENT.md`).
+  human spot-check (`MANIFEST_AGREEMENT.md`): all 20 agreed with, three of them noted as
+  judgement calls that don't change the grade.
 - **Same model family as the system's LLM.** Errors could be correlated with the agent's
   parsing. The evidence scorer that decides verdicts is not an LLM, which limits this risk.
 - **The rubric author also wrote the profiles.** Leakage is controlled by keeping the labeller

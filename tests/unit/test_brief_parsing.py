@@ -175,6 +175,90 @@ def test_no_skill_must_have_makes_the_brief_blocking_whatever_the_model_says() -
     assert parsed.clarifying_questions == BLOCKING_QUESTIONS
 
 
+def _answered_b2() -> str:
+    from hiresense.brief_parsing import brief_with_answers
+
+    return brief_with_answers(
+        BRIEFS["B2"],
+        [
+            (
+                "Which role?",
+                "An engineer who builds machine-learning or LLM-powered features and ships "
+                "them to production.",
+            ),
+            ("Which city?", "Bengaluru only."),
+        ],
+    )
+
+
+def test_once_answered_a_brief_with_an_other_type_must_have_goes_ahead() -> None:
+    """Live finding: the model filed "ships ML features to production" as "other" and said
+    not blocking; the skill-only rule blocked it anyway, and the run failed."""
+    draft = _draft(
+        _requirement(
+            category="location", text="Based in Bengaluru", source_quote="Bengaluru only."
+        ),
+        _requirement(
+            category="other",
+            text="Ships ML or LLM-powered features to production",
+            source_quote="builds machine-learning or LLM-powered features",
+        ),
+    )
+
+    parsed = TASK.interpret(draft, _answered_b2())
+
+    assert not parsed.blocking
+
+
+def test_once_answered_the_models_blocking_flag_does_not_ask_again() -> None:
+    draft = _draft(
+        _requirement(
+            category="other",
+            text="Ships ML or LLM-powered features to production",
+            source_quote="builds machine-learning or LLM-powered features",
+        ),
+        blocking=True,
+    )
+
+    assert not TASK.interpret(draft, _answered_b2()).blocking
+
+
+@pytest.mark.parametrize(
+    "text", ["Not pure reporting or BI work", "No agency work", "Non-BI role", "Without BI"]
+)
+def test_a_negative_must_have_is_sent_back_for_repair(text: str) -> None:
+    """Live finding: "Pure reporting or BI work does not count" became its own must-have,
+    which no profile can show, so nobody qualified."""
+    with pytest.raises(InvalidDraftError) as error:
+        TASK.interpret(
+            _draft(_requirement(category="other", text=text, source_quote="Bengaluru only.")),
+            _answered_b2(),
+        )
+
+    assert "nobody's profile shows what they don't do" in str(error.value)
+
+
+def test_an_exclusion_inside_a_definition_is_fine() -> None:
+    draft = _draft(
+        _requirement(
+            category="other",
+            text="Ships ML or LLM-powered features to production",
+            source_quote="builds machine-learning or LLM-powered features",
+            definition="Ships ML features to users; pure reporting or BI work does not count.",
+        )
+    )
+
+    assert not TASK.interpret(draft, _answered_b2()).blocking
+
+
+def test_once_answered_a_brief_with_only_facts_is_still_blocking() -> None:
+    draft = _draft(
+        _requirement(category="location", text="Based in Bengaluru", source_quote="Bengaluru only.")
+    )
+
+    assert TASK.interpret(draft, _answered_b2()).blocking
+
+
 def test_b1_separates_must_haves_from_preferences_without_the_llm() -> None:
     """Design test 5 (mock mode: the rule-based parser)."""
     parsed = PARSER.parse(BRIEFS["B1"])

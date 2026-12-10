@@ -14,6 +14,7 @@ second opinion, which can only raise a "not found".
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
@@ -21,7 +22,7 @@ from typing import Final
 
 from hiresense.brief_parsing import BriefParseTask, brief_with_answers
 from hiresense.evidence_scoring import EvidenceScorer
-from hiresense.llm import LLMGateway
+from hiresense.llm import LLMGateway, TaskResult
 from hiresense.mcp_client import ProfileToolsClient, ToolCallFailedError, ToolCallRejectedError
 from hiresense.models import (
     AssessmentRecord,
@@ -42,6 +43,7 @@ from hiresense.profile_tools import SaveReceipt
 from hiresense.ranking import EvidenceReranker
 from hiresense.second_opinion import (
     SecondOpinionRequest,
+    SecondOpinionResult,
     SecondOpinionTask,
     second_opinion_records,
 )
@@ -134,11 +136,13 @@ class ShortlistAgent:
         *,
         limits: RunLimits,
         max_second_opinions: int = 10,
+        parallel_llm_calls: int = 5,
     ) -> None:
         self._stores = stores
         self._skills = skills
         self._limits = limits
         self._max_second_opinions = max_second_opinions
+        self._parallel_llm_calls = max(1, parallel_llm_calls)
         self._profiles: dict[str, NormalizedProfile] = {}  # profiles never change: shared
 
     # --- public actions ---
@@ -874,10 +878,23 @@ class ShortlistAgent:
             memory = self.memory(run_id)
             update = {"second_opinions_used": used + len(checked)}
             self._save(run_id, memory.model_copy(update=update))
-        for candidate, open_ones, _ in checked:
-            result = self._skills.gateway.run(
-                self._skills.second_opinion, SecondOpinionRequest(candidate, open_ones), run_id
-            )
+        # Independent checks, so they run a few at a time; the gateway's budget check holds
+        # for calls in flight together. Results are stored in the order the cases were ranked.
+        limit = asyncio.Semaphore(self._parallel_llm_calls)
+
+        async def check(
+            candidate: NormalizedProfile, open_ones: tuple[Requirement, ...]
+        ) -> TaskResult[SecondOpinionResult]:
+            async with limit:
+                return await asyncio.to_thread(
+                    self._skills.gateway.run,
+                    self._skills.second_opinion,
+                    SecondOpinionRequest(candidate, open_ones),
+                    run_id,
+                )
+
+        results = await asyncio.gather(*(check(c, o) for c, o, _ in checked))
+        for result in results:
             self._stores.assessments.append(run_id, second_opinion_records(result))
         if unchecked:
             step = self._stores.recorder.record(

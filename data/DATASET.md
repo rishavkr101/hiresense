@@ -1,7 +1,8 @@
 # Dataset
 
-All data here is **synthetic**: invented people at invented companies. No real person or
-company is described.
+All data here is **synthetic**: invented people at invented companies. The profiles that
+test specific behaviour were written by us, one by one; the rest come from a seeded
+generator (details below). No real person or company is described.
 
 | File | Contents |
 |---|---|
@@ -22,7 +23,8 @@ uv run python -m tools.dataset_generation.build_dataset   # default seed 2026
 The build is deterministic: the same seed gives byte-identical files, and a test checks that
 the committed files match a fresh build.
 
-1. **90 planted profiles**, written with an AI assistant, one by one rather than from templates, in
+1. **90 planted profiles, written by us** one by one (drafted with an AI assistant and
+   reviewed by hand), not from templates, in
    `tools/dataset_generation/planted/`, one file per brief plus one for data-quality cases.
    Each is written for a purpose: strong fit, near miss (exactly one must-have fails),
    provisional (a must-have can't be confirmed), hidden fit (keyword search misses it),
@@ -83,7 +85,7 @@ test checks that revision 2 changed only the 10 chosen profiles.
   several problems in one profile.
 - **Template bias.** Background profiles reuse a fixed set of sentences, so they are easier
   to tell apart from planted ones than real profiles would be.
-- **One author.** The same assistant wrote the profiles and the briefs, so phrasing may be
-  more consistent than in real data, which flatters keyword and embedding matching alike.
+- **One author team.** The same people wrote the planted profiles and the briefs, so phrasing
+  may be more consistent than in real data, which flatters keyword and embedding matching alike.
 - **Label leakage risk.** The labelling pass is done blind, without the manifest, to reduce
   the chance that labels simply repeat the generator's intent.

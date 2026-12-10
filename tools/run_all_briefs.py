@@ -80,9 +80,9 @@ async def run_briefs(
             print(f"\n{brief_id}: {brief['text'][:80]}")
             if run.status is RunStatus.AWAITING_CLARIFICATION:
                 questions = agent.memory(run.run_id).clarification_questions
-                answers = list(reference.brief(brief_id).clarification_answers.values())
+                scripted = list(reference.brief(brief_id).clarification_answers.items())
                 print(f"  paused with {len(questions)} questions; answering with the script")
-                agent.answer_clarification(run.run_id, list(zip(questions, answers, strict=False)))
+                agent.answer_clarification(run.run_id, scripted)
                 run = await agent.advance(run.run_id, tools)
             if run.status is RunStatus.AWAITING_REQUIREMENT_APPROVAL:
                 proposal = agent.memory(run.run_id).pending_change

@@ -65,6 +65,7 @@ class Harness:
         *,
         mode: LLMMode = LLMMode.LIVE,
         limits: RunLimits | None = None,
+        reuse_recordings: bool = True,
     ) -> None:
         clock = ManualClock()
         database = Database.open(":memory:")
@@ -82,6 +83,7 @@ class Harness:
             recorder,
             provider="scripted",
             model="claude-opus-5-5",
+            reuse_recordings=reuse_recordings,
         )
         self.run_id = self.runs.create(
             "brief", limits or RunLimits(max_steps=20, max_tokens=50_000, max_cost_usd=0.5)
@@ -181,6 +183,51 @@ def test_no_call_is_made_when_the_worst_case_breaks_the_budget(tmp_path: Path) -
     assert client.requests == []
 
 
+def test_parallel_calls_cannot_together_break_the_budget(tmp_path: Path) -> None:
+    """While one call is in flight its worst case is reserved, so a second call that would
+    fit on its own, but not on top of the first, is refused."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+
+    first_in_flight, release = threading.Event(), threading.Event()
+
+    class SlowClient(ScriptedChatClient):
+        def complete(self, request):  # type: ignore[no-untyped-def]
+            first_in_flight.set()
+            release.wait(timeout=5)
+            return super().complete(request)
+
+    client = SlowClient([reply(GOOD), reply(GOOD)])
+    # each worst case: 100 + 500 = 600 tokens; room for one, not two
+    harness = Harness(
+        tmp_path, client, limits=RunLimits(max_steps=20, max_tokens=1_000, max_cost_usd=0.5)
+    )
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(harness.ask, "first question")
+        assert first_in_flight.wait(timeout=5)
+        second = harness.ask("second question")  # while the first is still in flight
+        release.set()
+        first_result = first.result(timeout=5)
+
+    assert first_result.outcome is TaskOutcome.LLM
+    assert second.outcome is TaskOutcome.FALLBACK
+    assert second.fallback_reason is not None
+    assert second.fallback_reason.startswith("budget")
+    assert len(client.requests) == 1
+
+
+def test_after_a_task_finishes_its_reservation_is_released(tmp_path: Path) -> None:
+    client = ScriptedChatClient([reply(GOOD), reply(GOOD)])
+    harness = Harness(
+        tmp_path, client, limits=RunLimits(max_steps=20, max_tokens=1_000, max_cost_usd=0.5)
+    )
+
+    assert harness.ask("first").outcome is TaskOutcome.LLM
+    # the first used far less than its 600-token worst case; the second fits again
+    assert harness.ask("second").outcome is TaskOutcome.LLM
+
+
 def test_the_token_cap_counts_against_the_token_budget(tmp_path: Path) -> None:
     client = ScriptedChatClient([reply(GOOD)])
     limits = RunLimits(max_steps=20, max_tokens=599, max_cost_usd=0.5)  # needs 100 + 500
@@ -202,6 +249,24 @@ def test_an_identical_request_is_answered_from_the_recording_at_no_cost(tmp_path
     assert result.llm_call is not None
     assert result.llm_call.served_from_cache
     assert result.llm_call.cost_usd == 0.0
+
+
+def test_with_reuse_off_a_repeated_request_is_asked_again_and_paid_for(tmp_path: Path) -> None:
+    Harness(tmp_path, ScriptedChatClient([reply(GOOD)])).ask()
+    again = Harness(tmp_path, ScriptedChatClient([reply(GOOD)]), reuse_recordings=False)
+
+    result = again.ask()
+
+    assert result.llm_call is not None
+    assert not result.llm_call.served_from_cache
+    assert result.llm_call.cost_usd > 0
+
+
+def test_replay_mode_reads_recordings_even_with_reuse_off(tmp_path: Path) -> None:
+    Harness(tmp_path, ScriptedChatClient([reply(GOOD)])).ask()
+    replay = Harness(tmp_path, None, mode=LLMMode.REPLAY, reuse_recordings=False)
+
+    assert replay.ask().value == "Kafka"
 
 
 def test_replay_mode_needs_no_client_and_falls_back_without_a_recording(tmp_path: Path) -> None:

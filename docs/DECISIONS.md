@@ -807,3 +807,51 @@ describes people rather than naming them can be applied.
   companies") and "make Kubernetes mandatory" (proposal, comparison, approval, new search)
   were read correctly by the LLM.
 
+---
+
+## D41. Clarified briefs and exclusion clauses in the brief parser
+
+**Decision.** Two parser rules. (1) Before the recruiter answers, a brief with no skill
+must-have is blocking: there is nothing meaningful to search for. Once the recruiter has
+answered, the questions are settled: the brief goes ahead if it has any must-have judged
+from evidence (a skill, or described work such as "ships ML features to production"),
+whatever the model's flag says. We never ask twice. (2) A must-have can't be negative
+("Not pure BI work", "No agency work"): a profile can't show what someone doesn't do, so
+such a requirement would be "not found" for everyone. The model is asked to fold the
+exclusion into the definition of the requirement it narrows; a negative must-have is
+sent back for the usual one repair.
+
+**Why.** Work-type must-haves are legitimate role definitions, and exclusions are
+clarifications, not requirements. Both rules are general and checked in code.
+
+---
+
+## D42. Second opinions run in parallel, under a shared budget ledger
+
+**Decision.** The agent checks "not found" candidates a few at a time
+(`PARALLEL_LLM_CALLS`, default 5), still most promising first and stored in that order.
+The gateway keeps a per-run ledger of spending not yet on the run's totals: every call in
+flight is reserved at its worst case (counted input + the task's output cap), and replaced
+by its actual cost when it returns. Every budget check counts the ledger, so parallel calls
+can't together break the token or cost cap.
+
+**Why.** Second opinions are independent, and one at a time they dominated the agent's
+latency on hard briefs. A budget check that ignores calls in flight would let five calls
+each pass against the same remaining budget.
+
+---
+
+## D43. Evaluation method: baseline vs improved on the holdout
+
+**Decision.** The system baseline is the obvious LLM-heavy design: one keyword search, then
+an LLM reads every candidate's whole profile and judges each must-have (5 calls at a time).
+Both systems share the brief parser, the MCP profile tools and the run budget, and get the
+same recruiter answers; recorded replies are never reused during measurement
+(`LLM_REUSE_RECORDINGS=false`), so every run pays and waits for real calls. Whole runs are
+repeated 3 times per brief; verdict accuracy is measured once over every holdout
+(profile, must-have) pair. Results and raw data are in `reports/evaluation.md` and
+`reports/evaluation/`.
+
+**Why.** The comparison should isolate how candidates are found and judged, state its
+conditions and run count, and let anyone re-render the report without spending anything.
+

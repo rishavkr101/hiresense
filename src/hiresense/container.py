@@ -280,6 +280,7 @@ class Container:
             self.trace_recorder,
             provider=self.settings.llm_provider.value,
             model=self.settings.llm_model,
+            reuse_recordings=self.settings.llm_reuse_recordings,
         )
 
     @cached_property
@@ -364,4 +365,5 @@ class Container:
             skills,
             limits=self.run_limits,
             max_second_opinions=self.settings.max_second_opinions,
+            parallel_llm_calls=self.settings.parallel_llm_calls,
         )

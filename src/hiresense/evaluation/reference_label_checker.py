@@ -109,3 +109,8 @@ def _quote_problem(record: Mapping[str, Any], quote: EvidenceQuote) -> str | Non
     if quote.quote not in text:
         return f"quote {quote.quote!r} is not in {quote.source_field!r}"
     return None
+
+
+def quote_is_exact(record: Mapping[str, Any], quote: EvidenceQuote) -> bool:
+    """Whether the quote is copied exactly from the profile field it cites."""
+    return _quote_problem(record, quote) is None

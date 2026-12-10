@@ -50,6 +50,9 @@ class Settings(BaseSettings):
     llm_base_url: str | None = None  # required for openai_compatible; unused for anthropic
     llm_api_key: SecretStr | None = None
     llm_cache_dir: Path = Path(".cache/llm")  # recorded responses: the cache, and replay mode
+    # Live mode: answer a repeated request from its recording. Off for measurements, so every
+    # run pays and waits for real calls (replies are still recorded, for replay mode).
+    llm_reuse_recordings: bool = True
     llm_timeout_seconds: PositiveFloat = 90.0
     llm_network_retries: int = Field(default=3, ge=0, le=10)  # timeouts, 429s, 5xx
     llm_effort: str | None = "low"  # Anthropic only: how much the model thinks before answering
@@ -58,6 +61,7 @@ class Settings(BaseSettings):
     max_steps: PositiveInt = 150  # every trace step (each profile read is one): a runaway guard
     max_rounds: PositiveInt = 6  # search rounds; the agent's main loop limit
     max_second_opinions: int = Field(default=10, ge=0)  # LLM checks of "not found" per run
+    parallel_llm_calls: int = Field(default=5, ge=1, le=20)  # second opinions at once
     max_tokens_per_run: PositiveInt = 40_000
     max_cost_usd_per_run: PositiveFloat = 0.05
 

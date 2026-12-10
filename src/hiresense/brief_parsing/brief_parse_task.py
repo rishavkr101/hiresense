@@ -8,6 +8,9 @@ sentences against it), and drafts clarifying questions. Code then checks the ans
 - numbers must be consistent ("5-8 years": min 5, max 8; an either-or needs two options);
 - whether the brief is blocking is decided by a rule as well as by the model: with no
   skill must-have there is nothing meaningful to search for, so the recruiter is asked.
+  Once the recruiter has answered, the questions are settled: the brief goes ahead if it
+  has any must-have the evidence can be judged on (a skill, or other work such as "ships
+  ML features to production"), whatever the model's flag says; we never ask twice.
 
 Anything the checks reject goes back to the model once; after that, the rule-based parser
 reads the brief instead.
@@ -15,11 +18,12 @@ reads the brief instead.
 
 from __future__ import annotations
 
+import re
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
-from hiresense.brief_parsing.recruiter_answers import mark_clarification_sources
+from hiresense.brief_parsing.recruiter_answers import ANSWERS_HEADING, mark_clarification_sources
 from hiresense.brief_parsing.rule_based_brief_parser import (
     BLOCKING_QUESTIONS,
     RuleBasedBriefParser,
@@ -33,6 +37,13 @@ from hiresense.models import (
     RequirementSource,
     StepAction,
 )
+
+# Must-haves the evidence scorer judges from what the profile says (not facts like city).
+JUDGED_FROM_EVIDENCE = frozenset({RequirementCategory.SKILL, RequirementCategory.OTHER})
+
+
+# A must-have that only says what the candidate must not be ("Not pure BI work").
+_NEGATIVE = re.compile(r"^\s*(not|no|non[- ]|never|without|excluding|except)\b", re.IGNORECASE)
 
 
 class RequirementDraft(BaseModel):
@@ -84,11 +95,17 @@ a "must". People with the right experience often hold other titles. Express what
 implies (seniority, the work itself) as "inferred" requirements or as assumptions.
 
 The brief may end with the recruiter's answers to earlier clarifying questions: treat each
-answer as a statement of what is required, and quote it like the brief.
+answer as a statement of what is required, and quote it like the brief. Answered questions
+are settled: do not ask them again, and set blocking to false unless the answers still
+leave no requirement to search for.
 
 Write clarifying questions only where the answer would change who is shortlisted. Set
 blocking to true when the must-haves cannot be determined from the brief (for example, the
 role itself is unclear). Record assumptions you made instead of asking.
+
+An exclusion ("pure reporting does not count", "no agency work") is never a requirement of
+its own: a profile can't show what someone doesn't do. Put it in the definition of the
+requirement it narrows.
 
 Never use name, gender, age, college or prestige as a requirement.\
 """
@@ -122,6 +139,13 @@ class BriefParseTask(LLMTask[str, BriefDraft, ParsedBrief]):
                     f"{label}: the role's title is not a must-have; people with the right "
                     "experience hold other titles. Make it inferred, or an assumption"
                 )
+            if item.kind == "must" and _NEGATIVE.match(item.text):
+                problems.append(
+                    f"{label}: a must-have has to be something a profile can show; nobody's "
+                    "profile shows what they don't do. Fold it into the definition of the "
+                    "requirement it narrows (e.g. 'ships ML features to production; pure BI "
+                    "work does not count')"
+                )
             kind = RequirementKind(item.kind)
             counters[kind] = counters.get(kind, 0) + 1
             try:
@@ -149,10 +173,14 @@ class BriefParseTask(LLMTask[str, BriefDraft, ParsedBrief]):
         if problems:
             raise InvalidDraftError(problems)
 
-        has_skill = any(
-            r.is_must_have and r.category is RequirementCategory.SKILL for r in requirements
-        )
-        blocking = draft.blocking or not has_skill
+        if ANSWERS_HEADING in task_input:  # the recruiter has answered: never block on taste
+            blocking = not any(
+                r.is_must_have and r.category in JUDGED_FROM_EVIDENCE for r in requirements
+            )
+        else:
+            blocking = draft.blocking or not any(
+                r.is_must_have and r.category is RequirementCategory.SKILL for r in requirements
+            )
         questions = tuple(q.strip() for q in draft.clarifying_questions if q.strip())
         if blocking and not questions:
             questions = BLOCKING_QUESTIONS
