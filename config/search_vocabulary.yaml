@@ -1,0 +1,32 @@
+# How search text is cut into tokens. This is data, not code: add a term here without
+# touching Python. Used for profiles and queries alike, so both are always cut the same way.
+
+# Terms whose symbols are part of the name. A generic tokenizer drops or splits them
+# ("C++" -> nothing, "C#" -> nothing, ".NET" -> "net"), so they are matched first, whole.
+protected_terms:
+  - c++
+  - c#
+  - f#
+  - .net
+  - asp.net
+  - node.js
+  - vue.js
+  - next.js
+  - ci/cd
+  - a/b
+
+# Different spellings of one term, rewritten to a single token before splitting, so
+# "PCI DSS", "PCI-DSS" and "PCIDSS" all become the same token.
+joined_phrases:
+  pci dss: pci-dss
+  pcidss: pci-dss
+  on call: on-call
+  oncall: on-call
+  ci cd: ci/cd
+  event driven: event-driven
+  post mortem: postmortem
+  post-mortem: postmortem
+  post mortems: postmortems
+  post-mortems: postmortems
+  sev 1: sev-1
+  sev1: sev-1

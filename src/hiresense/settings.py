@@ -58,6 +58,7 @@ class Settings(BaseSettings):
     # --- Retrieval ---
     vector_index: VectorIndexKind = VectorIndexKind.FLAT
     embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embedding_cache_dir: Path = Path(".cache/embeddings")  # model download, ~90 MB, once
 
     # --- Storage and files ---
     database_path: Path = Path(".data/hiresense.db")

@@ -1,0 +1,25 @@
+# Groups of terms that name the same skill or experience. Searching for any term in a
+# group also searches for the others (query expansion, strategy S1 "expand terms").
+#
+# Only true synonyms belong here. Adjacent skills (RabbitMQ for Kafka, C++ for Rust,
+# Triton for CUDA) are deliberately NOT aliases: they are a different skill, and using
+# them is a separate, flagged strategy that the recruiter must see.
+
+skills:
+  kafka: [apache kafka, kafka streams, kafka connect, confluent, confluent platform]
+  java: [jvm, spring boot, spring]
+  go: [golang]
+  kubernetes: [k8s, eks, gke, aks]
+  pci-dss: [pci compliance, payment card industry]
+  linux: [rhel, red hat, ubuntu, centos, debian, unix]
+  scripting: [bash, shell, shell scripting, perl, powershell]
+  incident handling: [incident response, incident commander, incident management, on-call, postmortem, sev-1, pagerduty]
+  site reliability engineering: [sre, site reliability engineer]
+  distributed systems: [microservices, event-driven, high throughput, horizontally scaled]
+  llm inference serving: [inference serving, model serving, vllm, tensorrt-llm, text generation inference, llm serving]
+  cuda: [cuda kernels, gpu kernels]
+  published research: [publications, papers, paper, peer-reviewed]
+  machine learning: [ml, model training, pytorch, tensorflow, scikit-learn]
+  large language models: [llm, llms, rag, langchain, generative ai, genai]
+  people management: [engineering manager, direct reports, people manager]
+  fintech: [payments, financial technology]
