@@ -14,6 +14,16 @@ from hiresense.storage.assessment_repository import (
     SecondOpinionNotAllowedError,
 )
 from hiresense.storage.database import SCHEMA_VERSION, Database, SchemaVersionError
+from hiresense.storage.feedback_repository import FeedbackRepository, StoredFeedback
+from hiresense.storage.idempotency_repository import (
+    IdempotencyRepository,
+    InProgress,
+    KeyReusedError,
+    Replay,
+    Reservation,
+    Reserved,
+    request_fingerprint,
+)
 from hiresense.storage.requirement_repository import (
     RequirementChangeError,
     RequirementRepository,
@@ -29,14 +39,23 @@ __all__ = [
     "ApprovalRepository",
     "AssessmentRepository",
     "Database",
+    "FeedbackRepository",
+    "IdempotencyRepository",
+    "InProgress",
     "IssuedApproval",
+    "KeyReusedError",
+    "Replay",
     "RequirementChangeError",
     "RequirementRepository",
     "RequirementStatus",
+    "Reservation",
+    "Reserved",
     "RunNotFoundError",
     "RunRepository",
     "SchemaVersionError",
     "SecondOpinionNotAllowedError",
     "ShortlistRepository",
+    "StoredFeedback",
     "TraceStepRepository",
+    "request_fingerprint",
 ]

@@ -5,6 +5,7 @@ from hiresense.shortlist_agent.agent_memory import (
     AgentMemory,
     DraftShortlist,
     EvidenceLine,
+    RankingAdjustments,
     RequirementChange,
     RoundObservation,
     SearchPlan,
@@ -17,8 +18,23 @@ from hiresense.shortlist_agent.candidate_standing import (
     standing,
     standings,
 )
+from hiresense.shortlist_agent.feedback_task import FeedbackTask
 from hiresense.shortlist_agent.planner_task import PlannerTask, PlanningRequest
 from hiresense.shortlist_agent.rationale_task import RationaleRequest, RationaleTask
+from hiresense.shortlist_agent.recruiter_feedback import (
+    FeedbackEffect,
+    FeedbackEffectKind,
+    FeedbackRequest,
+    ListedCandidate,
+    RecruiterFeedback,
+    read_feedback_with_rules,
+)
+from hiresense.shortlist_agent.scenario_comparison import (
+    ScenarioComparison,
+    ScenarioOutcome,
+    TradeOff,
+    compare_scenarios,
+)
 from hiresense.shortlist_agent.search_planning import (
     NextStep,
     NextStepKind,
@@ -44,17 +60,26 @@ __all__ = [
     "AgentStores",
     "DraftShortlist",
     "EvidenceLine",
+    "FeedbackEffect",
+    "FeedbackEffectKind",
+    "FeedbackRequest",
+    "FeedbackTask",
+    "ListedCandidate",
     "NextStep",
     "NextStepKind",
     "PlannerTask",
     "PlanningMenu",
     "PlanningRequest",
+    "RankingAdjustments",
     "RationaleRequest",
     "RationaleTask",
+    "RecruiterFeedback",
     "RequirementChange",
     "RoundObservation",
     "RuleBasedPlanner",
     "RunStateError",
+    "ScenarioComparison",
+    "ScenarioOutcome",
     "SearchPlan",
     "SearchState",
     "SearchStrategies",
@@ -65,6 +90,9 @@ __all__ = [
     "StopDecision",
     "StoppingRules",
     "Strategy",
+    "TradeOff",
+    "compare_scenarios",
+    "read_feedback_with_rules",
     "relaxation_gains",
     "standing",
     "standings",

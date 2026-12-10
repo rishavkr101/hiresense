@@ -52,6 +52,7 @@ from hiresense.settings import LLMMode, LLMProvider, Settings
 from hiresense.shortlist_agent import (
     AgentSkills,
     AgentStores,
+    FeedbackTask,
     PlannerTask,
     RationaleTask,
     RuleBasedPlanner,
@@ -64,6 +65,8 @@ from hiresense.storage import (
     ApprovalRepository,
     AssessmentRepository,
     Database,
+    FeedbackRepository,
+    IdempotencyRepository,
     RequirementRepository,
     RunRepository,
     ShortlistRepository,
@@ -211,6 +214,14 @@ class Container:
         return ShortlistRepository(self.database, self.approval_repository, self.clock)
 
     @cached_property
+    def feedback_repository(self) -> FeedbackRepository:
+        return FeedbackRepository(self.database, self.clock)
+
+    @cached_property
+    def idempotency_repository(self) -> IdempotencyRepository:
+        return IdempotencyRepository(self.database, self.clock)
+
+    @cached_property
     def trace_step_repository(self) -> TraceStepRepository:
         return TraceStepRepository(self.database)
 
@@ -330,6 +341,7 @@ class Container:
             runs=self.run_repository,
             requirements=self.requirement_repository,
             assessments=self.assessment_repository,
+            feedback=self.feedback_repository,
             recorder=self.trace_recorder,
         )
         skills = AgentSkills(
@@ -338,6 +350,7 @@ class Container:
             second_opinion=self.second_opinion_task,
             planner_task=PlannerTask(),
             rationale_task=RationaleTask(),
+            feedback_task=FeedbackTask(),
             normalizer=self.profile_normalizer,
             scorer=self.evidence_scorer,
             reranker=self.evidence_reranker,

@@ -42,7 +42,10 @@ class StepAction(StrEnum):
     REFLECT = "reflect"
     WRITE_RATIONALE = "write_rationale"
     INTERPRET_FEEDBACK = "interpret_feedback"
+    APPLY_FEEDBACK = "apply_feedback"  # what the recruiter's feedback changed in the run
     REQUEST_APPROVAL = "request_approval"
+    APPROVE_SHORTLIST = "approve_shortlist"  # the recruiter approved the draft
+    REJECT_SHORTLIST = "reject_shortlist"  # the recruiter rejected it, with a reason
     SAVE_SHORTLIST = "save_shortlist"
     STOP = "stop"
 

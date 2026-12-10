@@ -15,7 +15,7 @@ second opinion, which can only raise a "not found".
 from __future__ import annotations
 
 import logging
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Final
 
@@ -28,7 +28,9 @@ from hiresense.models import (
     DecisionSource,
     Requirement,
     RequirementAssessment,
+    RequirementCategory,
     RequirementKind,
+    RequirementSource,
     RunLimits,
     RunStatus,
     ShortlistRun,
@@ -36,6 +38,7 @@ from hiresense.models import (
     Verdict,
 )
 from hiresense.profile_normalization import NormalizedProfile, ProfileNormalizer
+from hiresense.profile_tools import SaveReceipt
 from hiresense.ranking import EvidenceReranker
 from hiresense.second_opinion import (
     SecondOpinionRequest,
@@ -46,6 +49,7 @@ from hiresense.shortlist_agent.agent_memory import (
     LADDER,
     AgentMemory,
     DraftShortlist,
+    RankingAdjustments,
     RequirementChange,
     RoundObservation,
     ShortlistEntry,
@@ -56,8 +60,18 @@ from hiresense.shortlist_agent.candidate_standing import (
     standings,
     verdicts_by_candidate,
 )
+from hiresense.shortlist_agent.feedback_task import FeedbackTask
 from hiresense.shortlist_agent.planner_task import PlannerTask, PlanningRequest, needs_choice
 from hiresense.shortlist_agent.rationale_task import RationaleRequest, RationaleTask
+from hiresense.shortlist_agent.recruiter_feedback import (
+    PREFERENCE_BOOST,
+    FeedbackEffect,
+    FeedbackEffectKind,
+    FeedbackRequest,
+    ListedCandidate,
+    RecruiterFeedback,
+)
+from hiresense.shortlist_agent.scenario_comparison import ScenarioComparison, compare_scenarios
 from hiresense.shortlist_agent.search_planning import (
     NextStep,
     NextStepKind,
@@ -66,7 +80,12 @@ from hiresense.shortlist_agent.search_planning import (
 )
 from hiresense.shortlist_agent.search_strategies import SearchStrategies
 from hiresense.shortlist_agent.shortlist_builder import ShortlistBuilder
-from hiresense.storage import AssessmentRepository, RequirementRepository, RunRepository
+from hiresense.storage import (
+    AssessmentRepository,
+    FeedbackRepository,
+    RequirementRepository,
+    RunRepository,
+)
 from hiresense.tracing import TraceRecorder
 
 logger = logging.getLogger(__name__)
@@ -86,6 +105,7 @@ class AgentStores:
     runs: RunRepository
     requirements: RequirementRepository
     assessments: AssessmentRepository
+    feedback: FeedbackRepository
     recorder: TraceRecorder
 
 
@@ -96,6 +116,7 @@ class AgentSkills:
     second_opinion: SecondOpinionTask
     planner_task: PlannerTask
     rationale_task: RationaleTask
+    feedback_task: FeedbackTask
     normalizer: ProfileNormalizer
     scorer: EvidenceScorer
     reranker: EvidenceReranker
@@ -162,8 +183,11 @@ class ShortlistAgent:
         """The recruiter's answer to a proposed must-have change.
 
         Approved: the change takes effect and the search starts a new pass with the new
-        requirements (candidates already read keep their verdicts and are not read again).
-        Rejected: the requirements stay as they were and the agent finishes the search.
+        requirements (candidates already read keep their verdicts and are not read again;
+        anyone not yet checked on a new requirement is checked first).
+        Rejected: the requirements stay as they were. A change the agent proposed lets it
+        finish the search; one asked for in feedback goes back to the draft (after the
+        feedback's own search, if it asked for one).
         """
         run = self._stores.runs.get(run_id)
         memory = self.memory(run_id)
@@ -175,18 +199,99 @@ class ShortlistAgent:
         self._stores.recorder.record(
             run_id,
             StepAction.DECIDE_REQUIREMENT_CHANGE,
-            decision=f"recruiter {verdict} making {change.requirement!r} a preference"
+            decision=f"recruiter {verdict} the change: {change.describe()}"
             + ("; searching again with the new requirements" if approve else ""),
             latency_ms=0,
             input={"requirement_id": change.requirement_id, "approval_id": change.approval_id},
             output={"approved": approve, "version": change.version},
         )
-        update: dict[str, object] = {"pending_change": None}
+        update: dict[str, object] = {
+            "pending_change": None,
+            "scenario_decision": "approved" if approve else "declined",
+            "settled_requirement_ids": (*memory.settled_requirement_ids, change.requirement_id),
+        }
+        next_status = RunStatus.PLANNING
         if approve:
             self._stores.runs.advance_strategy(run_id)
-            update |= {"pass_start": len(memory.observations), "strategy_index": 0}
+            update |= {
+                "pass_start": len(memory.observations),
+                "strategy_index": 0,
+                "pending_search": None,
+                "feedback_search": False,
+            }
+        elif change.origin == "feedback":
+            next_status = RunStatus.ACTING if memory.pending_search else RunStatus.ASSESSING
         self._save(run_id, memory.model_copy(update=update))
-        return self._stores.runs.set_status(run_id, RunStatus.PLANNING)
+        return self._stores.runs.set_status(run_id, next_status)
+
+    async def refine(self, run_id: str, text: str) -> ShortlistRun:
+        """Apply the recruiter's feedback on the draft; the next ``advance`` re-ranks.
+
+        The feedback is read into effects (by the LLM, checked by code, or by rules), stored
+        with them, and applied to this run only: dropped or demoted candidates, preference
+        weights, at most one extra search, and at most one must-have change, which is only
+        proposed. Feedback that changes nothing leaves the draft as it is.
+        """
+        run = self._stores.runs.get(run_id)
+        memory = self.memory(run_id)
+        draft = memory.draft
+        if run.status is not RunStatus.AWAITING_APPROVAL or draft is None:
+            raise RunStateError(f"run {run_id} is {run.status}, not waiting for feedback")
+        text = " ".join(text.split())
+        if not text:
+            raise RunStateError("the feedback is empty")
+        requirements = self._requirements(run_id)
+        described = _listed_candidates(
+            draft, requirements, verdicts_by_candidate(self._stores.assessments.current(run_id))
+        )
+        request = FeedbackRequest(
+            text, requirements, tuple(c.profile_id for c in described), described
+        )
+        result = self._skills.gateway.run(self._skills.feedback_task, request, run_id)
+        feedback = RecruiterFeedback(
+            feedback_id="",
+            text=text,
+            effects=result.value,
+            read_by="llm" if result.outcome.used_llm else "rules",
+        )
+        return self._apply_feedback(run_id, memory, feedback, requirements)
+
+    async def save_approved(
+        self, run_id: str, approval_token: str, tools: ProfileToolsClient
+    ) -> SaveReceipt:
+        """Save the draft the recruiter approved, through the profile server.
+
+        The server checks the token against exactly this shortlist; if it refuses, or the
+        call fails, the error reaches the caller and the run stays awaiting approval.
+        """
+        run = self._stores.runs.get(run_id)
+        draft = self.draft(run_id)
+        if run.status is not RunStatus.AWAITING_APPROVAL or draft is None:
+            raise RunStateError(f"run {run_id} is {run.status}, not waiting for approval")
+        self._stores.recorder.record(
+            run_id,
+            StepAction.APPROVE_SHORTLIST,
+            decision="recruiter approved the shortlist; saving it through the profile server",
+            latency_ms=0,
+            output={"shortlist": [e.profile_id for e in draft.members]},
+        )
+        receipt = await tools.save_shortlist(run_id, approval_token, draft.submission())
+        self._stores.runs.set_status(run_id, RunStatus.SAVED)
+        return receipt
+
+    def reject(self, run_id: str, reason: str) -> ShortlistRun:
+        """The recruiter rejected the draft; the run ends with their reason in the trace."""
+        run = self._stores.runs.get(run_id)
+        if run.status is not RunStatus.AWAITING_APPROVAL:
+            raise RunStateError(f"run {run_id} is {run.status}, not waiting for approval")
+        self._stores.recorder.record(
+            run_id,
+            StepAction.REJECT_SHORTLIST,
+            decision=f"recruiter rejected the shortlist: {reason.strip()}",
+            latency_ms=0,
+            input={"reason": reason.strip()},
+        )
+        return self._stores.runs.set_status(run_id, RunStatus.REJECTED)
 
     def memory(self, run_id: str) -> AgentMemory:
         stored = self._stores.runs.agent_memory(run_id)
@@ -202,7 +307,7 @@ class ShortlistAgent:
         if status is RunStatus.PARSING:
             self._parse(run)
         elif status is RunStatus.PLANNING:
-            self._plan(run.run_id)
+            await self._plan(run.run_id, tools)
         elif status is RunStatus.ACTING:
             await self._search(run.run_id, tools)
         elif status is RunStatus.OBSERVING:
@@ -237,9 +342,18 @@ class ShortlistAgent:
         self._stores.requirements.add_active(run_id, parsed.requirements)
         self._stores.runs.set_status(run_id, RunStatus.PLANNING)
 
-    def _plan(self, run_id: str) -> None:
+    async def _plan(self, run_id: str, tools: ProfileToolsClient) -> None:
         memory = self.memory(run_id)
         step = self._choose(run_id, memory)
+        if step.kind is NextStepKind.PROPOSE_CHANGE and not memory.checked_before_proposing:
+            # Before asking the recruiter to relax a must-have, check the "not found" cases:
+            # people who do meet it in other words shouldn't count as a reason to relax it.
+            memory = memory.model_copy(update={"checked_before_proposing": True})
+            self._save(run_id, memory)
+            must_haves = [r for r in self._requirements(run_id) if r.is_must_have]
+            if await self._second_opinions(run_id, must_haves, tools):
+                memory = self.memory(run_id)
+                step = self._choose(run_id, memory)
         if step.kind is NextStepKind.PROPOSE_CHANGE:
             self._propose_change(run_id, memory, step)
             return
@@ -275,6 +389,8 @@ class ShortlistAgent:
         requirements = self._requirements(run_id)
         must_haves = [r for r in requirements if r.is_must_have]
         gains = relaxation_gains(must_haves, self._stores.assessments.current(run_id))
+        for settled in memory.settled_requirement_ids:  # the recruiter already decided these
+            gains.pop(settled, None)
         menu = self._skills.planner.menu(memory, requirements, gains)
         if not needs_choice(menu.options):
             return menu.rule_choice
@@ -285,36 +401,207 @@ class ShortlistAgent:
         """Ask the recruiter to make one must-have a preference; nothing changes until then."""
         current = {r.id: r for r in self._requirements(run_id)}
         target = current[step.requirement_id or ""]
-        changed = Requirement.model_validate(
-            target.model_dump()
-            | {"kind": RequirementKind.PREFERENCE, "version": target.version + 1}
+        changed = _with_kind(target, RequirementKind.PREFERENCE)
+        memory = memory.model_copy(update={"change_proposed": True})
+        self._submit_change(
+            run_id, memory, changed, reason=step.reason, gain=step.gain, origin="agent"
         )
+
+    def _submit_change(
+        self,
+        run_id: str,
+        memory: AgentMemory,
+        changed: Requirement,
+        *,
+        reason: str,
+        gain: int,
+        origin: str,
+        new_requirement: bool = False,
+    ) -> None:
+        """Store a requirement change as a proposal and pause for the recruiter's decision.
+
+        The run's requirements don't change until it is approved. The scenario comparison
+        (with it as a must-have and as a preference) is ready for the recruiter meanwhile.
+        """
         approval_id = self._stores.requirements.propose_change(run_id, changed)
+        change = RequirementChange(
+            requirement_id=changed.id,
+            requirement=changed.text,
+            version=changed.version,
+            approval_id=approval_id,
+            reason=reason,
+            gain=gain,
+            to_kind=changed.kind,
+            origin="feedback" if origin == "feedback" else "agent",
+            new_requirement=new_requirement,
+        )
         self._stores.recorder.record(
             run_id,
             StepAction.PROPOSE_REQUIREMENT_CHANGE,
-            decision=step.reason,
+            decision=f"{reason} (proposed: {change.describe()}; waiting for the recruiter)",
             latency_ms=0,
             output={
-                "requirement_id": target.id,
-                "requirement": target.text,
-                "from": RequirementKind.MUST.value,
-                "to": RequirementKind.PREFERENCE.value,
-                "candidates_it_would_qualify": step.gain,
+                "requirement_id": changed.id,
+                "requirement": changed.text,
+                "to": changed.kind.value,
+                "new_requirement": new_requirement,
+                "origin": change.origin,
+                "candidates_it_would_qualify": gain,
                 "approval_id": approval_id,
             },
         )
-        change = RequirementChange(
-            requirement_id=target.id,
-            requirement=target.text,
-            version=changed.version,
-            approval_id=approval_id,
-            reason=step.reason,
-            gain=step.gain,
+        memory = memory.model_copy(
+            update={
+                "pending_change": change,
+                "scenario_target": changed.id,
+                "scenario_decision": "awaiting the recruiter",
+            }
         )
-        update = {"change_proposed": True, "pending_change": change}
-        self._save(run_id, memory.model_copy(update=update))
+        memory = memory.model_copy(update={"scenarios": self._scenarios(run_id, memory)})
+        self._save(run_id, memory)
         self._stores.runs.set_status(run_id, RunStatus.AWAITING_REQUIREMENT_APPROVAL)
+
+    def _apply_feedback(
+        self,
+        run_id: str,
+        memory: AgentMemory,
+        feedback: RecruiterFeedback,
+        requirements: Sequence[Requirement],
+    ) -> ShortlistRun:
+        """Change the run's state as the feedback asks: information for this run only."""
+        number = len(memory.feedback) + 1
+        adjust = memory.adjustments
+        dropped, demoted = list(adjust.dropped_ids), list(adjust.demoted_ids)
+        weights = dict(adjust.preference_weights)
+        added: list[Requirement] = []
+        search_term: str | None = None
+        proposal: FeedbackEffect | None = None
+        for index, effect in enumerate(feedback.effects, start=1):
+            if effect.kind is FeedbackEffectKind.DROP and effect.profile_id:
+                dropped.append(effect.profile_id)
+            elif effect.kind is FeedbackEffectKind.DEMOTE and effect.profile_id:
+                demoted.append(effect.profile_id)
+            elif effect.kind is FeedbackEffectKind.PREFER:
+                if effect.requirement_id:
+                    weights[effect.requirement_id] = (
+                        weights.get(effect.requirement_id, 1.0) + PREFERENCE_BOOST
+                    )
+                elif effect.term:
+                    preference = _from_feedback(
+                        f"FB{number}_{index}", effect.term, RequirementKind.PREFERENCE
+                    )
+                    added.append(preference)
+                    weights[preference.id] = 1.0 + PREFERENCE_BOOST
+            elif effect.kind is FeedbackEffectKind.SEARCH_MORE and effect.term:
+                search_term = effect.term
+            elif effect.kind in (
+                FeedbackEffectKind.PROPOSE_MUST,
+                FeedbackEffectKind.PROPOSE_PREFERENCE,
+            ):
+                proposal = effect
+        if added:
+            self._stores.requirements.add_active(run_id, added)
+        feedback_id = self._stores.feedback.add(
+            run_id,
+            feedback.text,
+            {
+                "read_by": feedback.read_by,
+                "effects": [e.model_dump(mode="json") for e in feedback.effects],
+            },
+            profile_id=next((e.profile_id for e in feedback.effects if e.profile_id), None),
+        )
+        changes_ranking = bool(
+            dropped != list(adjust.dropped_ids)
+            or demoted != list(adjust.demoted_ids)
+            or weights != adjust.preference_weights
+        )
+        update: dict[str, object] = {
+            "feedback": (
+                *memory.feedback,
+                feedback.model_copy(update={"feedback_id": feedback_id}),
+            ),
+            "adjustments": RankingAdjustments(
+                dropped_ids=tuple(dict.fromkeys(dropped)),
+                demoted_ids=tuple(dict.fromkeys(demoted)),
+                preference_weights=weights,
+            ),
+        }
+        current = [*requirements, *added]
+        if search_term:
+            update |= {
+                "pending_search": self._skills.strategies.feedback_search(search_term, current),
+                "feedback_search": True,
+            }
+        if search_term:
+            next_status = RunStatus.ACTING
+        elif changes_ranking:
+            next_status = RunStatus.ASSESSING
+        else:
+            next_status = RunStatus.AWAITING_APPROVAL
+        self._stores.recorder.record(
+            run_id,
+            StepAction.APPLY_FEEDBACK,
+            decision=_feedback_decision(feedback.effects, next_status, proposal is not None),
+            latency_ms=0,
+            input={"feedback": feedback.text, "read_by": feedback.read_by},
+            output={
+                "effects": [e.describe() for e in feedback.effects],
+                "dropped": list(dict.fromkeys(dropped)),
+                "demoted": list(dict.fromkeys(demoted)),
+                "preference_weights": weights,
+                "new_preferences": [r.text for r in added],
+                "search": search_term,
+            },
+        )
+        memory = memory.model_copy(update=update)
+        if proposal is not None:
+            changed, new = self._feedback_change(proposal, current, number)
+            self._submit_change(
+                run_id,
+                memory,
+                changed,
+                reason=f"the recruiter asked: {proposal.reason or feedback.text}",
+                gain=self._gain(run_id, changed),
+                origin="feedback",
+                new_requirement=new,
+            )
+            return self._stores.runs.get(run_id)
+        self._save(run_id, memory)
+        return self._stores.runs.set_status(run_id, next_status)
+
+    def _feedback_change(
+        self, effect: FeedbackEffect, requirements: Sequence[Requirement], number: int
+    ) -> tuple[Requirement, bool]:
+        """The changed requirement a feedback proposal asks for, and whether it is new."""
+        to = (
+            RequirementKind.MUST
+            if effect.kind is FeedbackEffectKind.PROPOSE_MUST
+            else RequirementKind.PREFERENCE
+        )
+        existing = next((r for r in requirements if r.id == effect.requirement_id), None)
+        if existing is not None:
+            return _with_kind(existing, to), False
+        return _from_feedback(f"FB{number}_must", effect.term or "", to), True
+
+    def _gain(self, run_id: str, changed: Requirement) -> int:
+        """Candidates already read who would qualify if this became a preference."""
+        if changed.kind is not RequirementKind.PREFERENCE:
+            return 0
+        must_haves = [r for r in self._requirements(run_id) if r.is_must_have]
+        gains = relaxation_gains(must_haves, self._stores.assessments.current(run_id))
+        return gains.get(changed.id, 0)
+
+    def _scenarios(self, run_id: str, memory: AgentMemory) -> ScenarioComparison | None:
+        if memory.scenario_target is None:
+            return None
+        return compare_scenarios(
+            self._requirements(run_id),
+            memory.scenario_target,
+            self._stores.assessments.current(run_id),
+            memory.seen_ids,
+            decision=memory.scenario_decision,
+            left_out=memory.adjustments.dropped_ids,
+        )
 
     async def _search(self, run_id: str, tools: ProfileToolsClient) -> None:
         memory = self.memory(run_id)
@@ -356,6 +643,7 @@ class ShortlistAgent:
         """Read and score every candidate the search found; sum up the round."""
         memory = self.memory(run_id)
         requirements = self._requirements(run_id)
+        await self._score_new_requirements(run_id, memory, requirements, tools)
         assessed: list[RequirementAssessment] = []
         for profile_id in memory.found_ids:
             candidate = await self._profile(run_id, profile_id, tools)
@@ -396,8 +684,20 @@ class ShortlistAgent:
 
     def _reflect(self, run_id: str) -> None:
         memory = self.memory(run_id)
-        decision = self._skills.stopping.check(memory)
         last = memory.last_observation
+        if memory.feedback_search:  # the one search the recruiter asked for: back to the draft
+            self._stores.recorder.record(
+                run_id,
+                StepAction.REFLECT,
+                decision="searched once as the recruiter asked; re-ranking with what was found",
+                latency_ms=0,
+                input=last.summary() if last else None,
+                output={"state": "feedback_search_done", "stop": True},
+            )
+            self._save(run_id, memory.model_copy(update={"feedback_search": False}))
+            self._stores.runs.set_status(run_id, RunStatus.ASSESSING)
+            return
+        decision = self._skills.stopping.check(memory)
         self._stores.recorder.record(
             run_id,
             StepAction.REFLECT,
@@ -418,6 +718,7 @@ class ShortlistAgent:
         memory = self.memory(run_id)
         requirements = self._requirements(run_id)
         must_haves = [r for r in requirements if r.is_must_have]
+        await self._score_new_requirements(run_id, memory, requirements, tools)
         await self._second_opinions(run_id, must_haves, tools)
 
         records = verdicts_by_candidate(self._stores.assessments.current(run_id))
@@ -443,6 +744,7 @@ class ShortlistAgent:
                 found_order=found_order,
                 stop_reason=memory.stop_reason or "search finished",
                 partial=memory.partial,
+                adjustments=memory.adjustments,
             )
             step.output = {
                 "shortlist": [e.profile_id for e in draft.members],
@@ -464,8 +766,49 @@ class ShortlistAgent:
             latency_ms=0,
             output={"stop_reason": draft.stop_reason, "partial": draft.partial},
         )
-        self._save(run_id, memory.model_copy(update={"draft": draft}))
+        update = {"draft": draft, "scenarios": self._scenarios(run_id, memory)}
+        self._save(run_id, memory.model_copy(update=update))
         self._stores.runs.set_status(run_id, RunStatus.AWAITING_APPROVAL)
+
+    async def _score_new_requirements(
+        self,
+        run_id: str,
+        memory: AgentMemory,
+        requirements: Sequence[Requirement],
+        tools: ProfileToolsClient,
+    ) -> None:
+        """Check candidates already read against requirements added after they were read
+        (a preference from feedback, an approved new must-have). Excluded candidates stay
+        excluded whatever else they show, so they aren't read again."""
+        current = self._stores.assessments.current(run_id)
+        records = verdicts_by_candidate(current)
+        places = standings([r for r in requirements if r.is_must_have], current)
+        assessed: list[RequirementAssessment] = []
+        checked: list[str] = []
+        for profile_id in memory.seen_ids:
+            if places.get(profile_id) is Standing.EXCLUDED:
+                continue
+            missing = [r for r in requirements if r.id not in records.get(profile_id, {})]
+            if not missing:
+                continue
+            candidate = await self._profile(run_id, profile_id, tools)
+            if candidate is not None:
+                assessed.extend(self._skills.scorer.assess_all(missing, candidate))
+                checked.append(profile_id)
+        if not assessed:
+            return
+        new_ids = sorted({a.requirement_id for a in assessed})
+        step = self._stores.recorder.record(
+            run_id,
+            StepAction.ASSESS_CANDIDATES,
+            decision=f"checked {len(checked)} candidate(s) already read against "
+            f"requirement(s) added since: {', '.join(new_ids)}",
+            latency_ms=0,
+            input={"profile_ids": checked, "requirement_ids": new_ids},
+        )
+        self._stores.assessments.append(
+            run_id, [_by_rules(a, trace_seq=step.seq) for a in assessed]
+        )
 
     def _with_rationales(self, run_id: str, draft: DraftShortlist) -> DraftShortlist:
         """Rationales written by the LLM from the verified quotes; the templates otherwise."""
@@ -491,8 +834,9 @@ class ShortlistAgent:
 
     async def _second_opinions(
         self, run_id: str, must_haves: Sequence[Requirement], tools: ProfileToolsClient
-    ) -> None:
+    ) -> int:
         """Ask the LLM about candidates kept out only by "not found", most promising first.
+        Returns how many candidates were checked or marked unchecked.
 
         Beyond the per-run limit, the cases are recorded as unchecked: unknown, so the
         candidate is provisional rather than silently excluded.
@@ -523,7 +867,13 @@ class ShortlistAgent:
             cases.append((candidate, open_ones, promise))
         cases.sort(key=lambda case: -case[2])  # stable: ties keep the order found
 
-        checked, unchecked = cases[: self._max_second_opinions], cases[self._max_second_opinions :]
+        used = self.memory(run_id).second_opinions_used
+        remaining = max(0, self._max_second_opinions - used)
+        checked, unchecked = cases[:remaining], cases[remaining:]
+        if checked:
+            memory = self.memory(run_id)
+            update = {"second_opinions_used": used + len(checked)}
+            self._save(run_id, memory.model_copy(update=update))
         for candidate, open_ones, _ in checked:
             result = self._skills.gateway.run(
                 self._skills.second_opinion, SecondOpinionRequest(candidate, open_ones), run_id
@@ -554,6 +904,7 @@ class ShortlistAgent:
                     for requirement in open_ones
                 ],
             )
+        return len(cases)
 
     def _stop_for_limit(self, run_id: str, limit: str) -> None:
         self._stores.recorder.record(
@@ -597,6 +948,77 @@ def _by_rules(assessment: RequirementAssessment, trace_seq: int | None = None) -
     return AssessmentRecord(
         assessment=assessment, decided_by=DecisionSource.RULES, trace_seq=trace_seq
     )
+
+
+def _listed_candidates(
+    draft: DraftShortlist,
+    requirements: Sequence[Requirement],
+    records: Mapping[str, Mapping[str, AssessmentRecord]],
+) -> tuple[ListedCandidate, ...]:
+    """Everyone on the draft, described for the feedback reader (no names, nothing personal).
+    Each flag names the requirement it is about ("stale: Rust"), so feedback like "rank
+    people whose Rust is stale lower" can be matched to candidates."""
+    texts = {r.id: r.text for r in requirements}
+
+    def flags(profile_id: str) -> tuple[str, ...]:
+        return tuple(
+            dict.fromkeys(
+                f"{flag.value}: {texts.get(requirement_id, requirement_id)}"
+                for requirement_id, record in records.get(profile_id, {}).items()
+                for flag in record.assessment.flags
+            )
+        )
+
+    described = [
+        ListedCandidate(
+            profile_id=e.profile_id,
+            place=f"{'shortlist' if e.standing == 'qualified' else 'provisional'} #{e.rank}",
+            title=e.title,
+            flags=flags(e.profile_id),
+            unconfirmed=e.unconfirmed,
+        )
+        for e in (*draft.members, *draft.provisional)
+    ]
+    described += [
+        ListedCandidate(
+            profile_id=pid, place="qualified, beyond the five", title=None, flags=(), unconfirmed=()
+        )
+        for pid in draft.more_qualified_ids
+    ]
+    return tuple(described)
+
+
+def _with_kind(requirement: Requirement, kind: RequirementKind) -> Requirement:
+    """The next version of a requirement, as another kind."""
+    return Requirement.model_validate(
+        requirement.model_dump() | {"kind": kind, "version": requirement.version + 1}
+    )
+
+
+def _from_feedback(requirement_id: str, text: str, kind: RequirementKind) -> Requirement:
+    """A requirement the recruiter named in feedback; checked like any skill or term."""
+    return Requirement(
+        id=requirement_id,
+        kind=kind,
+        text=text,
+        category=RequirementCategory.OTHER,
+        source=RequirementSource.FEEDBACK,
+    )
+
+
+def _feedback_decision(
+    effects: Sequence[FeedbackEffect], next_status: RunStatus, proposing: bool
+) -> str:
+    if all(e.kind is FeedbackEffectKind.NONE for e in effects):
+        return f"feedback recorded, nothing changed: {effects[0].reason}"
+    what = "; ".join(e.describe() for e in effects)
+    if proposing:
+        then = "the requirement change waits for the recruiter's approval"
+    elif next_status is RunStatus.ACTING:
+        then = "searching once more, then re-ranking"
+    else:
+        then = "re-ranking the draft"
+    return f"feedback applied for this run only ({what}); {then}"
 
 
 def _count(places: Iterable[Standing]) -> dict[Standing, int]:

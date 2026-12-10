@@ -674,3 +674,136 @@ one repair, then the template rationale built from the quotes.
 **Why.** Recruiters read sentences, not evidence tables, but a rationale must not claim
 more than the evidence shows. Restricting the input and checking every quote makes the
 LLM's text a summary of verified facts; the template guarantees there is always one.
+
+---
+
+## D34. A request runs the agent until the next pause
+
+**Decision.** Each write endpoint (start, clarify, decide a must-have change, approve)
+runs the agent until the run pauses for the recruiter again or finishes, then returns
+where it stands, with the next actions it accepts. A run takes about 15 seconds in mock
+mode and about a minute live. One lock per run means two requests on the same run never
+interleave. The app opens one MCP connection to the profile server (a separate process,
+over stdio) at startup and keeps it; the database must be a file both processes share.
+
+**Why.** It is the simplest model that is correct: no job queue, deterministic tests,
+and a recruiter is waiting for that answer anyway. At scale the request would instead
+enqueue the run and return at once, workers would advance runs from the database (the
+agent already resumes from saved state), and clients would poll `GET /runs/{id}` or get a
+webhook; the per-run lock becomes a lease in the database or Redis.
+
+---
+
+## D35. Idempotency keys are reserved before the work and completed after
+
+**Decision.** A write with an `Idempotency-Key` header first reserves the key (schema
+version 4 adds `completed_at`). A repeat after completion gets the stored response, with
+`Idempotent-Replayed: true`, and nothing runs (design test 21). A repeat while the first
+is still running gets 409 rather than a second run. The same key with a different method,
+path or body gets 422. A request that fails releases its key, so a retry can run; a
+reservation older than 15 minutes is treated as left behind by a crash and taken over.
+Only successful responses are stored.
+
+**Why.** Storing the response only after the work would let a client's automatic retry,
+sent while a one-minute run is still going, start a second run: exactly the duplicate the
+key exists to prevent. Refusing a reused key with a different body avoids answering one
+question with the response to another.
+
+---
+
+## D36. Approving issues the token inside the server
+
+**Decision.** `POST /runs/{id}/approve` approves the draft exactly as it stands: it issues
+the single-use token for that draft's fingerprint and hands it straight to the agent,
+which saves through the MCP profile server; the server checks the token. The token never
+appears in a response, and the trace records it as `[redacted]`. If the save fails, the
+run stays awaiting approval and the unused token expires. Rejecting ends the run with the
+recruiter's reason in the trace. There is no login: the service is single-tenant for this
+exercise; a real deployment puts it behind the company's identity provider and records
+which recruiter approved.
+
+**Why.** The approval is the recruiter's act; the token only carries it to the one place
+that writes shortlists, so neither the agent nor a caller can save something else.
+
+---
+
+## D37. Recruiter feedback is read into a fixed set of effects, for this run only
+
+**Decision.** `POST /runs/{id}/refine` takes free text while a draft waits for approval.
+It is read into effects of a fixed kind: drop or demote a listed candidate, prefer
+something (raise an existing preference's weight from 1 to 2, or add a new preference
+from feedback), search once more with a term, or propose one must-have change, either
+way, which then waits for the recruiter's approval like the agent's own proposals (design
+test 20 still holds). An LLM task does the reading; code checks every id and kind, and
+the rule-based reader handles plain phrasings in mock mode and as the fallback. Feedback
+that changes nothing is recorded as such and leaves the draft untouched. Each piece of
+feedback is stored with its effects (`feedback` table) and traced (`apply_feedback`).
+Requirements added later (a preference from feedback, an approved new must-have) are
+checked on every candidate already read before the lists are rebuilt. The agent never
+offers to change a requirement the recruiter has already decided on.
+
+**What it is not.** Model learning: nothing is retrained or reweighted beyond this run,
+and a new run starts without it. The design doc's "raise the Kafka threshold by 0.1" has
+no equivalent, because P4 removed the probability model; "Kafka too shallow" becomes
+dropping that candidate.
+
+**Why.** A fixed set of effects keeps feedback auditable: every change it made is named
+in the trace, and none can reach candidates outside the draft or change a must-have
+without approval.
+
+---
+
+## D38. Preferences order candidates within a list
+
+**Decision.** Within the shortlist and the provisional list, candidates with fewer
+must-haves unconfirmed come first, then those meeting more preference weight, then the
+cross-encoder's order. Preferences never move anyone between lists. Demoted candidates go
+after everyone else in their list; candidates with instruction-like text stay last.
+
+**Why.** Preferences were checked and shown but didn't affect the order, so "prefer
+product companies" could not work. A must-have still decides who qualifies; a preference
+only decides who comes first among people who qualify equally.
+
+---
+
+## D39. The scenario comparison re-reads verdicts the run already has
+
+**Decision.** Whenever a must-have change is proposed (by the agent on a hard-to-fill
+brief, or in feedback), the run keeps a comparison of two scenarios for that requirement:
+as a must-have and as a preference. For each: who qualifies and who is provisional; then
+who qualifies in both, who only with the change, and what each of those gives up (their
+verdict on that requirement and why). It is ready while the recruiter decides, updated
+after the decision, and returned by `GET /runs/{id}/results`. It costs no search and no
+LLM call: both scenarios are judged on the same candidates, with their existing verdicts.
+On B4: with "published research" as a must-have, 1 qualifies; as a preference, 5 do.
+
+**Why.** The recruiter decides with the trade-off in front of them, and both numbers come
+from the same evidence, so the comparison is fair. A second scenario that accepts related
+skills (C++ for Rust) was left out: under the rubric a related skill is "not met", so that
+scenario would contradict the verdicts it is compared with.
+
+---
+
+## D40. Check "not found" cases before proposing to relax a must-have; findings of the live test
+
+**Decision.** Before the agent asks the recruiter to make a must-have a preference, it
+runs the LLM second opinion on the candidates kept out only by "not found", then
+reconsiders. The second-opinion limit (`MAX_SECOND_OPINIONS`) now holds for the whole run,
+not per assessment. The feedback reader sees each listed candidate's title, place and
+flags, and each flag names its requirement ("stale: published research"), so feedback that
+describes people rather than naming them can be applied.
+
+**Why (live test on Haiku 5.5, B1, B3, B4 with scripted feedback, under $0.02 in total).**
+
+- B4 proposed relaxing "published research" while P0185, who has a paper (answer-key
+  grade 3), was still an unchecked "not found": the comparison then listed P0185 as giving
+  up research. Checking first, the LLM confirmed the paper: as written 2 qualify, not 1,
+  and the proposal's gain is +3, not +4.
+- "Rank the people whose Rust work is stale lower" was read as no change: the reader saw
+  only ids. With titles and flags it can match descriptions; with flags naming their
+  requirement it found, correctly, that nobody's Rust is stale (P0024's stale evidence is
+  research). "Rank the people whose research is stale lower" demoted P0024 and P0143.
+- Feedback naming candidates ("Reject P0031, Kafka too shallow. Prefer people from product
+  companies") and "make Kubernetes mandatory" (proposal, comparison, approval, new search)
+  were read correctly by the LLM.
+

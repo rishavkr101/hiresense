@@ -18,7 +18,7 @@ from typing import Final
 IN_MEMORY: Final = ":memory:"
 
 # Applied in order; schema version N means the first N files have been applied.
-SCHEMA_FILES: Final = ("schema_v1.sql", "schema_v2.sql", "schema_v3.sql")
+SCHEMA_FILES: Final = ("schema_v1.sql", "schema_v2.sql", "schema_v3.sql", "schema_v4.sql")
 SCHEMA_VERSION: Final = len(SCHEMA_FILES)
 
 

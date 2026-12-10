@@ -7,6 +7,12 @@ must-have (B4) is approved by the scripted recruiter, or declined with ``--decli
 Each listed candidate is shown next to its answer-key grade (3 strong, 2 qualified,
 1 provisional, 0 not qualified; "-" when the candidate was not labelled for that brief).
 The grades judge the brief as written, so after an approved change a relaxed fit shows 0.
+When a must-have change was proposed, the two scenarios (as a must-have, as a preference)
+are printed side by side.
+
+``--feedback "B1=Reject {first}, Kafka too shallow"`` gives scripted recruiter feedback on
+a brief's draft (repeatable); ``{first}`` stands for the first candidate on the shortlist.
+The re-ranked draft is printed after it.
 
 Mock mode by default: no LLM calls, rule-based fallbacks. ``--live`` uses the LLM settings
 from .env instead (costs money). ``--hashing`` skips the embedding model. Runs are written
@@ -20,7 +26,7 @@ import asyncio
 import json
 import os
 import tempfile
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from hiresense.container import Container
@@ -28,7 +34,7 @@ from hiresense.evaluation import ReferenceRequirements, read_reference_labels
 from hiresense.mcp_client import ProfileToolsClient
 from hiresense.models import RunStatus, StepAction
 from hiresense.settings import Settings
-from hiresense.shortlist_agent import ShortlistEntry
+from hiresense.shortlist_agent import DraftShortlist, ScenarioComparison, ShortlistEntry
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,7 +53,11 @@ def _line(entry: ShortlistEntry, grade: int | None) -> str:
 
 
 async def run_briefs(
-    container: Container, *, decline_changes: bool = False, only: Sequence[str] = ()
+    container: Container,
+    *,
+    decline_changes: bool = False,
+    only: Sequence[str] = (),
+    feedback: Mapping[str, Sequence[str]] | None = None,
 ) -> None:
     agent = container.shortlist_agent
     briefs = json.loads((ROOT / "data" / "briefs.json").read_text(encoding="utf-8"))
@@ -77,7 +87,7 @@ async def run_briefs(
             if run.status is RunStatus.AWAITING_REQUIREMENT_APPROVAL:
                 proposal = agent.memory(run.run_id).pending_change
                 assert proposal is not None
-                print(f"  proposed: make {proposal.requirement!r} a preference: {proposal.reason}")
+                print(f"  proposed: {proposal.describe()}: {proposal.reason}")
                 print(f"  the recruiter {'declines' if decline_changes else 'approves'} (scripted)")
                 agent.decide_requirement_change(run.run_id, approve=not decline_changes)
                 run = await agent.advance(run.run_id, tools)
@@ -93,16 +103,57 @@ async def run_briefs(
             if draft is None:
                 print(f"  no draft: {agent.memory(run.run_id).stop_reason}")
                 continue
-            print(
-                f"  stopped: {draft.stop_reason}{' (partial)' if draft.partial else ''}; "
-                f"assessed {draft.assessed}, excluded {draft.excluded}"
-            )
-            print("  shortlist:")
-            for entry in draft.members:
-                print(_line(entry, grades.get((brief_id, entry.profile_id))))
-            print("  provisional:")
-            for entry in draft.provisional:
-                print(_line(entry, grades.get((brief_id, entry.profile_id))))
+            _print_draft(draft, brief_id, grades)
+            _print_scenarios(agent.memory(run.run_id).scenarios)
+            for template in (feedback or {}).get(brief_id, ()):
+                first = draft.members[0].profile_id if draft.members else ""
+                text = template.replace("{first}", first)
+                print(f"\n  recruiter feedback (scripted): {text!r}")
+                await agent.refine(run.run_id, text)
+                run = await agent.advance(run.run_id, tools)
+                (*_, latest) = agent.memory(run.run_id).feedback
+                effects = ", ".join(e.describe() for e in latest.effects)
+                print(f"  read by {latest.read_by} as: {effects}; status: {run.status}")
+                if run.status is RunStatus.AWAITING_REQUIREMENT_APPROVAL:
+                    _print_scenarios(agent.memory(run.run_id).scenarios)
+                    verdict = "declines" if decline_changes else "approves"
+                    print(f"  the recruiter {verdict} the proposed change (scripted)")
+                    agent.decide_requirement_change(run.run_id, approve=not decline_changes)
+                    run = await agent.advance(run.run_id, tools)
+                    print(f"  status: {run.status}")
+                draft = agent.draft(run.run_id) or draft
+                _print_draft(draft, brief_id, grades)
+                _print_scenarios(agent.memory(run.run_id).scenarios)
+
+
+def _print_draft(
+    draft: DraftShortlist, brief_id: str, grades: Mapping[tuple[str, str], int]
+) -> None:
+    print(
+        f"  stopped: {draft.stop_reason}{' (partial)' if draft.partial else ''}; "
+        f"assessed {draft.assessed}, excluded {draft.excluded}"
+    )
+    print("  shortlist:")
+    for entry in draft.members:
+        print(_line(entry, grades.get((brief_id, entry.profile_id))))
+    print("  provisional:")
+    for entry in draft.provisional:
+        print(_line(entry, grades.get((brief_id, entry.profile_id))))
+
+
+def _print_scenarios(comparison: ScenarioComparison | None) -> None:
+    if comparison is None:
+        return
+    print("  scenarios:")
+    for outcome in (comparison.strict, comparison.relaxed):
+        print(
+            f"    {outcome.name}: {len(outcome.qualified)} qualified "
+            f"{list(outcome.qualified)}, {len(outcome.provisional)} provisional"
+        )
+    for trade in comparison.trade_offs:
+        why = f", {trade.reason}" if trade.reason else ""
+        print(f"    {trade.profile_id} gives up {trade.gives_up!r} ({trade.verdict}{why})")
+    print(f"    {comparison.summary}")
 
 
 def main() -> None:
@@ -112,6 +163,13 @@ def main() -> None:
     parser.add_argument("--database", type=Path, help="keep the runs in this SQLite file")
     parser.add_argument(
         "--brief", action="append", default=[], help="run only this brief (repeatable)"
+    )
+    parser.add_argument(
+        "--feedback",
+        action="append",
+        default=[],
+        metavar="BRIEF=TEXT",
+        help="scripted feedback on a brief's draft, e.g. 'B1=Reject {first}' (repeatable)",
     )
     parser.add_argument(
         "--decline-changes",
@@ -127,8 +185,19 @@ def main() -> None:
         database = arguments.database or Path(folder) / "runs.db"
         os.environ["DATABASE_PATH"] = str(database)
         container = Container(Settings())
+        feedback: dict[str, list[str]] = {}
+        for item in arguments.feedback:
+            brief_id, _, text = item.partition("=")
+            if not text:
+                parser.error(f"--feedback needs BRIEF=TEXT, got {item!r}")
+            feedback.setdefault(brief_id.strip(), []).append(text.strip())
         asyncio.run(
-            run_briefs(container, decline_changes=arguments.decline_changes, only=arguments.brief)
+            run_briefs(
+                container,
+                decline_changes=arguments.decline_changes,
+                only=arguments.brief,
+                feedback=feedback,
+            )
         )
 
 

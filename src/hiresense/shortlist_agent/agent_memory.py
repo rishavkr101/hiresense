@@ -12,9 +12,11 @@ from typing import Final, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from hiresense.models import ShortlistMember, ShortlistSubmission
+from hiresense.models import RequirementKind, ShortlistMember, ShortlistSubmission
 from hiresense.profile_tools import SearchFilters
 from hiresense.retrieval import SearchMode
+from hiresense.shortlist_agent.recruiter_feedback import RecruiterFeedback
+from hiresense.shortlist_agent.scenario_comparison import ChangeDecision, ScenarioComparison
 
 MEMORY_VERSION: Final = 1
 
@@ -25,6 +27,7 @@ class Strategy(StrEnum):
     STRICT = "S0_strict"  # the must-have terms as written, with the city and years filters
     EXPANDED_TERMS = "S1_expand_terms"  # plus true synonyms (Kafka: Apache Kafka, Confluent)
     MEANING = "S2_meaning"  # what each must-have means, plus related skills, hybrid search
+    FEEDBACK = "feedback_search"  # one search the recruiter asked for; not a rung of the ladder
 
 
 # No rung drops the city or years filter: the filters read location and years exactly as the
@@ -127,7 +130,28 @@ class RequirementChange(BaseModel):
     version: int  # the proposed version
     approval_id: str
     reason: str
-    gain: int  # candidates already read who would qualify
+    gain: int  # candidates already read who would qualify (when it becomes a preference)
+    to_kind: RequirementKind = RequirementKind.PREFERENCE
+    origin: Literal["agent", "feedback"] = "agent"
+    new_requirement: bool = False  # a must-have the brief didn't have (from feedback)
+
+    def describe(self) -> str:
+        if self.new_requirement:
+            return f"add {self.requirement!r} as a must-have"
+        return f"make {self.requirement!r} a {self.to_kind.value.replace('must', 'must-have')}"
+
+
+class RankingAdjustments(BaseModel):
+    """What the recruiter's feedback changed for this run (information, not learning)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    dropped_ids: tuple[str, ...] = ()  # left out of both lists
+    demoted_ids: tuple[str, ...] = ()  # after everyone else in their list
+    preference_weights: dict[str, float] = {}  # requirement id -> weight; default 1
+
+    def weight(self, requirement_id: str) -> float:
+        return self.preference_weights.get(requirement_id, 1.0)
 
 
 class AgentMemory(BaseModel):
@@ -151,6 +175,19 @@ class AgentMemory(BaseModel):
     change_proposed: bool = False
     pending_change: RequirementChange | None = None
     pass_start: int = 0  # index into observations where the current pass began
+    # Requirements the recruiter has decided on (approved or declined a change): the agent
+    # never offers to change them again.
+    settled_requirement_ids: tuple[str, ...] = ()
+    second_opinions_used: int = 0  # LLM checks so far; the limit is per run
+    checked_before_proposing: bool = False  # "not found" cases checked before any proposal
+    # Recruiter feedback on the draft, and what it changed.
+    feedback: tuple[RecruiterFeedback, ...] = ()
+    adjustments: RankingAdjustments = RankingAdjustments()
+    feedback_search: bool = False  # the next search was asked for in feedback
+    # Strict vs relaxed, for the requirement a proposed change is about.
+    scenario_target: str | None = None
+    scenario_decision: ChangeDecision = "awaiting the recruiter"
+    scenarios: ScenarioComparison | None = None
 
     @property
     def strategy(self) -> Strategy:

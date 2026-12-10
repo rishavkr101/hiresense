@@ -19,7 +19,7 @@ from hiresense.models import (
 from hiresense.profile_normalization import CityNormalizer, DataQualityChecker, ProfileNormalizer
 from hiresense.ranking import EvidenceReranker
 from hiresense.safety import InjectionDetector
-from hiresense.shortlist_agent import ShortlistBuilder
+from hiresense.shortlist_agent import RankingAdjustments, ShortlistBuilder
 
 CONFIG = Path(__file__).resolve().parents[2] / "config"
 NORMALIZER = ProfileNormalizer(
@@ -63,14 +63,20 @@ def _record(
     )
 
 
-def _build(verdicts: dict[str, tuple[Verdict, Verdict]], *, flagged: frozenset[str] = frozenset()):  # type: ignore[no-untyped-def]
+def _build(  # type: ignore[no-untyped-def]
+    verdicts: dict[str, tuple[Verdict, Verdict]],
+    *,
+    flagged: frozenset[str] = frozenset(),
+    adjustments: RankingAdjustments | None = None,
+    fintech: frozenset[str] = frozenset({"P2"}),
+):
     records: dict[str, dict[str, AssessmentRecord]] = {}
     for pid, (java, kafka) in verdicts.items():
         flags = (AssessmentFlag.INJECTION,) if pid in flagged else ()
         records[pid] = {
             "M1": _record(pid, JAVA, java, flags=flags),
             "M2": _record(pid, KAFKA, kafka),
-            "P1": _record(pid, FINTECH, Verdict.MET if pid == "P2" else Verdict.UNKNOWN),
+            "P1": _record(pid, FINTECH, Verdict.MET if pid in fintech else Verdict.UNKNOWN),
         }
     profiles = {
         pid: NORMALIZER.normalize(CandidateProfile(id=pid, title="Engineer")) for pid in verdicts
@@ -82,6 +88,7 @@ def _build(verdicts: dict[str, tuple[Verdict, Verdict]], *, flagged: frozenset[s
         found_order=list(verdicts),
         stop_reason="done",
         partial=False,
+        adjustments=adjustments,
     )
 
 
@@ -91,7 +98,8 @@ MET, UNKNOWN, NOT_MET = Verdict.MET, Verdict.UNKNOWN, Verdict.NOT_MET
 def test_at_most_five_on_the_shortlist_the_rest_are_kept_aside() -> None:
     draft = _build({f"P{i}": (MET, MET) for i in range(1, 8)})
 
-    assert [e.profile_id for e in draft.members] == ["P1", "P2", "P3", "P4", "P5"]
+    # P2 meets the fintech preference, so it leads; the rest keep the order found.
+    assert [e.profile_id for e in draft.members] == ["P2", "P1", "P3", "P4", "P5"]
     assert draft.more_qualified_ids == ("P6", "P7")
 
 
@@ -159,3 +167,65 @@ def test_a_not_found_confirmed_by_the_second_opinion_excludes_the_candidate() ->
     )
     confirmed = not_found(DecisionSource.LLM_SECOND_OPINION)
     assert standing((JAVA, KAFKA), [met, confirmed]) is Standing.EXCLUDED
+
+
+# --- preferences and recruiter feedback ---
+
+
+def test_a_preference_orders_candidates_but_never_moves_them_between_lists() -> None:
+    draft = _build(
+        {"P1": (MET, MET), "P2": (MET, UNKNOWN), "P3": (MET, MET)}, fintech=frozenset({"P2", "P3"})
+    )
+
+    assert [e.profile_id for e in draft.members] == ["P3", "P1"]
+    assert [e.profile_id for e in draft.provisional] == ["P2"]
+
+
+def test_a_dropped_candidate_is_left_out_and_counted_as_excluded_by_the_recruiter() -> None:
+    draft = _build(
+        {"P1": (MET, MET), "P3": (MET, MET)},
+        adjustments=RankingAdjustments(dropped_ids=("P1",)),
+    )
+
+    assert [e.profile_id for e in draft.members] == ["P3"]
+    assert draft.exclusion_reasons == {"recruiter_feedback": 1}
+
+
+def test_a_demoted_candidate_goes_after_everyone_else_in_their_list() -> None:
+    draft = _build(
+        {"P1": (MET, MET), "P2": (MET, MET), "P3": (MET, MET)},
+        adjustments=RankingAdjustments(demoted_ids=("P2",)),
+    )
+
+    assert [e.profile_id for e in draft.members] == ["P1", "P3", "P2"]
+
+
+def test_a_preference_weight_raised_by_feedback_outweighs_another_preference() -> None:
+    remote = Requirement.model_validate(
+        {"id": "P9", "kind": "preference", "category": "other", "text": "Remote", "source": "brief"}
+    )
+    records = {
+        pid: {
+            "M1": _record(pid, JAVA, MET),
+            "M2": _record(pid, KAFKA, MET),
+            "P1": _record(pid, FINTECH, MET if pid == "A" else UNKNOWN),
+            "P9": _record(pid, remote, MET if pid == "B" else UNKNOWN),
+        }
+        for pid in ("A", "B")
+    }
+    profiles = {pid: NORMALIZER.normalize(CandidateProfile(id=pid)) for pid in records}
+
+    def order(weights: dict[str, float]) -> list[str]:
+        draft = BUILDER.build(
+            (JAVA, KAFKA, FINTECH, remote),
+            records,
+            profiles,
+            found_order=["A", "B"],
+            stop_reason="done",
+            partial=False,
+            adjustments=RankingAdjustments(preference_weights=weights),
+        )
+        return [e.profile_id for e in draft.members]
+
+    assert order({}) == ["A", "B"]
+    assert order({"P9": 2.0}) == ["B", "A"]

@@ -64,6 +64,21 @@ class SearchStrategies:
             added_terms=(*(r.meaning for r in searched if r.definition), *related),
         )
 
+    def feedback_search(self, term: str, requirements: Sequence[Requirement]) -> SearchPlan:
+        """One search the recruiter asked for ("look for more fintech people"): the term
+        with what the must-haves mean, by meaning and keywords, with the usual filters.
+        Everyone found is still assessed against every must-have."""
+        must_haves = [r for r in requirements if r.is_must_have]
+        searched = [r for r in must_haves if r.category not in _FILTERED_CATEGORIES]
+        return SearchPlan(
+            strategy=Strategy.FEEDBACK,
+            query=_join([term, *(r.meaning for r in searched)]),
+            mode=SearchMode.HYBRID,
+            expand_terms=True,
+            filters=self._filters(must_haves),
+            added_terms=(term,),
+        )
+
     def _filters(self, must_haves: Sequence[Requirement]) -> SearchFilters:
         cities: list[str] = []
         include_remote = False

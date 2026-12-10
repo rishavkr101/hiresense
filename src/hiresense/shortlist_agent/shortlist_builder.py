@@ -4,8 +4,12 @@
 - Provisional: nothing failed, something still unknown (including "not found" cases the LLM
   did not check), at most ``max_provisional``.
 - Within each list, candidates with fewer must-haves still unconfirmed come first (on the
-  shortlist that is everyone), then the cross-encoder orders them by how strongly their work
-  text shows the must-haves; without it, they keep the order they were found in.
+  shortlist that is everyone), then those meeting more preferences (each preference counts
+  1, or more when the recruiter asked for it), then the cross-encoder orders them by how
+  strongly their work text shows the must-haves; without it, they keep the order found.
+  Preferences only order: they never move anyone between lists.
+- Recruiter feedback: dropped candidates are left out of both lists (counted as excluded,
+  reason "recruiter_feedback"); demoted ones go after everyone else in their list.
 - A candidate whose profile contains instruction-like text is never moved up for it: they
   go after everyone else in their list, flagged, so a person looks at them deliberately.
   The injected lines themselves were never evidence (the scorer drops them).
@@ -23,14 +27,21 @@ from hiresense.models import (
     AssessmentFlag,
     AssessmentRecord,
     Requirement,
+    RequirementKind,
     Verdict,
 )
 from hiresense.profile_normalization import NormalizedProfile
 from hiresense.ranking import EvidenceReranker
-from hiresense.shortlist_agent.agent_memory import DraftShortlist, EvidenceLine, ShortlistEntry
+from hiresense.shortlist_agent.agent_memory import (
+    DraftShortlist,
+    EvidenceLine,
+    RankingAdjustments,
+    ShortlistEntry,
+)
 from hiresense.shortlist_agent.candidate_standing import Standing, standing
 
 _QUOTE_LENGTH: Final = 110
+DROPPED_BY_RECRUITER: Final = "recruiter_feedback"
 
 
 class ShortlistBuilder:
@@ -47,11 +58,17 @@ class ShortlistBuilder:
         found_order: Sequence[str],
         stop_reason: str,
         partial: bool,
+        adjustments: RankingAdjustments | None = None,
     ) -> DraftShortlist:
+        adjust = adjustments or RankingAdjustments()
         must_haves = [r for r in requirements if r.is_must_have]
         places: dict[Standing, list[str]] = {s: [] for s in Standing}
         reasons: Counter[str] = Counter()
         for profile_id in found_order:
+            if profile_id in adjust.dropped_ids:
+                places[Standing.EXCLUDED].append(profile_id)
+                reasons[DROPPED_BY_RECRUITER] += 1
+                continue
             verdicts = records.get(profile_id, {})
             place = standing(must_haves, verdicts.values())
             # A "not found" nobody checked is unknown: the candidate is provisional.
@@ -66,8 +83,12 @@ class ShortlistBuilder:
                     and r.assessment.requirement_id in {m.id for m in must_haves}
                 )
 
-        qualified = self._ordered(places[Standing.QUALIFIED], must_haves, records, profiles)
-        provisional = self._ordered(places[Standing.PROVISIONAL], must_haves, records, profiles)
+        qualified = self._ordered(
+            places[Standing.QUALIFIED], requirements, records, profiles, adjust
+        )
+        provisional = self._ordered(
+            places[Standing.PROVISIONAL], requirements, records, profiles, adjust
+        )
         members = [
             self._entry(pid, rank, "qualified", requirements, records, profiles, strength)
             for rank, (pid, strength) in enumerate(qualified[:MAX_SHORTLIST_MEMBERS], start=1)
@@ -90,13 +111,17 @@ class ShortlistBuilder:
     def _ordered(
         self,
         profile_ids: Sequence[str],
-        must_haves: Sequence[Requirement],
+        requirements: Sequence[Requirement],
         records: Mapping[str, Mapping[str, AssessmentRecord]],
         profiles: Mapping[str, NormalizedProfile],
+        adjust: RankingAdjustments,
     ) -> list[tuple[str, float | None]]:
-        """Fewest must-haves still unconfirmed first, then strongest evidence; candidates
-        with instruction-like text last. ``sorted`` is stable, so ties keep the reranker's
-        order (the order found, without the cross-encoder)."""
+        """Fewest must-haves still unconfirmed first, then most preference weight met, then
+        strongest evidence; demoted candidates, then those with instruction-like text, last.
+        ``sorted`` is stable, so ties keep the reranker's order (the order found, without
+        the cross-encoder)."""
+        must_haves = [r for r in requirements if r.is_must_have]
+        preferences = [r for r in requirements if r.kind is RequirementKind.PREFERENCE]
         ranked = self._reranker.rerank([profiles[pid] for pid in profile_ids], must_haves)
         order = [(r.candidate.id, r.strength) for r in ranked]
 
@@ -109,9 +134,23 @@ class ShortlistBuilder:
                 or record.assessment.verdict is not Verdict.MET
             )
 
+        def preference_weight(profile_id: str) -> float:
+            verdicts = records.get(profile_id, {})
+            return sum(
+                adjust.weight(requirement.id)
+                for requirement in preferences
+                if (record := verdicts.get(requirement.id)) is not None
+                and record.assessment.verdict is Verdict.MET
+            )
+
         return sorted(
             order,
-            key=lambda item: (_has_injection(records.get(item[0], {})), unconfirmed(item[0])),
+            key=lambda item: (
+                _has_injection(records.get(item[0], {})),
+                item[0] in adjust.demoted_ids,
+                unconfirmed(item[0]),
+                -preference_weight(item[0]),
+            ),
         )
 
     def _entry(
