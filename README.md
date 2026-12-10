@@ -6,8 +6,9 @@ judges each must-have against evidence quoted from the profile, and recommends a
 
 > Work in progress: being built in phases. Done so far: project setup, dataset, answer key,
 > retrieval, evidence scorer, cross-encoder reranker, storage and run trace, LLM gateway
-> (brief parsing and second opinion), MCP server with an approval-gated save, and an
-> independent MCP client.
+> (brief parsing and second opinion), MCP server with an approval-gated save, an
+> independent MCP client, and the agent loop (search, adapt, assess, draft a shortlist for
+> approval).
 
 ## Setup (no credentials needed)
 
@@ -57,6 +58,19 @@ uv run python -m tools.mcp_client_demo --hashing   # the same, without the embed
 Any MCP client can launch the server with the command `uv run python -m hiresense.mcp_server`
 from the repository folder.
 
+## The agent on all five briefs
+
+```bash
+uv run python -m tools.run_all_briefs             # mock mode: no LLM calls, no credentials
+uv run python -m tools.run_all_briefs --hashing   # the same, without the embedding model
+uv run python -m tools.run_all_briefs --live      # the LLM settings in .env (costs money)
+```
+
+It starts the MCP server as its own process, runs each brief until it pauses for the
+recruiter, answers B2's clarifying questions with the scripted answers, and prints each
+run's strategy changes, stop reason, shortlist and provisional list, next to the answer
+key's grades.
+
 ## Development checks
 
 ```bash
@@ -92,6 +106,8 @@ src/hiresense/
   profile_tools/            search, read, save: the only operations on candidate data
   mcp_server/               those three as MCP tools (python -m hiresense.mcp_server, stdio)
   mcp_client/               the agent's MCP client: timeout, retries, one trace step per call
+  shortlist_agent/          the agent: a saved state machine; strategy ladder, stopping rules,
+                            second-opinion routing, the shortlist and provisional list
   storage/                  SQLite: runs, requirements, verdicts, approvals, shortlists (only SQL)
   tracing/                  recording each agent step (tokens, cost, latency), JSONL export
   safety/                   detecting instructions hidden in profile text
@@ -99,6 +115,8 @@ src/hiresense/
 tools/dataset_generation/   builds data/ (a development tool, not part of the service)
 tools/labelling/            selects profiles to label, checks and splits labels
 tools/evaluation/           measurements against the answer key, written to reports/
+tools/run_all_briefs.py     the agent on all five briefs
+tools/mcp_client_demo.py    an independent MCP client: the tools and the approval gate
 tests/
   unit/                     fast tests, one behaviour each
   integration/              checks across modules, e.g. the committed dataset

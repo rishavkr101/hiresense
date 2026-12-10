@@ -5,10 +5,17 @@ from __future__ import annotations
 import sqlite3
 import uuid
 
+from pydantic import JsonValue
+
 from hiresense.clock import Clock
 from hiresense.models import LLMCallUsage, RunLimits, RunStatus, RunUsage, ShortlistRun
 from hiresense.storage.database import Database
-from hiresense.storage.stored_values import time_from_text, time_to_text
+from hiresense.storage.stored_values import (
+    json_from_text,
+    json_to_text,
+    time_from_text,
+    time_to_text,
+)
 
 
 class RunNotFoundError(LookupError):
@@ -70,6 +77,18 @@ class RunRepository:
         """Record that the agent changed its search strategy."""
         self._update(run_id, "strategy_version = strategy_version + 1", ())
         return self.get(run_id)
+
+    def save_agent_memory(self, run_id: str, memory: JsonValue) -> None:
+        """Store the agent's working memory for this run, replacing the previous one."""
+        self._update(run_id, "agent_memory = ?", (json_to_text(memory),))
+
+    def agent_memory(self, run_id: str) -> JsonValue:
+        """The agent's working memory, or None if the agent hasn't saved any yet."""
+        rows = self._database.query("SELECT agent_memory FROM runs WHERE run_id = ?", (run_id,))
+        if not rows:
+            raise RunNotFoundError(run_id)
+        text = rows[0]["agent_memory"]
+        return None if text is None else json_from_text(text)
 
     def add_step(self, run_id: str, llm_call: LLMCallUsage | None) -> int:
         """Count one more step (and its LLM spending); return the step's sequence number.

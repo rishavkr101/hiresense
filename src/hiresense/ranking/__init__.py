@@ -4,12 +4,14 @@ pick which "not found" cases deserve a second opinion first."""
 
 from hiresense.ranking.evidence_reranker import EvidenceReranker, RankedCandidate
 from hiresense.ranking.relevance_model import (
+    NO_RERANKER,
     CrossEncoderRelevance,
     RelevanceModel,
     create_relevance_model,
 )
 
 __all__ = [
+    "NO_RERANKER",
     "CrossEncoderRelevance",
     "EvidenceReranker",
     "RankedCandidate",

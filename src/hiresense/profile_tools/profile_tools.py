@@ -83,6 +83,7 @@ class ProfileTools:
         top_k: int = 20,
         exclude_ids: Iterable[str] = (),
         filters: SearchFilters | None = None,
+        expand_terms: bool = False,
     ) -> SearchResult:
         search_query = SearchQuery.from_text(query)
         if not search_query.parts:
@@ -97,7 +98,9 @@ class ProfileTools:
 
         # Rank everything, then screen. At this size that costs milliseconds; at scale the
         # filters would run inside the search engine instead (see docs/DECISIONS.md).
-        ranked = self._catalog.search_index.search(search_query, len(self._catalog), mode)
+        ranked = self._catalog.search_index.search(
+            search_query, len(self._catalog), mode, expand_terms=expand_terms
+        )
         hits: list[ProfileSummary] = []
         screened_out = 0
         for hit in ranked:

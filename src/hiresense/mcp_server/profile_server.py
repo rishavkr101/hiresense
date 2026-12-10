@@ -67,10 +67,18 @@ def build_profile_server(tools: ProfileTools) -> MCPServer:
             list[str] | None, Field(description="Profiles already seen, to leave out")
         ] = None,
         filters: SearchFilters | None = None,
+        expand_terms: Annotated[
+            bool, Field(description="Also match synonyms (Kafka: Apache Kafka, Confluent...)")
+        ] = False,
     ) -> SearchResult:
         return _call(
             lambda: tools.search_profiles(
-                query, mode=mode, top_k=top_k, exclude_ids=exclude_ids or (), filters=filters
+                query,
+                mode=mode,
+                top_k=top_k,
+                exclude_ids=exclude_ids or (),
+                filters=filters,
+                expand_terms=expand_terms,
             )
         )
 

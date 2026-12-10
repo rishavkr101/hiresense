@@ -17,7 +17,7 @@ import logging
 import math
 from collections.abc import Sequence
 from pathlib import Path
-from typing import Protocol
+from typing import Final, Protocol
 
 logger = logging.getLogger(__name__)
 
@@ -48,6 +48,9 @@ class CrossEncoderRelevance:
         return [_sigmoid(logit) for logit in self._model.rerank(query, list(passages))]
 
 
+NO_RERANKER: Final = "none"  # RERANKER_MODEL value that turns the cross-encoder off
+
+
 def create_relevance_model(
     model_name: str, cache_dir: Path, *, allow_fallback: bool = True
 ) -> RelevanceModel | None:
@@ -55,7 +58,10 @@ def create_relevance_model(
 
     The only expected failure is a first run with no network (the model isn't cached yet).
     Callers treat ``None`` as "keep the retrieval order", so the system still works.
+    ``RERANKER_MODEL=none`` chooses that on purpose (tests, quick demos: no download).
     """
+    if model_name == NO_RERANKER:
+        return None
     try:
         return CrossEncoderRelevance(model_name, cache_dir)
     except Exception:

@@ -165,3 +165,43 @@ def test_no_skill_must_have_makes_the_brief_blocking_whatever_the_model_says() -
 
     assert parsed.blocking
     assert parsed.clarifying_questions == BLOCKING_QUESTIONS
+
+
+def test_b1_separates_must_haves_from_preferences_without_the_llm() -> None:
+    """Design test 5 (mock mode: the rule-based parser)."""
+    parsed = PARSER.parse(BRIEFS["B1"])
+
+    must = [(r.category.value, r.text) for r in parsed.must_haves]
+    preferences = [r.text for r in parsed.requirements if r.kind is RequirementKind.PREFERENCE]
+    assert must == [
+        ("location", "Based in Bengaluru"),
+        ("years", "5-8 years"),
+        ("skill", "Java"),
+        ("skill", "Kafka"),
+        ("skill", "distributed systems"),
+    ]
+    assert preferences == ["Product company background"]
+    assert parsed.assumptions
+
+
+def test_the_recruiters_answers_are_read_as_requirements() -> None:
+    from hiresense.brief_parsing import brief_with_answers
+
+    text = brief_with_answers(
+        BRIEFS["B2"],
+        [
+            ("Which role?", "An engineer who builds machine-learning features in production."),
+            ("Which city?", "Bengaluru only."),
+            ("What seniority?", "3 or more years of experience."),
+        ],
+    )
+
+    parsed = PARSER.parse(text)
+
+    assert not parsed.blocking
+    assert {r.source for r in parsed.requirements} == {RequirementSource.CLARIFICATION}
+    assert [r.category for r in parsed.must_haves] == [
+        RequirementCategory.LOCATION,
+        RequirementCategory.YEARS,
+        RequirementCategory.SKILL,
+    ]

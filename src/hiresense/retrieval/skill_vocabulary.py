@@ -96,6 +96,11 @@ class SkillVocabulary:
         """Canonical name -> (canonical name, *synonyms)."""
         return dict(self._synonyms)
 
+    @property
+    def adjacent_groups(self) -> dict[str, tuple[str, ...]]:
+        """Skill name -> related but different skills, as written in the configuration."""
+        return {name: tuple(terms) for name, terms in self._adjacent.items()}
+
     def phrase(self, text: str) -> Phrase:
         return tuple(self._tokenizer.tokenize(text))
 

@@ -20,6 +20,7 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 
+from hiresense.brief_parsing.recruiter_answers import answers_start, mark_clarification_sources
 from hiresense.models import (
     ParsedBrief,
     Requirement,
@@ -56,7 +57,10 @@ _YEARS_DOING = re.compile(
 _YEARS_RANGE = re.compile(
     r"(\d+)\s*(?:-|\u2013|to)\s*(\d+)\s*years?", re.IGNORECASE
 )  # \u2013: en dash
-_YEARS_MINIMUM = re.compile(r"(\d+)\s*\+\s*years?|(?:at least|minimum of)\s+(\d+)\s*years?", re.I)
+_YEARS_MINIMUM = re.compile(
+    r"(\d+)\s*\+\s*years?|(?:at least|minimum of)\s+(\d+)\s*years?|(\d+)\s+or\s+more\s+years?",
+    re.IGNORECASE,
+)
 
 BLOCKING_QUESTIONS = (
     "Which role is this: for example ML engineer, data scientist, data engineer, or LLM "
@@ -87,8 +91,9 @@ class RuleBasedBriefParser:
         builder = _RequirementList()
         self._add_location(brief_text, builder)
         taken = self._add_years(brief_text, builder)
+        answers_from = answers_start(brief_text)
         for sentence in _sentences(brief_text):
-            self._add_skills(sentence, builder, taken)
+            self._add_skills(sentence, builder, taken, is_answer=sentence.start >= answers_from)
 
         questions: list[str] = []
         has_skill = any(r.is_must_have and r.category is RequirementCategory.SKILL for r in builder)
@@ -100,7 +105,7 @@ class RuleBasedBriefParser:
                 questions.append("Which city is the role in, or is remote work acceptable?")
             if RequirementCategory.YEARS not in categories:
                 questions.append("How many years of experience are you looking for?")
-        return ParsedBrief(
+        parsed = ParsedBrief(
             requirements=tuple(builder),
             clarifying_questions=tuple(questions),
             blocking=not has_skill,
@@ -108,6 +113,7 @@ class RuleBasedBriefParser:
                 "Parsed by rules, without the LLM: only listed skills and cities are recognised.",
             ),
         )
+        return mark_clarification_sources(parsed, brief_text)
 
     # --- each kind of requirement ---
 
@@ -151,18 +157,33 @@ class RuleBasedBriefParser:
         return taken
 
     def _add_skills(
-        self, sentence: _Span, builder: _RequirementList, taken: list[tuple[int, int]]
+        self,
+        sentence: _Span,
+        builder: _RequirementList,
+        taken: list[tuple[int, int]],
+        *,
+        is_answer: bool = False,
     ) -> None:
+        """Skills in a sentence that states a requirement or a preference.
+
+        A recruiter's answer to a clarifying question states what is needed, whatever its
+        wording ("An engineer who builds ML features..."), so it counts as a requirement and
+        the job-title rule doesn't apply to it.
+        """
         is_preference = _PREFERENCE_MARKERS.search(sentence.text) is not None
-        if not is_preference and _REQUIREMENT_MARKERS.search(sentence.text) is None:
+        states_requirement = is_answer or _REQUIREMENT_MARKERS.search(sentence.text) is not None
+        if not is_preference and not states_requirement:
             return
         mentions = [
             m
             for m in self._mentions(sentence.text)
             if not _overlaps((m.start + sentence.start, m.end + sentence.start), taken)
             and not _EXCLUDING.search(_clause_before(sentence.text, m.start))
-            and not _ROLE_TITLE.search(_clause_around(sentence.text, m.start))
+            and (is_answer or not _ROLE_TITLE.search(_clause_around(sentence.text, m.start)))
         ]
+        if is_preference and not mentions and not self._mentions(sentence.text):
+            self._add_general_preference(sentence, builder)
+            return
         index = 0
         while index < len(mentions):
             group = [mentions[index]]
@@ -182,6 +203,19 @@ class RuleBasedBriefParser:
                 quote,
                 any_of=skills if len(skills) > 1 else None,
             )
+
+    @staticmethod
+    def _add_general_preference(sentence: _Span, builder: _RequirementList) -> None:
+        """A preference naming no listed skill ("Product company background preferred"):
+        kept as written, so ranking and the recruiter can still see it."""
+        marker = _PREFERENCE_MARKERS.search(sentence.text)
+        if marker is None:
+            return
+        before = sentence.text[: marker.start()].strip(" .,;:")
+        after = sentence.text[marker.end() :].strip(" .,;:")
+        wording = before or after
+        if wording:
+            builder.add(RequirementKind.PREFERENCE, RequirementCategory.OTHER, wording, wording)
 
     def _mentions(self, text: str) -> list[_Mention]:
         found = [

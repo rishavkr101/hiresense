@@ -49,6 +49,15 @@ from hiresense.retrieval import (
 from hiresense.safety import InjectionDetector
 from hiresense.second_opinion import SecondOpinionTask
 from hiresense.settings import LLMMode, LLMProvider, Settings
+from hiresense.shortlist_agent import (
+    AgentSkills,
+    AgentStores,
+    RuleBasedPlanner,
+    SearchStrategies,
+    ShortlistAgent,
+    ShortlistBuilder,
+    StoppingRules,
+)
 from hiresense.storage import (
     ApprovalRepository,
     AssessmentRepository,
@@ -305,4 +314,37 @@ class Container:
                 "AS_OF_DATE": str(settings.as_of_date),
                 "APPROVAL_TOKEN_HOURS": str(settings.approval_token_hours),
             },
+        )
+
+    # --- the agent ---
+
+    @cached_property
+    def stopping_rules(self) -> StoppingRules:
+        return StoppingRules(max_rounds=self.settings.max_rounds)
+
+    @cached_property
+    def shortlist_agent(self) -> ShortlistAgent:
+        stores = AgentStores(
+            runs=self.run_repository,
+            requirements=self.requirement_repository,
+            assessments=self.assessment_repository,
+            recorder=self.trace_recorder,
+        )
+        skills = AgentSkills(
+            gateway=self.llm_gateway,
+            brief_parser=self.brief_parse_task,
+            second_opinion=self.second_opinion_task,
+            normalizer=self.profile_normalizer,
+            scorer=self.evidence_scorer,
+            reranker=self.evidence_reranker,
+            strategies=SearchStrategies(self.city_normalizer, self.skill_vocabulary),
+            planner=RuleBasedPlanner(self.stopping_rules),
+            stopping=self.stopping_rules,
+            builder=ShortlistBuilder(self.evidence_reranker),
+        )
+        return ShortlistAgent(
+            stores,
+            skills,
+            limits=self.run_limits,
+            max_second_opinions=self.settings.max_second_opinions,
         )

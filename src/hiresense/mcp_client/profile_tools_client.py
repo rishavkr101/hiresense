@@ -99,6 +99,7 @@ class ProfileToolsClient:
         top_k: int = 20,
         exclude_ids: Iterable[str] = (),
         filters: SearchFilters | None = None,
+        expand_terms: bool = False,
         strategy: str | None = None,
     ) -> SearchResult:
         arguments: dict[str, Any] = {
@@ -106,6 +107,7 @@ class ProfileToolsClient:
             "mode": mode.value,
             "top_k": top_k,
             "exclude_ids": list(exclude_ids),
+            "expand_terms": expand_terms,
         }
         if filters is not None:
             arguments["filters"] = filters.model_dump(mode="json")

@@ -55,7 +55,9 @@ class Settings(BaseSettings):
     llm_effort: str | None = "low"  # Anthropic only: how much the model thinks before answering
 
     # --- Per-run budget ---
-    max_steps: PositiveInt = 12
+    max_steps: PositiveInt = 150  # every trace step (each profile read is one): a runaway guard
+    max_rounds: PositiveInt = 6  # search rounds; the agent's main loop limit
+    max_second_opinions: int = Field(default=10, ge=0)  # LLM checks of "not found" per run
     max_tokens_per_run: PositiveInt = 40_000
     max_cost_usd_per_run: PositiveFloat = 0.05
 

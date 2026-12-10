@@ -507,3 +507,82 @@ failed tool call never ends a run by itself (design test 23).
 **Why.** Retrying a refusal wastes time and returns the same answer; not retrying a
 passing failure gives up too early. Tags make the difference explicit instead of guessing
 from error text.
+
+---
+
+## D26. The agent is a saved state machine
+
+**Decision.** A run moves through fixed states (parsing, awaiting clarification,
+planning, acting, observing, reflecting, assessing, awaiting approval). Each step does one
+thing, records it in the trace, saves the agent's working memory as a versioned JSON
+document on the run (schema version 3), then sets the next state. `advance(run_id)` repeats
+steps until the run pauses for a person or finishes; candidate data comes only through the
+MCP tools, and verdicts only from the evidence scorer.
+
+**Why.** Saving after every step means a pause, a crash or a restart loses nothing: a new
+process loads the memory and carries on (tested). One small step per state keeps each
+decision visible in the trace and each piece testable on its own.
+
+---
+
+## D27. A fixed strategy ladder, chosen by rules for now
+
+**Decision.** Four strategies, each a little broader than the last:
+
+| Strategy | Search | Filters |
+|---|---|---|
+| S0 strict | keyword, the must-haves as written | city, years |
+| S1 expand terms | keyword plus synonyms from the vocabulary | city, years |
+| S2 meaning | hybrid; the must-have definitions plus related skills (C++ for Rust) | city, years |
+| S3 relaxed | as S2 | none: city and years are checked afterwards, never assumed |
+
+A rule-based planner keeps a strategy while it returns full, useful pages (next page) and
+moves one rung up when a round is thin. Every change is a `revise_strategy` trace step with
+the observation that triggered it. An LLM planner comes in P8b, choosing between the same
+rungs; the rules stay as its fallback.
+
+**Why.** A ladder makes "change strategy" concrete, cheap to test (design test 8) and easy
+to explain to a recruiter. Related skills only widen *who is read*; the scorer still marks
+an adjacent skill "not met", so relaxing a search never relaxes a verdict.
+
+---
+
+## D28. Stopping: rounds drive the loop, steps are a ceiling
+
+**Decision.** The search stops at the first of: 5 candidates meet every must-have; two
+*broad* searches (S2, S3) in a row find under 10% new usable candidates (stalled); 6
+search rounds (`MAX_ROUNDS`); the ladder is exhausted. `MAX_STEPS=150` counts every trace
+step, each profile read included, and only guards against a runaway; token and cost caps
+stay. A limit reached while searching stops the search, and the candidates found so far
+still become a draft, marked partial with the reason.
+
+**Why.** A search reads up to 15 profiles, each a trace step, so a 12-step cap ended every
+run after one search. "Stalled" counts usable candidates, because hybrid search always
+fills its page and new ids alone never dwindle. Short keyword searches are not a stall: on
+a hard brief they are exactly the signal to search more broadly.
+
+---
+
+## D29. Second opinions run once, at the end, most promising first
+
+**Decision.** After the search, candidates kept out only by "not found" must-haves are
+ordered by the cross-encoder's strength on those must-haves; up to `MAX_SECOND_OPINIONS`
+(10) go to the LLM, one call each. The rest, and all of them in mock mode, are recorded as
+unchecked: unknown, so the candidate is provisional, never silently excluded.
+
+**Why.** At the end every candidate is known, so the limited LLM checks go to the most
+promising ones across the whole run, not to whoever was found first. The cost of mock mode
+is a longer provisional list (B2 shows it: people whose profiles never mention machine
+learning wait for a check that never comes); with the LLM those are resolved.
+
+---
+
+## D30. The recruiter's answers are part of the brief
+
+**Decision.** Answers to clarifying questions are appended to the brief under a fixed
+heading and the whole text is parsed again. Requirements quoted from the answers are
+marked `clarification`, the others `brief`. Asking twice is not allowed: a brief still too
+vague after answers ends the run as failed, with the reason.
+
+**Why.** One parser and one quote check cover both, and every requirement still points to
+exact words someone wrote. Refusing to ask twice keeps a run from looping on questions.

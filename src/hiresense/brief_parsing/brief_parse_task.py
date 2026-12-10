@@ -19,6 +19,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from hiresense.brief_parsing.recruiter_answers import mark_clarification_sources
 from hiresense.brief_parsing.rule_based_brief_parser import (
     BLOCKING_QUESTIONS,
     RuleBasedBriefParser,
@@ -76,6 +77,9 @@ For every requirement:
 - either_of: the options when the brief accepts any one of several ("Go or Java").
 - definition: one line saying what the requirement means in practice, e.g. "Incident
   handling: on-call duty, incident response, postmortems, production triage".
+
+The brief may end with the recruiter's answers to earlier clarifying questions: treat each
+answer as a statement of what is required, and quote it like the brief.
 
 Write clarifying questions only where the answer would change who is shortlisted. Set
 blocking to true when the must-haves cannot be determined from the brief (for example, the
@@ -142,12 +146,13 @@ class BriefParseTask(LLMTask[str, BriefDraft, ParsedBrief]):
         questions = tuple(q.strip() for q in draft.clarifying_questions if q.strip())
         if blocking and not questions:
             questions = BLOCKING_QUESTIONS
-        return ParsedBrief(
+        parsed = ParsedBrief(
             requirements=tuple(requirements),
             clarifying_questions=questions,
             blocking=blocking,
             assumptions=tuple(a.strip() for a in draft.assumptions if a.strip()),
         )
+        return mark_clarification_sources(parsed, task_input)
 
     def fallback(self, task_input: str) -> ParsedBrief:
         return self._fallback_parser.parse(task_input)
