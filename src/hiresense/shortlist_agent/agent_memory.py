@@ -117,6 +117,19 @@ class DraftShortlist(BaseModel):
         )
 
 
+class RequirementChange(BaseModel):
+    """A proposed change to a must-have, waiting for the recruiter."""
+
+    model_config = ConfigDict(frozen=True)
+
+    requirement_id: str
+    requirement: str  # its text, for the recruiter
+    version: int  # the proposed version
+    approval_id: str
+    reason: str
+    gain: int  # candidates already read who would qualify
+
+
 class AgentMemory(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -134,6 +147,10 @@ class AgentMemory(BaseModel):
     stop_reason: str | None = None
     partial: bool = False
     draft: DraftShortlist | None = None
+    # A must-have change: at most one proposal per run; approved, it starts a new pass.
+    change_proposed: bool = False
+    pending_change: RequirementChange | None = None
+    pass_start: int = 0  # index into observations where the current pass began
 
     @property
     def strategy(self) -> Strategy:
@@ -142,3 +159,8 @@ class AgentMemory(BaseModel):
     @property
     def last_observation(self) -> RoundObservation | None:
         return self.observations[-1] if self.observations else None
+
+    @property
+    def pass_observations(self) -> tuple[RoundObservation, ...]:
+        """The rounds searched with the current requirements."""
+        return self.observations[self.pass_start :]

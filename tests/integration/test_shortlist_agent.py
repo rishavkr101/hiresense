@@ -14,6 +14,7 @@ import pytest
 from hiresense.container import Container
 from hiresense.models import (
     DecisionSource,
+    RequirementKind,
     RequirementSource,
     RunStatus,
     StepAction,
@@ -49,11 +50,16 @@ def _steps(container: Container, run_id: str, action: StepAction) -> list[TraceS
     return [s for s in container.trace_step_repository.for_run(run_id) if s.action is action]
 
 
-async def _run(container: Container, brief_id: str) -> str:
+async def _run(container: Container, brief_id: str, *, approve_changes: bool | None = True) -> str:
+    """Run a brief until it pauses; a proposed must-have change is approved, declined, or
+    (``approve_changes=None``) left waiting."""
     agent = container.shortlist_agent
     run = agent.start(BRIEFS[brief_id], brief_id=brief_id)
     async with connected_tools(container) as tools:
         run = await agent.advance(run.run_id, tools)
+        if run.status is RunStatus.AWAITING_REQUIREMENT_APPROVAL and approve_changes is not None:
+            agent.decide_requirement_change(run.run_id, approve=approve_changes)
+            run = await agent.advance(run.run_id, tools)
     return run.run_id
 
 
@@ -99,7 +105,7 @@ async def test_a_hard_brief_changes_strategy_twice_with_the_reason_in_the_trace(
     container: Container,
 ) -> None:
     """Design test 8: at least two strategy changes on B4, each with its trigger."""
-    run_id = await _run(container, "B4")
+    run_id = await _run(container, "B4", approve_changes=False)  # an approval also counts
 
     changes = _steps(container, run_id, StepAction.REVISE_STRATEGY)
     assert len(changes) >= 2
@@ -137,9 +143,7 @@ async def test_the_lists_follow_the_verdicts(container: Container, brief_id: str
     current = container.assessment_repository.current(run_id)
 
     def place(profile_id: str) -> Standing:
-        return standing(
-            must_haves, (r.assessment for r in current if r.assessment.profile_id == profile_id)
-        )
+        return standing(must_haves, (r for r in current if r.assessment.profile_id == profile_id))
 
     assert 1 <= len(draft.members) <= 5
     for entry in draft.members:
@@ -212,3 +216,106 @@ async def test_a_failed_search_is_recorded_and_the_run_carries_on() -> None:
     draft = agent.draft(run.run_id)
     assert draft is not None
     assert draft.members == ()
+
+
+# --- a proposed change to a must-have (design test 20) ---
+
+
+def _research(container: Container, run_id: str) -> RequirementKind:
+    (research,) = [
+        r for r in container.requirement_repository.active(run_id) if "research" in r.text
+    ]
+    return research.kind
+
+
+async def test_a_hard_brief_proposes_relaxing_one_must_have_and_waits() -> None:
+    container = build_container()
+    run_id = await _run(container, "B4", approve_changes=None)
+
+    run = container.run_repository.get(run_id)
+    change = container.shortlist_agent.memory(run_id).pending_change
+    assert run.status is RunStatus.AWAITING_REQUIREMENT_APPROVAL
+    assert change is not None
+    assert change.requirement == "published research"
+    assert change.gain >= 1
+    (proposal,) = _steps(container, run_id, StepAction.PROPOSE_REQUIREMENT_CHANGE)
+    assert isinstance(proposal.output, dict)
+    assert proposal.output["to"] == "preference"
+
+
+async def test_a_change_without_approval_is_not_applied() -> None:
+    """Design test 20: while the recruiter hasn't answered, the must-have stays a must-have
+    and the run does nothing more."""
+    container = build_container()
+    run_id = await _run(container, "B4", approve_changes=None)
+    steps_before = len(container.trace_step_repository.for_run(run_id))
+
+    async with connected_tools(container) as tools:
+        run = await container.shortlist_agent.advance(run_id, tools)
+
+    assert run.status is RunStatus.AWAITING_REQUIREMENT_APPROVAL
+    assert _research(container, run_id) is RequirementKind.MUST
+    assert len(container.trace_step_repository.for_run(run_id)) == steps_before
+
+
+async def test_an_approved_change_applies_and_the_search_starts_again() -> None:
+    container = build_container()
+    run_id = await _run(container, "B4", approve_changes=True)
+
+    assert _research(container, run_id) is RequirementKind.PREFERENCE
+    (decision,) = _steps(container, run_id, StepAction.DECIDE_REQUIREMENT_CHANGE)
+    assert isinstance(decision.output, dict)
+    assert decision.output["approved"] is True
+    after = [s for s in container.trace_step_repository.for_run(run_id) if s.seq > decision.seq]
+    assert any(s.action is StepAction.SEARCH_PROFILES for s in after)
+    draft = container.shortlist_agent.draft(run_id)
+    assert draft is not None
+    assert len(draft.members) > 1  # the strict brief qualifies one person
+
+
+async def test_a_declined_change_keeps_the_brief_as_written() -> None:
+    container = build_container()
+    run_id = await _run(container, "B4", approve_changes=False)
+
+    assert _research(container, run_id) is RequirementKind.MUST
+    run = container.run_repository.get(run_id)
+    assert run.status is RunStatus.AWAITING_APPROVAL
+    assert len(_steps(container, run_id, StepAction.PROPOSE_REQUIREMENT_CHANGE)) == 1
+
+
+async def test_deciding_when_nothing_was_proposed_is_refused(container: Container) -> None:
+    run_id = await _run(container, "B5")
+
+    with pytest.raises(RunStateError, match="not waiting for a decision"):
+        container.shortlist_agent.decide_requirement_change(run_id, approve=True)
+
+
+async def test_the_role_defining_must_have_is_never_offered_for_relaxing(
+    container: Container,
+) -> None:
+    agent = container.shortlist_agent
+    run_id = await _run(container, "B2")
+    questions = agent.memory(run_id).clarification_questions
+    agent.answer_clarification(run_id, list(zip(questions, B2_ANSWERS, strict=True)))
+    async with connected_tools(container) as tools:
+        await agent.advance(run_id, tools)
+
+    assert _steps(container, run_id, StepAction.PROPOSE_REQUIREMENT_CHANGE) == []
+
+
+async def test_real_choices_go_to_the_planner_and_rationales_to_the_writer(
+    container: Container,
+) -> None:
+    """In mock mode both fall back to the rules and templates, and the trace says so."""
+    run_id = await _run(container, "B4", approve_changes=False)
+
+    plans = [
+        s
+        for s in _steps(container, run_id, StepAction.PLAN)
+        if isinstance(s.output, dict) and "outcome" in s.output
+    ]
+    (rationales,) = _steps(container, run_id, StepAction.WRITE_RATIONALE)
+    assert plans
+    assert all(isinstance(s.output, dict) and s.output["outcome"] == "fallback" for s in plans)
+    assert isinstance(rationales.output, dict)
+    assert rationales.output["outcome"] == "fallback"

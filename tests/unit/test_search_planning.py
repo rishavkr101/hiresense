@@ -12,9 +12,11 @@ from hiresense.retrieval import SearchMode, SearchTokenizer, SkillVocabulary
 from hiresense.shortlist_agent import (
     LADDER,
     AgentMemory,
+    NextStep,
     NextStepKind,
     RoundObservation,
     RuleBasedPlanner,
+    SearchState,
     SearchStrategies,
     StoppingRules,
     Strategy,
@@ -126,17 +128,19 @@ def test_enough_qualified_candidates_stop_the_search() -> None:
     assert not decision.partial
 
 
-def test_two_meaning_searches_that_find_nothing_usable_stop_the_search() -> None:
-    """Design test 10: stop on stall."""
+def test_two_meaning_searches_that_find_nothing_usable_end_the_search() -> None:
+    """Design test 10: stop on stall. Searching is over; finishing is the rules' choice."""
     memory = _memory(
         _observation(Strategy.MEANING, hits=10, viable=0, qualified=1),
         _observation(Strategy.MEANING, hits=10, viable=0, qualified=1, round_number=2),
     )
 
     decision = RULES.check(memory)
+    menu = PLANNER.menu(memory, B4, {})
 
-    assert decision.stop
+    assert decision.state is SearchState.EXHAUSTED
     assert decision.reason.startswith("stalled")
+    assert [o.kind for o in menu.options] == [NextStepKind.FINISH]
 
 
 def test_short_keyword_searches_move_up_the_ladder_instead_of_stalling() -> None:
@@ -145,8 +149,8 @@ def test_short_keyword_searches_move_up_the_ladder_instead_of_stalling() -> None
         _observation(Strategy.EXPANDED_TERMS, hits=1, viable=0, round_number=2),
     )
 
-    assert not RULES.check(memory).stop
-    step = PLANNER.next_step(memory)
+    assert RULES.check(memory).state is SearchState.OPEN
+    step = _rule_choice(memory)
     assert (step.kind, step.strategy) == (NextStepKind.SEARCH, Strategy.MEANING)
     assert step.reason.startswith("only 0 qualified after S1_expand_terms")
 
@@ -162,17 +166,31 @@ def test_the_round_limit_stops_with_a_partial_result() -> None:
     assert decision.partial
 
 
+def test_rounds_are_counted_again_after_an_approved_change() -> None:
+    observations = tuple(
+        _observation(Strategy.STRICT, hits=10, viable=9, round_number=n) for n in range(1, 7)
+    )
+    memory = _memory(*observations).model_copy(update={"pass_start": 6, "strategy_index": 0})
+
+    assert RULES.check(memory).state is SearchState.OPEN
+    assert _rule_choice(memory).strategy is Strategy.STRICT  # a new pass starts strict
+
+
 # --- planning ---
 
 
-def test_the_first_search_is_strict() -> None:
-    step = PLANNER.next_step(AgentMemory())
+def _rule_choice(memory: AgentMemory, gains: dict[str, int] | None = None) -> NextStep:
+    return PLANNER.menu(memory, B4, gains or {}).rule_choice
 
-    assert (step.kind, step.strategy) == (NextStepKind.SEARCH, Strategy.STRICT)
+
+def test_the_first_search_is_strict_and_the_only_option() -> None:
+    menu = PLANNER.menu(AgentMemory(), B4, {})
+
+    assert [(o.kind, o.strategy) for o in menu.options] == [(NextStepKind.SEARCH, Strategy.STRICT)]
 
 
 def test_a_productive_page_is_followed_by_the_next_page_of_the_same_strategy() -> None:
-    step = PLANNER.next_step(_memory(_observation(Strategy.STRICT, hits=10, viable=8)))
+    step = _rule_choice(_memory(_observation(Strategy.STRICT, hits=10, viable=8)))
 
     assert step.strategy is Strategy.STRICT
     assert "next page" in step.reason
@@ -186,12 +204,50 @@ def test_a_productive_page_is_followed_by_the_next_page_of_the_same_strategy() -
     ],
 )
 def test_a_thin_round_moves_one_rung_up(last: Strategy, following: Strategy) -> None:
-    step = PLANNER.next_step(_memory(_observation(last, hits=3, viable=1)))
+    step = _rule_choice(_memory(_observation(last, hits=3, viable=1)))
 
     assert step.strategy is following
 
 
-def test_after_the_last_rung_the_planner_finishes() -> None:
-    step = PLANNER.next_step(_memory(_observation(Strategy.MEANING, hits=3, viable=1)))
+def test_any_untried_rung_and_finishing_are_on_the_menu() -> None:
+    menu = PLANNER.menu(_memory(_observation(Strategy.STRICT, hits=3, viable=1)), B4, {})
+
+    assert [o.label() for o in menu.options] == [
+        "search with S1_expand_terms",
+        "search with S2_meaning",
+        "finish and draft the shortlist",
+    ]
+
+
+def test_after_the_last_rung_the_planner_finishes_when_nothing_can_be_relaxed() -> None:
+    step = _rule_choice(_memory(_observation(Strategy.MEANING, hits=3, viable=1)))
 
     assert step.kind is NextStepKind.FINISH
+
+
+def test_when_searching_is_exhausted_the_rules_propose_the_change_that_gains_most() -> None:
+    memory = _memory(_observation(Strategy.MEANING, hits=3, viable=1, qualified=1))
+
+    menu = PLANNER.menu(memory, B4, {"M3": 1, "M4": 3})
+
+    assert [o.kind for o in menu.options] == [
+        NextStepKind.PROPOSE_CHANGE,
+        NextStepKind.PROPOSE_CHANGE,
+        NextStepKind.FINISH,
+    ]
+    assert (menu.rule_choice.requirement_id, menu.rule_choice.gain) == ("M4", 3)
+    assert "ask the recruiter" in menu.rule_choice.reason
+
+
+def test_a_change_is_proposed_at_most_once_and_never_for_no_gain() -> None:
+    memory = _memory(_observation(Strategy.MEANING, hits=3, viable=1, qualified=1))
+
+    assert _rule_choice(memory, {"M3": 0}).kind is NextStepKind.FINISH
+    asked = memory.model_copy(update={"change_proposed": True})
+    assert _rule_choice(asked, {"M4": 3}).kind is NextStepKind.FINISH
+
+
+def test_a_change_is_not_proposed_while_searching_can_still_help() -> None:
+    menu = PLANNER.menu(_memory(_observation(Strategy.STRICT, hits=3, viable=1)), B4, {"M4": 3})
+
+    assert NextStepKind.PROPOSE_CHANGE not in {o.kind for o in menu.options}

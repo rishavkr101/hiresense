@@ -137,3 +137,25 @@ def test_the_draft_becomes_the_submission_the_recruiter_approves() -> None:
 
     assert submission.profile_ids == ("P1", "P2")
     assert submission.members[0].rationale == draft.members[0].rationale
+
+
+def test_a_not_found_confirmed_by_the_second_opinion_excludes_the_candidate() -> None:
+    from hiresense.shortlist_agent import Standing, standing
+
+    def not_found(decided_by: DecisionSource) -> AssessmentRecord:
+        return AssessmentRecord(
+            assessment=RequirementAssessment(
+                profile_id="P1",
+                requirement_id="M2",
+                verdict=Verdict.NOT_MET,
+                not_met_reason=NotMetReason.NOT_FOUND,
+            ),
+            decided_by=decided_by,
+        )
+
+    met = _record("P1", JAVA, Verdict.MET)
+    assert (
+        standing((JAVA, KAFKA), [met, not_found(DecisionSource.RULES)]) is Standing.SECOND_OPINION
+    )
+    confirmed = not_found(DecisionSource.LLM_SECOND_OPINION)
+    assert standing((JAVA, KAFKA), [met, confirmed]) is Standing.EXCLUDED

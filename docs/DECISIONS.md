@@ -444,6 +444,12 @@ reading, and marks B2 blocking.
 made-up must-have silently excludes good candidates. The quote makes every requirement
 checkable by the recruiter.
 
+**The role's title is never a must-have.** The first live run turned "Staff ML engineer"
+into a must-have on the candidate's title, which would exclude a strong fit who is a
+"Principal Engineer" (and contradicts B5's "even without the SRE title"). The prompt now
+says the title names the role, and code refuses a title-type must-have (one repair, then
+the rule-based parser); what the title implies becomes inferred requirements.
+
 ---
 
 ## D23. MCP is the only door to candidate data
@@ -535,11 +541,11 @@ decision visible in the trace and each piece testable on its own.
 | S1 expand terms | keyword plus synonyms from the vocabulary | city, years |
 | S2 meaning | hybrid; the must-have definitions plus related skills (C++ for Rust) | city, years |
 
-A rule-based planner keeps a strategy while it returns full, useful pages (next page) and
-moves one rung up when a round is thin. The path depends on what each search returned, so
+Rules decide which moves are allowed and pick one themselves: keep a strategy while it
+returns full, useful pages (next page), move one rung up when a round is thin. The path depends on what each search returned, so
 briefs take different paths (B1 stops after S0; B4 climbs to S2). Every change is a
-`revise_strategy` trace step with the observation that triggered it. An LLM planner comes
-in P8b, choosing among the same moves; the rules stay as its fallback.
+`revise_strategy` trace step with the observation that triggered it. The LLM planner
+(D31) chooses among the same moves; the rules stay as its fallback.
 
 The filters read location and years exactly as the evidence scorer does: anyone whose city
 or years are unknown passes, and "Pune or remote India" means anywhere in the country, so
@@ -558,9 +564,11 @@ must-have that needs their approval (P8b), not to an automatic rung.
 
 ## D28. Stopping: rounds drive the loop, steps are a ceiling
 
-**Decision.** The search stops at the first of: 5 candidates meet every must-have; two
-meaning searches (S2) in a row find under 10% new usable candidates (stalled); 6 search
-rounds (`MAX_ROUNDS`); the ladder is exhausted. `MAX_STEPS=150` counts every trace step,
+**Decision.** The search stops at the first of: 5 candidates meet every must-have; 6
+search rounds with the current requirements (`MAX_ROUNDS`; an approved must-have change
+starts a new count); or searching is exhausted, meaning two meaning searches (S2) in a row
+found under 10% new usable candidates (stalled) or the last rung found little. Exhausted
+is not an automatic stop: the planner may then finish or propose a must-have change (D32). `MAX_STEPS=150` counts every trace step,
 each profile read included, and only guards against a runaway; token and cost caps stay. A
 limit reached while searching stops the search, and the candidates found so far still
 become a draft, marked partial with the reason.
@@ -579,6 +587,10 @@ ordered by the cross-encoder's strength on those must-haves; up to `MAX_SECOND_O
 (10) go to the LLM, one call each. The rest, and all of them in mock mode, are recorded as
 unchecked: unknown, so the candidate is provisional, never silently excluded.
 
+A "not found" the LLM checked and confirmed is final: the candidate is excluded. The LLM
+still adds no new reason to exclude (storage refuses that); it confirms the rules' own.
+The first live run caught this: confirmed misses were going back to the provisional list.
+
 **Why.** At the end every candidate is known, so the limited LLM checks go to the most
 promising ones across the whole run, not to whoever was found first. The cost of mock mode
 is a longer provisional list (B2 shows it: people whose profiles never mention machine
@@ -595,3 +607,70 @@ vague after answers ends the run as failed, with the reason.
 
 **Why.** One parser and one quote check cover both, and every requirement still points to
 exact words someone wrote. Refusing to ask twice keeps a run from looping on questions.
+
+---
+
+## D31. The LLM chooses from a menu the rules write
+
+**Decision.** After each round the rules list every valid move, each with its reason:
+another page of the same strategy (only after a full, useful page), any rung not yet
+tried, finish, or (D32) propose a must-have change; and they pick one themselves. When
+there is more than one option, the LLM planner sees the requirements, what each search
+found and the numbered options, and answers with an option number and a one-sentence
+reason. Code accepts only a number on the menu and a non-empty reason; otherwise one repair,
+then the rules' choice. With one option, nothing is asked. In mock mode, over budget or
+when the provider fails, the rules decide and the trace records the fallback.
+
+The prompt says plainly that "ask the recruiter" changes nothing by itself: in the first
+live run the model finished instead, reasoning that relaxing a requirement "is the
+recruiter's call", which is exactly what asking does.
+
+**Why.** The model brings judgement where rules only count: whether a thin round is worth
+a broader search, or whether a brief simply has few fits. A menu keeps that judgement
+inside safe bounds: the LLM can't invent a strategy, skip the filters or apply a change,
+and every choice and its reason is in the trace. Asking only when there is a real choice
+keeps the cost to a few calls per run.
+
+---
+
+## D32. Relaxing a must-have is the recruiter's decision
+
+**Decision.** When searching is exhausted and fewer than 5 qualify, the menu may offer,
+once per run, to turn one must-have into a preference. For each eligible must-have it
+counts the candidates already read who would then qualify; options with no gain are not
+offered. Location and years are never offered (they are search filters, so the people
+failing them were never read and can't be counted), nor is a brief's only skill-type
+must-have, which defines the role (B2's "machine learning or LLM work"). Choosing it stores
+the changed requirement as a new version with status `proposed` and a pending approval,
+records a `propose_requirement_change` step, and pauses the run
+(`awaiting_requirement_approval`). Only the recruiter's decision moves it:
+
+- approved: one transaction makes the new version active and supersedes the old; the
+  search starts a new pass from S0 with the new requirements (candidates already read keep
+  their verdicts and are not read again);
+- declined: the proposal is marked rejected, the brief stays as written, and the agent
+  finishes with what it has.
+
+**Why.** On a hard-to-fill brief a real recruiter goes back to the hiring manager: "if we
+drop published research, here are four strong people; is that acceptable?" The agent can
+prepare that question with numbers, but a change to what the role requires is a business
+decision, so it never takes effect without approval (design test 20). This is also the
+hard-to-fill scenario comparison: B4 as written finds 1 qualified; with research as a
+preference, 5. It replaces a rung that dropped the city and years filters, which changed
+nothing (D27).
+
+---
+
+## D33. LLM rationales may only quote the evidence
+
+**Decision.** After the lists are built, one LLM call writes a one-or-two-sentence
+rationale for every candidate on them. The model sees, per candidate, only the must-haves
+met with their verified quotes, what is unconfirmed, preferences met and flags: never the
+profile, a name or anything personal. Code checks that each candidate gets exactly one
+rationale of at most 400 characters (the prompt asks for 300, leaving room) and that
+anything inside quotation marks is copied from that candidate's own evidence. Otherwise
+one repair, then the template rationale built from the quotes.
+
+**Why.** Recruiters read sentences, not evidence tables, but a rationale must not claim
+more than the evidence shows. Restricting the input and checking every quote makes the
+LLM's text a summary of verified facts; the template guarantees there is always one.

@@ -78,6 +78,11 @@ For every requirement:
 - definition: one line saying what the requirement means in practice, e.g. "Incident
   handling: on-call duty, incident response, postmortems, production triage".
 
+The job title in the brief ("Staff ML engineer", "Site Reliability Engineer") names the
+role being filled; it is not a requirement on the title a candidate holds, so it is never
+a "must". People with the right experience often hold other titles. Express what the title
+implies (seniority, the work itself) as "inferred" requirements or as assumptions.
+
 The brief may end with the recruiter's answers to earlier clarifying questions: treat each
 answer as a statement of what is required, and quote it like the brief.
 
@@ -112,6 +117,11 @@ class BriefParseTask(LLMTask[str, BriefDraft, ParsedBrief]):
                 problems.append(f"{label}: source_quote is not an exact quote from the brief")
             if item.category == "years" and item.min_value is None and item.max_value is None:
                 problems.append(f"{label}: a years requirement needs min_value or max_value")
+            if item.category == "title" and item.kind == "must":
+                problems.append(
+                    f"{label}: the role's title is not a must-have; people with the right "
+                    "experience hold other titles. Make it inferred, or an assumption"
+                )
             kind = RequirementKind(item.kind)
             counters[kind] = counters.get(kind, 0) + 1
             try:

@@ -145,6 +145,14 @@ def test_a_good_answer_becomes_requirements_with_ids_quotes_and_definitions() ->
         (_requirement(category="years", text="Senior", source_quote="Senior"), "min_value"),
         (_requirement(either_of=["Java"]), "two alternatives"),
         (_requirement(category="years", source_quote="5-8 years", min_value=8, max_value=5), "min"),
+        (
+            _requirement(
+                category="title",
+                text="Senior backend engineer",
+                source_quote="Senior backend engineer",
+            ),
+            "the role's title is not a must-have",
+        ),
     ],
 )
 def test_answers_that_break_a_rule_are_rejected_with_the_reason(

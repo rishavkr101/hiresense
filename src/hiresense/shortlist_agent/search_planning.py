@@ -1,38 +1,63 @@
-"""After each search round: stop, or choose the next search (and say why).
+"""After each search round: where the search stands, and the moves open to the agent.
 
-Stopping, in this order:
-1. enough: at least ``target_qualified`` candidates meet every must-have;
-2. stalled: two meaning searches in a row found almost nothing usable.
-   Counted are new candidates not excluded by a failed must-have, as a share of the page:
-   hybrid search always returns a full page, so new ids alone never dwindle. Keyword
-   searches coming back short is not a stall: on a hard brief it is the expected signal to
-   search more broadly, so it moves the agent up the ladder instead of stopping it;
-3. the round limit;
-4. no strategies left to try.
+Rules decide what is *allowed*; a planner chooses among it. Each round:
 
-Otherwise the rule-based planner picks the next search: the same strategy again (a new page)
-when the last round was still finding plenty, else the next rung of the ladder. Each choice
-comes with the observation that triggered it, for the trace.
+1. ``StoppingRules.check`` says where the search stands:
+   - enough: at least ``target_qualified`` candidates meet every must-have (stop);
+   - limit: the round limit for this set of requirements (stop, partial result);
+   - exhausted: nothing more to gain from searching: the last rung found little, or two
+     meaning searches in a row found under 10% new usable candidates (stalled). Counted are
+     new candidates not excluded by a failed must-have: hybrid search always fills its page,
+     so new ids alone never dwindle;
+   - open: searching can still help.
+2. ``RuleBasedPlanner.menu`` lists the valid moves with a reason each, and the rules' own
+   choice. Open: another page of the same strategy (only after a full, useful page), any
+   rung not yet tried, or finish. Exhausted: finish, or, once per run and only when too few
+   qualify, propose turning one must-have into a preference: a request to the recruiter,
+   never applied without their approval.
+3. The LLM planner may pick any option on the menu instead (planner_task.py); code accepts
+   nothing that is not on it, and the rules' choice stands whenever the LLM can't answer.
+
+A short keyword search is not a stall: on a hard brief it is exactly the signal to search
+more broadly, so the agent moves up the ladder instead of stopping.
 """
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from enum import StrEnum
 
+from hiresense.models import Requirement
 from hiresense.shortlist_agent.agent_memory import LADDER, AgentMemory, RoundObservation, Strategy
+
+
+class SearchState(StrEnum):
+    OPEN = "open"
+    ENOUGH = "enough"
+    LIMIT = "limit"
+    EXHAUSTED = "exhausted"
 
 
 @dataclass(frozen=True, slots=True)
 class StopDecision:
-    stop: bool
+    state: SearchState
     reason: str
-    partial: bool = False  # a limit cut the search short
+
+    @property
+    def stop(self) -> bool:
+        """The search ends now, with no further choice to make."""
+        return self.state in (SearchState.ENOUGH, SearchState.LIMIT)
+
+    @property
+    def partial(self) -> bool:
+        return self.state is SearchState.LIMIT
 
 
 class NextStepKind(StrEnum):
     SEARCH = "search"
     FINISH = "finish"
+    PROPOSE_CHANGE = "propose_change"  # ask the recruiter: make this must-have a preference
 
 
 @dataclass(frozen=True, slots=True)
@@ -40,6 +65,26 @@ class NextStep:
     kind: NextStepKind
     strategy: Strategy | None
     reason: str
+    requirement_id: str | None = None  # for a proposed change
+    gain: int = 0  # for a proposed change: candidates it would qualify
+
+    def label(self) -> str:
+        """How the option is shown to the LLM planner and in the trace."""
+        if self.kind is NextStepKind.SEARCH:
+            return f"search with {self.strategy}"
+        if self.kind is NextStepKind.PROPOSE_CHANGE:
+            return (
+                f"ask the recruiter whether {self.requirement_id} can be a preference "
+                f"(+{self.gain} qualified if they agree)"
+            )
+        return "finish and draft the shortlist"
+
+
+@dataclass(frozen=True, slots=True)
+class PlanningMenu:
+    state: StopDecision
+    options: tuple[NextStep, ...]  # every move allowed now; never empty
+    rule_choice: NextStep  # one of the options: what the rules would do
 
 
 _BROAD_STRATEGIES = frozenset({Strategy.MEANING})
@@ -62,25 +107,29 @@ class StoppingRules:
         self.max_rounds = max_rounds
 
     def check(self, memory: AgentMemory) -> StopDecision:
-        last = memory.last_observation
+        """Rounds are counted per set of requirements: an approved change starts afresh."""
+        rounds = memory.pass_observations
+        last = rounds[-1] if rounds else None
         if last is None:
-            return StopDecision(False, "no search yet")
+            return StopDecision(SearchState.OPEN, "no search yet")
         if last.qualified >= self.target_qualified:
-            return StopDecision(True, f"{last.qualified} candidates meet every must-have")
-        recent = memory.observations[-self.stall_rounds :]
+            return StopDecision(
+                SearchState.ENOUGH, f"{last.qualified} candidates meet every must-have"
+            )
+        if len(rounds) >= self.max_rounds:
+            return StopDecision(
+                SearchState.LIMIT, f"round limit reached ({self.max_rounds} searches)"
+            )
+        recent = rounds[-self.stall_rounds :]
         if len(recent) == self.stall_rounds and all(self._stalled(o) for o in recent):
             return StopDecision(
-                True,
+                SearchState.EXHAUSTED,
                 f"stalled: {self.stall_rounds} broad searches in a row found under "
                 f"{self.stall_share:.0%} new usable candidates",
             )
-        if memory.rounds >= self.max_rounds:
-            return StopDecision(
-                True, f"round limit reached ({self.max_rounds} searches)", partial=True
-            )
         if memory.strategy_index >= len(LADDER) - 1 and not self.page_was_productive(last):
-            return StopDecision(True, "every search strategy has been tried")
-        return StopDecision(False, f"{last.qualified} qualified so far; searching on")
+            return StopDecision(SearchState.EXHAUSTED, "every search strategy has been tried")
+        return StopDecision(SearchState.OPEN, f"{last.qualified} qualified so far")
 
     def _stalled(self, observation: RoundObservation) -> bool:
         return (
@@ -94,27 +143,71 @@ class StoppingRules:
 
 
 class RuleBasedPlanner:
-    """Walks the strategy ladder, one observation at a time."""
+    """Lists the valid moves and walks the ladder, one observation at a time."""
 
     def __init__(self, rules: StoppingRules) -> None:
         self._rules = rules
 
-    def next_step(self, memory: AgentMemory) -> NextStep:
-        last = memory.last_observation
+    def menu(
+        self,
+        memory: AgentMemory,
+        requirements: Sequence[Requirement],
+        gains: Mapping[str, int],
+    ) -> PlanningMenu:
+        """``gains``: must-have id -> candidates already read who would qualify if it were a
+        preference (see ``candidate_standing.relaxation_gains``)."""
+        state = self._rules.check(memory)
+        last = memory.pass_observations[-1] if memory.pass_observations else None
+        finish = NextStep(NextStepKind.FINISH, None, state.reason)
         if last is None:
-            return NextStep(
+            start = NextStep(
                 NextStepKind.SEARCH, LADDER[0], "start with the must-haves exactly as written"
             )
+            return PlanningMenu(state, (start,), start)
+        if state.state is SearchState.EXHAUSTED:
+            options = (*self._proposals(memory, requirements, gains, last), finish)
+            return PlanningMenu(state, options, options[0])  # the biggest gain, else finish
+
+        searches: list[NextStep] = []
         if self._rules.page_was_productive(last):
-            return NextStep(
-                NextStepKind.SEARCH,
-                last.strategy,
-                f"{last.strategy} found {last.viable} usable of {last.hits}: next page",
+            searches.append(
+                NextStep(
+                    NextStepKind.SEARCH,
+                    last.strategy,
+                    f"{last.strategy} found {last.viable} usable of {last.hits}: next page",
+                )
             )
-        if memory.strategy_index + 1 >= len(LADDER):
-            return NextStep(NextStepKind.FINISH, None, "every search strategy has been tried")
-        following = LADDER[memory.strategy_index + 1]
-        return NextStep(NextStepKind.SEARCH, following, _why_change(last, following))
+        for following in LADDER[memory.strategy_index + 1 :]:
+            searches.append(NextStep(NextStepKind.SEARCH, following, _why_change(last, following)))
+        options = (*searches, finish)
+        return PlanningMenu(state, options, options[0])
+
+    def _proposals(
+        self,
+        memory: AgentMemory,
+        requirements: Sequence[Requirement],
+        gains: Mapping[str, int],
+        last: RoundObservation,
+    ) -> tuple[NextStep, ...]:
+        if memory.change_proposed or last.qualified >= self._rules.target_qualified:
+            return ()
+        texts = {r.id: r.text for r in requirements if r.is_must_have}
+        ranked = sorted(
+            ((rid, gain) for rid, gain in gains.items() if gain > 0 and rid in texts),
+            key=lambda item: -item[1],
+        )
+        return tuple(
+            NextStep(
+                NextStepKind.PROPOSE_CHANGE,
+                None,
+                f"only {last.qualified} qualified and no search strategy left; {gain} "
+                f"candidate(s) read so far fail only {texts[rid]!r}: ask the recruiter whether "
+                "it can be a preference instead",
+                requirement_id=rid,
+                gain=gain,
+            )
+            for rid, gain in ranked
+        )
 
 
 def _why_change(last: RoundObservation, following: Strategy) -> str:

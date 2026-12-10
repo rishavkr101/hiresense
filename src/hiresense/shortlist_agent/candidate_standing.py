@@ -3,7 +3,8 @@
 - qualified: every must-have met.
 - provisional: nothing failed, something unknown. A person must look.
 - second opinion: the only failures are "not found" (the skill may be there in other words).
-  The LLM checks these; unchecked, they become unknown, so the candidate is provisional.
+  The LLM checks these: "met" raises the verdict; a confirmed "not met" is final; unchecked,
+  they become unknown, so the candidate is provisional.
 - excluded: a must-have failed for a reason the profile positively states (another city,
   too few years, only a related skill...). Final.
 """
@@ -13,7 +14,13 @@ from __future__ import annotations
 from collections.abc import Iterable, Sequence
 from enum import StrEnum
 
-from hiresense.models import AssessmentRecord, Requirement, RequirementAssessment, Verdict
+from hiresense.models import (
+    AssessmentRecord,
+    DecisionSource,
+    Requirement,
+    RequirementCategory,
+    Verdict,
+)
 
 
 class Standing(StrEnum):
@@ -23,22 +30,28 @@ class Standing(StrEnum):
     EXCLUDED = "excluded"
 
 
-def standing(
-    must_haves: Sequence[Requirement], verdicts: Iterable[RequirementAssessment]
-) -> Standing:
-    by_requirement = {v.requirement_id: v for v in verdicts}
+def standing(must_haves: Sequence[Requirement], records: Iterable[AssessmentRecord]) -> Standing:
+    """Where one candidate stands, from their current records (verdict and who decided it)."""
+    by_requirement = {r.assessment.requirement_id: r for r in records}
     current = [by_requirement.get(r.id) for r in must_haves]
-    if any(v is None for v in current):
+    if any(record is None for record in current):
         return Standing.PROVISIONAL  # not assessed yet on something: can't be qualified
-    assessed = [v for v in current if v is not None]
-    failures = [v for v in assessed if v.verdict is Verdict.NOT_MET]
+    assessed = [record for record in current if record is not None]
+    failures = [r for r in assessed if r.assessment.verdict is Verdict.NOT_MET]
     if failures:
-        return (
-            Standing.SECOND_OPINION if all(v.is_not_found for v in failures) else Standing.EXCLUDED
-        )
-    if all(v.verdict is Verdict.MET for v in assessed):
+        still_open = all(_open_to_second_opinion(r) for r in failures)
+        return Standing.SECOND_OPINION if still_open else Standing.EXCLUDED
+    if all(r.assessment.verdict is Verdict.MET for r in assessed):
         return Standing.QUALIFIED
     return Standing.PROVISIONAL
+
+
+def _open_to_second_opinion(record: AssessmentRecord) -> bool:
+    """A "not found" not yet checked. Once the second opinion confirms it, it is final."""
+    return (
+        record.assessment.is_not_found
+        and record.decided_by is not DecisionSource.LLM_SECOND_OPINION
+    )
 
 
 def verdicts_by_candidate(
@@ -56,6 +69,36 @@ def standings(
     must_haves: Sequence[Requirement], records: Iterable[AssessmentRecord]
 ) -> dict[str, Standing]:
     return {
-        profile_id: standing(must_haves, (r.assessment for r in by_requirement.values()))
+        profile_id: standing(must_haves, by_requirement.values())
         for profile_id, by_requirement in verdicts_by_candidate(records).items()
     }
+
+
+_FILTERED = (RequirementCategory.LOCATION, RequirementCategory.YEARS)
+
+
+def relaxation_gains(
+    must_haves: Sequence[Requirement], records: Iterable[AssessmentRecord]
+) -> dict[str, int]:
+    """Must-have id -> candidates who would qualify if it were a preference instead.
+
+    Only must-haves the search does not filter on are considered: location and years are
+    applied as search filters, so people failing them were never read and can't be counted.
+    A brief's only such must-have is never offered either: it defines the role (B2's
+    "machine learning or LLM work"), and without it nothing would be left to search for.
+    """
+    current = list(records)
+    before = standings(must_haves, current)
+    searched = [r for r in must_haves if r.category not in _FILTERED]
+    if len(searched) < 2:
+        return {}
+    gains: dict[str, int] = {}
+    for requirement in searched:
+        rest = [r for r in must_haves if r.id != requirement.id]
+        after = standings(rest, current)
+        gains[requirement.id] = sum(
+            1
+            for pid, place in after.items()
+            if place is Standing.QUALIFIED and before.get(pid) is not Standing.QUALIFIED
+        )
+    return gains

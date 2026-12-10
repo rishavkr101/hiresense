@@ -28,6 +28,7 @@ from hiresense.models import (
     DecisionSource,
     Requirement,
     RequirementAssessment,
+    RequirementKind,
     RunLimits,
     RunStatus,
     ShortlistRun,
@@ -45,10 +46,24 @@ from hiresense.shortlist_agent.agent_memory import (
     LADDER,
     AgentMemory,
     DraftShortlist,
+    RequirementChange,
     RoundObservation,
+    ShortlistEntry,
 )
-from hiresense.shortlist_agent.candidate_standing import Standing, standings, verdicts_by_candidate
-from hiresense.shortlist_agent.search_planning import NextStepKind, RuleBasedPlanner, StoppingRules
+from hiresense.shortlist_agent.candidate_standing import (
+    Standing,
+    relaxation_gains,
+    standings,
+    verdicts_by_candidate,
+)
+from hiresense.shortlist_agent.planner_task import PlannerTask, PlanningRequest, needs_choice
+from hiresense.shortlist_agent.rationale_task import RationaleRequest, RationaleTask
+from hiresense.shortlist_agent.search_planning import (
+    NextStep,
+    NextStepKind,
+    RuleBasedPlanner,
+    StoppingRules,
+)
 from hiresense.shortlist_agent.search_strategies import SearchStrategies
 from hiresense.shortlist_agent.shortlist_builder import ShortlistBuilder
 from hiresense.storage import AssessmentRepository, RequirementRepository, RunRepository
@@ -79,6 +94,8 @@ class AgentSkills:
     gateway: LLMGateway
     brief_parser: BriefParseTask
     second_opinion: SecondOpinionTask
+    planner_task: PlannerTask
+    rationale_task: RationaleTask
     normalizer: ProfileNormalizer
     scorer: EvidenceScorer
     reranker: EvidenceReranker
@@ -141,6 +158,36 @@ class ShortlistAgent:
         self._save(run_id, memory.model_copy(update={"clarification_answers": cleaned}))
         return self._stores.runs.set_status(run_id, RunStatus.PARSING)
 
+    def decide_requirement_change(self, run_id: str, *, approve: bool) -> ShortlistRun:
+        """The recruiter's answer to a proposed must-have change.
+
+        Approved: the change takes effect and the search starts a new pass with the new
+        requirements (candidates already read keep their verdicts and are not read again).
+        Rejected: the requirements stay as they were and the agent finishes the search.
+        """
+        run = self._stores.runs.get(run_id)
+        memory = self.memory(run_id)
+        change = memory.pending_change
+        if run.status is not RunStatus.AWAITING_REQUIREMENT_APPROVAL or change is None:
+            raise RunStateError(f"run {run_id} is {run.status}, not waiting for a decision")
+        self._stores.requirements.decide_change(run_id, change.approval_id, approve=approve)
+        verdict = "approved" if approve else "rejected"
+        self._stores.recorder.record(
+            run_id,
+            StepAction.DECIDE_REQUIREMENT_CHANGE,
+            decision=f"recruiter {verdict} making {change.requirement!r} a preference"
+            + ("; searching again with the new requirements" if approve else ""),
+            latency_ms=0,
+            input={"requirement_id": change.requirement_id, "approval_id": change.approval_id},
+            output={"approved": approve, "version": change.version},
+        )
+        update: dict[str, object] = {"pending_change": None}
+        if approve:
+            self._stores.runs.advance_strategy(run_id)
+            update |= {"pass_start": len(memory.observations), "strategy_index": 0}
+        self._save(run_id, memory.model_copy(update=update))
+        return self._stores.runs.set_status(run_id, RunStatus.PLANNING)
+
     def memory(self, run_id: str) -> AgentMemory:
         stored = self._stores.runs.agent_memory(run_id)
         return AgentMemory() if stored is None else AgentMemory.model_validate(stored)
@@ -192,12 +239,15 @@ class ShortlistAgent:
 
     def _plan(self, run_id: str) -> None:
         memory = self.memory(run_id)
-        step = self._skills.planner.next_step(memory)
+        step = self._choose(run_id, memory)
+        if step.kind is NextStepKind.PROPOSE_CHANGE:
+            self._propose_change(run_id, memory, step)
+            return
         if step.kind is NextStepKind.FINISH or step.strategy is None:
             self._save(run_id, memory.model_copy(update={"stop_reason": step.reason}))
             self._stores.runs.set_status(run_id, RunStatus.ASSESSING)
             return
-        last = memory.last_observation
+        last = memory.pass_observations[-1] if memory.pass_observations else None
         plan = self._skills.strategies.plan(step.strategy, self._requirements(run_id))
         changed = last is not None and step.strategy is not last.strategy
         if changed:
@@ -219,6 +269,52 @@ class ShortlistAgent:
         update = {"strategy_index": LADDER.index(step.strategy), "pending_search": plan}
         self._save(run_id, memory.model_copy(update=update))
         self._stores.runs.set_status(run_id, RunStatus.ACTING)
+
+    def _choose(self, run_id: str, memory: AgentMemory) -> NextStep:
+        """The rules list the valid moves; the LLM picks one when there is a real choice."""
+        requirements = self._requirements(run_id)
+        must_haves = [r for r in requirements if r.is_must_have]
+        gains = relaxation_gains(must_haves, self._stores.assessments.current(run_id))
+        menu = self._skills.planner.menu(memory, requirements, gains)
+        if not needs_choice(menu.options):
+            return menu.rule_choice
+        request = PlanningRequest(menu, requirements, memory.pass_observations)
+        return self._skills.gateway.run(self._skills.planner_task, request, run_id).value
+
+    def _propose_change(self, run_id: str, memory: AgentMemory, step: NextStep) -> None:
+        """Ask the recruiter to make one must-have a preference; nothing changes until then."""
+        current = {r.id: r for r in self._requirements(run_id)}
+        target = current[step.requirement_id or ""]
+        changed = Requirement.model_validate(
+            target.model_dump()
+            | {"kind": RequirementKind.PREFERENCE, "version": target.version + 1}
+        )
+        approval_id = self._stores.requirements.propose_change(run_id, changed)
+        self._stores.recorder.record(
+            run_id,
+            StepAction.PROPOSE_REQUIREMENT_CHANGE,
+            decision=step.reason,
+            latency_ms=0,
+            output={
+                "requirement_id": target.id,
+                "requirement": target.text,
+                "from": RequirementKind.MUST.value,
+                "to": RequirementKind.PREFERENCE.value,
+                "candidates_it_would_qualify": step.gain,
+                "approval_id": approval_id,
+            },
+        )
+        change = RequirementChange(
+            requirement_id=target.id,
+            requirement=target.text,
+            version=changed.version,
+            approval_id=approval_id,
+            reason=step.reason,
+            gain=step.gain,
+        )
+        update = {"change_proposed": True, "pending_change": change}
+        self._save(run_id, memory.model_copy(update=update))
+        self._stores.runs.set_status(run_id, RunStatus.AWAITING_REQUIREMENT_APPROVAL)
 
     async def _search(self, run_id: str, tools: ProfileToolsClient) -> None:
         memory = self.memory(run_id)
@@ -308,7 +404,7 @@ class ShortlistAgent:
             decision=decision.reason,
             latency_ms=0,
             input=last.summary() if last else None,
-            output={"stop": decision.stop, "partial": decision.partial},
+            output={"state": decision.state.value, "stop": decision.stop},
         )
         if not decision.stop:
             self._stores.runs.set_status(run_id, RunStatus.PLANNING)
@@ -360,6 +456,7 @@ class ShortlistAgent:
                 f"{len(draft.members)} on the shortlist, {len(draft.provisional)} provisional, "
                 f"{draft.excluded} excluded"
             )
+        draft = self._with_rationales(run_id, draft)
         self._stores.recorder.record(
             run_id,
             StepAction.REQUEST_APPROVAL,
@@ -369,6 +466,28 @@ class ShortlistAgent:
         )
         self._save(run_id, memory.model_copy(update={"draft": draft}))
         self._stores.runs.set_status(run_id, RunStatus.AWAITING_APPROVAL)
+
+    def _with_rationales(self, run_id: str, draft: DraftShortlist) -> DraftShortlist:
+        """Rationales written by the LLM from the verified quotes; the templates otherwise."""
+        entries = (*draft.members, *draft.provisional)
+        if not entries:
+            return draft
+        texts = self._skills.gateway.run(
+            self._skills.rationale_task, RationaleRequest(entries), run_id
+        ).value
+
+        def rewritten(group: tuple[ShortlistEntry, ...]) -> tuple[ShortlistEntry, ...]:
+            return tuple(
+                e.model_copy(update={"rationale": texts.get(e.profile_id, e.rationale)})
+                for e in group
+            )
+
+        return draft.model_copy(
+            update={
+                "members": rewritten(draft.members),
+                "provisional": rewritten(draft.provisional),
+            }
+        )
 
     async def _second_opinions(
         self, run_id: str, must_haves: Sequence[Requirement], tools: ProfileToolsClient

@@ -35,6 +35,7 @@ class StepAction(StrEnum):
     READ_PROFILE = "read_profile"
     REVISE_STRATEGY = "revise_strategy"
     PROPOSE_REQUIREMENT_CHANGE = "propose_requirement_change"
+    DECIDE_REQUIREMENT_CHANGE = "decide_requirement_change"  # the recruiter's answer
     ASSESS_CANDIDATES = "assess_candidates"
     SECOND_OPINION = "second_opinion"
     RERANK = "rerank"

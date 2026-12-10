@@ -7,8 +7,8 @@ judges each must-have against evidence quoted from the profile, and recommends a
 > Work in progress: being built in phases. Done so far: project setup, dataset, answer key,
 > retrieval, evidence scorer, cross-encoder reranker, storage and run trace, LLM gateway
 > (brief parsing and second opinion), MCP server with an approval-gated save, an
-> independent MCP client, and the agent loop (search, adapt, assess, draft a shortlist for
-> approval).
+> independent MCP client, and the agent loop (search, adapt, propose a must-have change for
+> approval when a brief is hard to fill, assess, draft a shortlist for approval).
 
 ## Setup (no credentials needed)
 
@@ -67,9 +67,10 @@ uv run python -m tools.run_all_briefs --live      # the LLM settings in .env (co
 ```
 
 It starts the MCP server as its own process, runs each brief until it pauses for the
-recruiter, answers B2's clarifying questions with the scripted answers, and prints each
-run's strategy changes, stop reason, shortlist and provisional list, next to the answer
-key's grades.
+recruiter, answers B2's clarifying questions with the scripted answers, approves B4's
+proposed must-have change (`--decline-changes` declines it), and prints each run's
+strategy changes, stop reason, shortlist and provisional list, next to the answer key's
+grades.
 
 ## Development checks
 
@@ -107,7 +108,8 @@ src/hiresense/
   mcp_server/               those three as MCP tools (python -m hiresense.mcp_server, stdio)
   mcp_client/               the agent's MCP client: timeout, retries, one trace step per call
   shortlist_agent/          the agent: a saved state machine; strategy ladder, stopping rules,
-                            second-opinion routing, the shortlist and provisional list
+                            the LLM planner choosing from the rules' menu, must-have changes
+                            for approval, second-opinion routing, the lists and rationales
   storage/                  SQLite: runs, requirements, verdicts, approvals, shortlists (only SQL)
   tracing/                  recording each agent step (tokens, cost, latency), JSONL export
   safety/                   detecting instructions hidden in profile text

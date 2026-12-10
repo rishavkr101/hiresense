@@ -14,7 +14,11 @@ from hiresense.storage.assessment_repository import (
     SecondOpinionNotAllowedError,
 )
 from hiresense.storage.database import SCHEMA_VERSION, Database, SchemaVersionError
-from hiresense.storage.requirement_repository import RequirementRepository, RequirementStatus
+from hiresense.storage.requirement_repository import (
+    RequirementChangeError,
+    RequirementRepository,
+    RequirementStatus,
+)
 from hiresense.storage.run_repository import RunNotFoundError, RunRepository
 from hiresense.storage.shortlist_repository import ShortlistRepository
 from hiresense.storage.trace_step_repository import TraceStepRepository
@@ -26,6 +30,7 @@ __all__ = [
     "AssessmentRepository",
     "Database",
     "IssuedApproval",
+    "RequirementChangeError",
     "RequirementRepository",
     "RequirementStatus",
     "RunNotFoundError",

@@ -52,6 +52,8 @@ from hiresense.settings import LLMMode, LLMProvider, Settings
 from hiresense.shortlist_agent import (
     AgentSkills,
     AgentStores,
+    PlannerTask,
+    RationaleTask,
     RuleBasedPlanner,
     SearchStrategies,
     ShortlistAgent,
@@ -334,6 +336,8 @@ class Container:
             gateway=self.llm_gateway,
             brief_parser=self.brief_parse_task,
             second_opinion=self.second_opinion_task,
+            planner_task=PlannerTask(),
+            rationale_task=RationaleTask(),
             normalizer=self.profile_normalizer,
             scorer=self.evidence_scorer,
             reranker=self.evidence_reranker,

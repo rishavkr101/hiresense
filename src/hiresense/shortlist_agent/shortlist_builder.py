@@ -53,7 +53,7 @@ class ShortlistBuilder:
         reasons: Counter[str] = Counter()
         for profile_id in found_order:
             verdicts = records.get(profile_id, {})
-            place = standing(must_haves, (r.assessment for r in verdicts.values()))
+            place = standing(must_haves, verdicts.values())
             # A "not found" nobody checked is unknown: the candidate is provisional.
             places[Standing.PROVISIONAL if place is Standing.SECOND_OPINION else place].append(
                 profile_id
