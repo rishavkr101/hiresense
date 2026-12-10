@@ -5,7 +5,7 @@ judges each must-have against evidence quoted from the profile, and recommends a
 **for human approval**.
 
 > Work in progress: being built in phases. Done so far: project setup, dataset, answer key,
-> retrieval, evidence scorer and cross-encoder reranker.
+> retrieval, evidence scorer, cross-encoder reranker, storage and run trace.
 
 ## Setup (no credentials needed)
 
@@ -15,6 +15,9 @@ Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.12 automatically
 uv sync          # create .venv and install dependencies
 uv run pytest    # run the test suite
 ```
+
+Runs and their traces are kept in a SQLite file (`.data/hiresense.db`, created on first
+use; no database server needed).
 
 By default the service runs in **mock mode** (`LLM_MODE=mock`) and makes no LLM calls.
 Two small local models run on CPU with no API key: an embedding model for semantic search
@@ -44,6 +47,7 @@ labels/                     the answer key: rubric, 160 labels, tune/holdout spl
 src/hiresense/
   settings.py               typed settings from environment variables (the only place env is read)
   container.py              the one place that builds and wires all components
+  clock.py                  the current time, replaceable in tests
   models/                   core data models and their validation rules
   data_loading/             reading profiles.json and briefs.json, tolerating messy records
   profile_normalization/    canonical city, dated job history, data-quality flags
@@ -51,6 +55,8 @@ src/hiresense/
   evidence_scoring/         met / not met / unknown per must-have, with an exact quote and the
                             reason for any "not met": the rubric as code (no LLM, no weights)
   ranking/                  cross-encoder: orders candidates and second-opinion cases by meaning
+  storage/                  SQLite: runs, requirements, verdict history (the only code with SQL)
+  tracing/                  recording each agent step (tokens, cost, latency), JSONL export
   safety/                   detecting instructions hidden in profile text
   evaluation/               the answer key's models and checks, ranking metrics
 tools/dataset_generation/   builds data/ (a development tool, not part of the service)

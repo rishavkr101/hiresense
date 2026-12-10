@@ -14,7 +14,6 @@ def test_defaults_need_no_credentials(clean_env: pytest.MonkeyPatch) -> None:
     assert settings.llm_api_key is None
     assert settings.vector_index is VectorIndexKind.FLAT
     assert settings.as_of_date == YearMonth(2026, 12)
-    assert settings.langfuse_enabled is False
 
 
 def test_environment_overrides_defaults(clean_env: pytest.MonkeyPatch) -> None:
@@ -45,13 +44,6 @@ def test_live_mode_with_key_is_accepted(clean_env: pytest.MonkeyPatch) -> None:
 
     assert settings.llm_mode is LLMMode.LIVE
     assert "test-key" not in repr(settings)  # secrets never leak into logs
-
-
-def test_half_configured_langfuse_is_rejected(clean_env: pytest.MonkeyPatch) -> None:
-    clean_env.setenv("LANGFUSE_PUBLIC_KEY", "pk")
-
-    with pytest.raises(ValidationError, match="LANGFUSE"):
-        Settings(_env_file=None)
 
 
 @pytest.mark.parametrize(("name", "value"), [("MAX_STEPS", "0"), ("AS_OF_DATE", "2026-13")])

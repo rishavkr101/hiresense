@@ -66,21 +66,11 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     config_dir: Path = Path("config")
 
-    # --- Optional tracing backend ---
-    langfuse_public_key: SecretStr | None = None
-    langfuse_secret_key: SecretStr | None = None
-
     @model_validator(mode="after")
     def _check_consistency(self) -> Self:
         if self.llm_mode is LLMMode.LIVE and not _has_value(self.llm_api_key):
             raise ValueError("LLM_MODE=live requires LLM_API_KEY")
-        if _has_value(self.langfuse_public_key) != _has_value(self.langfuse_secret_key):
-            raise ValueError("set both LANGFUSE_PUBLIC_KEY and LANGFUSE_SECRET_KEY, or neither")
         return self
-
-    @property
-    def langfuse_enabled(self) -> bool:
-        return _has_value(self.langfuse_public_key) and _has_value(self.langfuse_secret_key)
 
 
 def _has_value(secret: SecretStr | None) -> bool:

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from functools import cached_property
 
+from hiresense.clock import Clock, SystemClock
 from hiresense.evidence_scoring import (
     EvidenceLexicon,
     EvidenceMatcher,
@@ -17,6 +18,7 @@ from hiresense.evidence_scoring import (
     LocationCheck,
     YearsCheck,
 )
+from hiresense.models import RunLimits
 from hiresense.profile_normalization import CityNormalizer, DataQualityChecker, ProfileNormalizer
 from hiresense.ranking import EvidenceReranker, RelevanceModel, create_relevance_model
 from hiresense.retrieval import (
@@ -28,11 +30,20 @@ from hiresense.retrieval import (
 )
 from hiresense.safety import InjectionDetector
 from hiresense.settings import Settings
+from hiresense.storage import (
+    AssessmentRepository,
+    Database,
+    RequirementRepository,
+    RunRepository,
+    TraceStepRepository,
+)
+from hiresense.tracing import TracePayloadCleaner, TraceRecorder
 
 
 class Container:
-    def __init__(self, settings: Settings) -> None:
+    def __init__(self, settings: Settings, clock: Clock | None = None) -> None:
         self.settings = settings
+        self.clock: Clock = clock or SystemClock()
 
     # --- text and vocabulary ---
 
@@ -115,3 +126,44 @@ class Container:
     @cached_property
     def evidence_reranker(self) -> EvidenceReranker:
         return EvidenceReranker(self.relevance_model, self.injection_detector)
+
+    # --- storage and trace ---
+
+    @cached_property
+    def database(self) -> Database:
+        return Database.open(self.settings.database_path)
+
+    @cached_property
+    def run_limits(self) -> RunLimits:
+        """The budget each new run starts with."""
+        return RunLimits(
+            max_steps=self.settings.max_steps,
+            max_tokens=self.settings.max_tokens_per_run,
+            max_cost_usd=self.settings.max_cost_usd_per_run,
+        )
+
+    @cached_property
+    def run_repository(self) -> RunRepository:
+        return RunRepository(self.database, self.clock)
+
+    @cached_property
+    def requirement_repository(self) -> RequirementRepository:
+        return RequirementRepository(self.database, self.clock)
+
+    @cached_property
+    def assessment_repository(self) -> AssessmentRepository:
+        return AssessmentRepository(self.database, self.clock)
+
+    @cached_property
+    def trace_step_repository(self) -> TraceStepRepository:
+        return TraceStepRepository(self.database)
+
+    @cached_property
+    def trace_recorder(self) -> TraceRecorder:
+        return TraceRecorder(
+            self.database,
+            self.run_repository,
+            self.trace_step_repository,
+            TracePayloadCleaner(),
+            self.clock,
+        )

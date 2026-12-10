@@ -3,6 +3,7 @@
 This package imports nothing else from ``hiresense``; every other package depends on it.
 """
 
+from hiresense.models.assessment_record import AssessmentRecord, DecisionSource
 from hiresense.models.brief_requirements import (
     ParsedBrief,
     Requirement,
@@ -19,14 +20,19 @@ from hiresense.models.requirement_assessment import (
     RequirementAssessment,
     Verdict,
 )
+from hiresense.models.shortlist_run import RunLimits, RunStatus, RunUsage, ShortlistRun
+from hiresense.models.trace_step import LLMCallUsage, StepAction, TraceStep
 from hiresense.models.year_month import YearMonth
 
 __all__ = [
     "AssessmentFlag",
+    "AssessmentRecord",
     "CandidateProfile",
+    "DecisionSource",
     "EmploymentRecord",
     "EvidenceQuote",
     "HiringBrief",
+    "LLMCallUsage",
     "NotMetReason",
     "ParsedBrief",
     "Requirement",
@@ -34,6 +40,12 @@ __all__ = [
     "RequirementCategory",
     "RequirementKind",
     "RequirementSource",
+    "RunLimits",
+    "RunStatus",
+    "RunUsage",
+    "ShortlistRun",
+    "StepAction",
+    "TraceStep",
     "Verdict",
     "YearMonth",
 ]

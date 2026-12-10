@@ -305,3 +305,71 @@ on this small dataset the reranked lists' nDCG@10 is close to retrieval order's,
 
 **Fallback.** If the model can't be loaded (a first run with no network), the lists keep
 their retrieval order and the queue its candidate order; the system still runs.
+
+---
+
+## D16. SQLite for runs and traces, behind repositories
+
+**Decision.** Runs, requirements, verdicts and the trace are stored in one SQLite file
+(`DATABASE_PATH`, default `.data/hiresense.db`), through Python's built-in `sqlite3` with
+plain SQL. Only the repositories in `hiresense/storage/` write SQL; everything else uses
+typed models. The whole schema of the design (runs, requirements, clarifications, trace
+steps, assessments, feedback, approvals, shortlists, idempotency keys) is created from one
+versioned file (`schema_v1.sql`); repository code is written only for the tables a phase
+uses.
+
+**Done properly:** foreign keys on; every multi-step write in one transaction (a trace step
+and the run's totals commit together); WAL mode so readers don't block the writer; the
+schema version is stored in the file, and a database written by newer code is refused.
+The most important model rules are repeated as CHECK constraints (a "met" needs a quote; an
+LLM step needs all its usage fields; a case never checked can only be "unknown").
+
+**Why.** The service must run with no setup: SQLite is part of Python, with no server, no
+container and no password, and it handles one service with a single writer comfortably,
+with real transactions and durability. An ORM would add a dependency for nine simple
+tables.
+
+**Limit, and the path past it.** One writer at a time, on one machine. When the API runs
+as several instances or many runs write at once, move to PostgreSQL; the repositories are
+the only code that changes. Approval tokens are stored only as hashes, so a copy of the
+database can't approve anything.
+
+---
+
+## D17. Our own trace, not a tracing service
+
+**Decision.** Every step the agent takes is one row in `trace_steps`, recorded by
+`TraceRecorder`: action, input, output, a short stated reason (at most 300 characters;
+never hidden reasoning), strategy, latency, any error, and, for LLM steps, the model,
+tokens in and out, cost and whether the response came from the cache. Exported as JSON
+Lines for `outputs/<brief>/trace.jsonl`. Langfuse was considered and dropped.
+
+**Rules it enforces:**
+- An LLM step without its tokens and cost can't be stored (the model, and the schema).
+- A step's spending is added to the run in the same transaction, so the budget check
+  always reads numbers that match the trace.
+- A failed step is still recorded, with its error, and the error is raised again.
+- Payloads are cleaned before storing: secrets redacted by key (`api_key`, `*_token`...)
+  and by shape (`sk-ant-...`, `Bearer ...`), long text and lists cut.
+
+**Why.** The repo must run without credentials, and the trace is part of the submission,
+so it has to live with the run, not in an external service. At scale the same steps would
+go to an OpenTelemetry-style backend; only the recorder would change.
+
+---
+
+## D18. Verdicts are a history; the second opinion's rule is enforced where they're stored
+
+**Decision.** Assessments are never updated: every decision adds a row saying who made it
+(`rules`, `llm_second_opinion`, or `unchecked`), against which requirement version, and in
+which trace step. A candidate's current verdict is their latest row.
+
+The storage layer refuses a second-opinion row unless the current verdict is "not met" for
+the reason "not found" (D13), and refuses one that would add a different reason to exclude.
+A case sent for a second opinion but never checked (budget spent, or no LLM) can only be
+recorded as "unknown".
+
+**Why.** The audit trail must show both "the rules found nothing" and "the LLM confirmed it
+with this quote". And the safety property that the LLM can only move a verdict up is
+too important to rely on the agent's code alone: it is checked at the last point before
+anything is stored, so no bug upstream can quietly exclude a candidate.
