@@ -1,0 +1,211 @@
+# Vocabulary for background (non-planted) profiles. Edit here, then regenerate:
+#   uv run python -m tools.dataset_generation.build_dataset
+#
+# Duty sentence placeholders: {a} and {b} are two of the profile's skills, {n} a number,
+# {area} a product area. Only use {a}/{b} where ANY skill of the role reads naturally.
+#
+# Background roles never describe Kafka, PCI-DSS, CUDA or incident handling, so they don't
+# become accidental strong fits. Some share surface keywords with the briefs on purpose
+# (Android lists Java, recruiters "hired engineers", embedded lists Embedded Linux).
+
+first_names: [
+  Aarav, Aditi, Akhil, Amrita, Anand, Anjali, Arun, Bhavana, Chetan, Deepika, Dinesh, Esha,
+  Faisal, Geeta, Hari, Indu, Jatin, Jyoti, Kamal, Kriti, Lokesh, Madhuri, Manoj, Nidhi, Nitin,
+  Pallav, Preeti, Rajiv, Ritu, Sachin, Sakshi, Sameer, Sanya, Shankar, Simran, Sunil, Tara,
+  Uday, Usha, Vandana, Vijay, Yamini, Zubair, Ayesha, Thomas, Mary, Gurpreet, Harpreet, Bindu,
+  Ravi,
+]
+
+last_names: [
+  Acharya, Bose, Chatterjee, D'Souza, Dutta, Gill, Hussain, Iyer, Jacob, Kamath, Kaur, Khan,
+  Lal, Mathew, Mishra, Mukherjee, Naidu, Pandey, Patel, Prabhu, Rajan, Rao, Roy, Sahu, Sen,
+  Sethi, Singh, Srivastava, Thakur, Varghese, Yadav, Zaidi, Bhattacharya, Chopra, Gowda, Hegde,
+  Kumar, Nair,
+]
+
+product_areas: [payments, logistics, retail, healthcare, travel, learning, insurance, media]
+
+product_companies: [
+  Cartwheel Commerce, Orbitly, Ledgerline, Fleetwise Logistics, Brightpath Health,
+  Tidewave Media, Quillstack, Hearth Homes, Swiftcart, Kirana Cloud, Zestbite, Credora,
+  Learnloop, Greenleaf Agritech, Medisync, Insurely, Pixelpine Studios, Stackhouse,
+  Monsoon Games,
+]
+
+service_companies: [
+  Infocrest Services, Techvista Consulting, Globalsoft Solutions, CoreMatrix IT Services,
+  Bluepeak Technologies, Polaris Infotech Services, Vertex Global Services,
+]
+
+# Share of jobs at product companies (the rest are at service companies).
+product_company_rate: 0.6
+
+# Each city: relative weight, and other spellings that sometimes appear in raw data.
+cities:
+  - {name: Bengaluru, weight: 22, spellings: [Bangalore]}
+  - {name: Hyderabad, weight: 12, spellings: [Secunderabad]}
+  - {name: Pune, weight: 11, spellings: []}
+  - {name: Chennai, weight: 11, spellings: [Madras]}
+  - {name: Mumbai, weight: 9, spellings: [Bombay]}
+  - {name: Delhi, weight: 6, spellings: [New Delhi]}
+  - {name: Gurugram, weight: 6, spellings: [Gurgaon]}
+  - {name: Noida, weight: 5, spellings: []}
+  - {name: Kolkata, weight: 4, spellings: [Calcutta]}
+  - {name: Kochi, weight: 3, spellings: [Cochin]}
+  - {name: Ahmedabad, weight: 3, spellings: []}
+  - {name: Jaipur, weight: 2, spellings: []}
+  - {name: Coimbatore, weight: 2, spellings: []}
+  - {name: Thiruvananthapuram, weight: 2, spellings: [Trivandrum]}
+  - {name: Remote, weight: 2, spellings: []}
+
+# How often raw-data imperfections appear in background profiles.
+rates:
+  alternate_city_spelling: 0.15
+  missing_summary: 0.08
+  missing_city: 0.03
+  missing_years: 0.05
+
+roles:
+  - titles: [Frontend Developer, Frontend Engineer, Senior Frontend Engineer]
+    skills: [React, TypeScript, JavaScript, Next.js, CSS, Redux, Jest]
+    duties:
+      - Built dashboard screens for the {area} product, used by {n}k people, with {a} and {b}.
+      - Migrated legacy jQuery pages to React and TypeScript.
+      - Improved page load time by {n}% through code splitting and lazy loading.
+      - Set up unit tests and visual regression checks for the design system.
+      - Built an accessible checkout flow for the {area} web app.
+
+  - titles: [Android Developer, Android Engineer, Senior Android Engineer]
+    skills: [Kotlin, Java, Jetpack Compose, Android SDK, Firebase, Room]
+    duties:
+      - Shipped features in the {area} Android app with {n}k daily users, working in {a} and {b}.
+      - Rewrote legacy screens in Jetpack Compose and cut the crash rate by {n}%.
+      - Added offline sync to the {area} app using a local Room database.
+      - Reduced APK size by {n}% by removing unused resources.
+
+  - titles: [iOS Developer, iOS Engineer, Senior iOS Engineer]
+    skills: [Swift, SwiftUI, UIKit, Objective-C, Core Data]
+    duties:
+      - Built screens for the {area} iOS app using {a} and {b}.
+      - Migrated older Objective-C modules to Swift.
+      - Reduced app launch time by {n}%.
+      - Added widgets and push notifications to the {area} app.
+
+  - titles: [QA Analyst, QA Automation Engineer, Senior QA Automation Engineer]
+    skills: [Selenium, Cypress, Java, TestNG, Postman, JMeter]
+    duties:
+      - Automated {n} regression scenarios using {a} and {b}.
+      - Built API test suites for the {area} platform.
+      - Ran load tests before major releases and reported bottlenecks.
+      - Cut manual testing time per release by {n}%.
+
+  - titles: [Junior Data Analyst, Data Analyst, Senior Data Analyst]
+    skills: [SQL, Excel, Tableau, Power BI, Python, Looker]
+    duties:
+      - Built dashboards tracking {area} KPIs using {a} and {b}.
+      - Wrote SQL queries for weekly business reviews.
+      - Analysed funnel drop-offs and found a {n}% conversion gain.
+      - Automated monthly reporting for the {area} team.
+
+  - titles: [Associate Product Manager, Product Manager, Senior Product Manager]
+    skills: [Roadmapping, Jira, SQL, A/B Testing, Figma, User Research]
+    duties:
+      - Owned the roadmap for the {area} onboarding flow.
+      - Ran {n} A/B tests on checkout and pricing.
+      - Worked with design and engineering to launch {area} features.
+      - Defined success metrics and reviewed them weekly with leadership.
+
+  - titles: [UI Designer, Product Designer, Senior Product Designer]
+    skills: [Figma, Sketch, Prototyping, Design Systems, User Research]
+    duties:
+      - Designed the {area} app's design system.
+      - Ran {n} usability studies and redesigned onboarding.
+      - Prototyped new flows for the {area} team.
+      - Worked with engineers to ship a consistent component library.
+
+  - titles: [.NET Developer, .NET Engineer, Senior .NET Engineer]
+    skills: [C#, .NET Core, ASP.NET, SQL Server, Azure, Entity Framework]
+    duties:
+      - Built web services for an {area} client using {a} and {b}.
+      - Migrated a legacy desktop application to .NET Core.
+      - Optimised SQL Server stored procedures, cutting report time by {n}%.
+      - Moved build and release pipelines to Azure DevOps.
+
+  - titles: [PHP Developer, PHP Engineer, Senior PHP Engineer]
+    skills: [PHP, Laravel, MySQL, WordPress, Vue.js]
+    duties:
+      - Built modules for the {area} website using {a} and {b}.
+      - Maintained WordPress plugins for {n} client sites.
+      - Moved the admin panel to Laravel and Vue.js.
+      - Tuned MySQL queries for the order history page.
+
+  - titles: [Embedded Engineer, Embedded Software Engineer, Senior Embedded Engineer]
+    skills: [C, C++, RTOS, ARM Cortex, CAN bus, Embedded Linux]
+    duties:
+      - Wrote firmware for {area} IoT devices using {a} and {b}.
+      - Ported device drivers to new ARM Cortex hardware.
+      - Reduced device power consumption by {n}%.
+      - Built CAN bus diagnostics for vehicle telematics units.
+
+  - titles: [Salesforce Developer, Salesforce Engineer, Senior Salesforce Engineer]
+    skills: [Apex, Salesforce, Lightning, SOQL]
+    duties:
+      - Built Apex triggers and Lightning components for the sales team.
+      - Automated lead routing in Salesforce for {n} sales reps.
+      - Wrote SOQL reports for the {area} business unit.
+      - Migrated legacy CRM data into Salesforce.
+
+  - titles: [Network Engineer, Network Engineer, Senior Network Engineer]
+    skills: [Cisco, BGP, Firewalls, Juniper, Network Security]
+    duties:
+      - Configured routers and firewalls for {n} branch offices.
+      - Designed network segmentation for the {area} data centre.
+      - Rolled out BGP peering with two new upstream providers.
+      - Audited firewall rules and removed {n} unused policies.
+
+  - titles: [Business Analyst, Business Analyst, Senior Business Analyst]
+    skills: [Requirements Gathering, SQL, BPMN, Jira, Stakeholder Management]
+    duties:
+      - Wrote requirements for the {area} claims workflow.
+      - Mapped {n} business processes as BPMN diagrams.
+      - Ran workshops with stakeholders to prioritise the {area} backlog.
+      - Wrote acceptance criteria and supported user acceptance testing.
+
+  - titles: [Java Developer, Java Developer, Senior Java Developer]
+    skills: [Java, Spring Boot, Hibernate, MySQL, REST APIs, Microservices, Redis]
+    duties:
+      - Built REST APIs for the {area} platform using {a} and {b}.
+      - Optimised MySQL queries, reducing response time by {n}%.
+      - Split a monolith module into Spring Boot services.
+      - Added Redis caching to the {area} search service.
+
+  - titles: [Python Developer, Python Developer, Senior Python Developer]
+    skills: [Python, Django, Flask, Celery, PostgreSQL, FastAPI]
+    duties:
+      - Built APIs for the {area} product using {a} and {b}.
+      - Moved background jobs to Celery and cut queue time by {n}%.
+      - Designed PostgreSQL schemas for {area} reporting.
+      - Wrote data export services for enterprise customers.
+
+  - titles: [Cloud Engineer, DevOps Engineer, Senior DevOps Engineer]
+    skills: [AWS, Terraform, Docker, Jenkins, Ansible, GitHub Actions]
+    duties:
+      - Managed {area} infrastructure as code using {a} and {b}.
+      - Moved builds from Jenkins to GitHub Actions, cutting build time by {n}%.
+      - Containerised {n} services with Docker.
+      - Set up cost dashboards and cut the AWS bill by {n}%.
+
+  - titles: [Technical Writer, Technical Writer, Senior Technical Writer]
+    skills: [API Documentation, Markdown, DITA, Git]
+    duties:
+      - Wrote API documentation for the {area} developer portal.
+      - Maintained {n} how-to guides in Markdown.
+      - Set up docs-as-code review in Git with the engineering team.
+
+  - titles: [Talent Acquisition Associate, Technical Recruiter, Senior Technical Recruiter]
+    skills: [Sourcing, Interviewing, ATS, Employer Branding]
+    duties:
+      - Hired {n} engineers for the {area} backend team.
+      - Ran campus hiring drives and coordinated interview panels.
+      - Built sourcing pipelines for senior engineering roles.
+      - Cut time-to-offer by {n}% by streamlining interview scheduling.

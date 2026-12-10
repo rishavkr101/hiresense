@@ -1,0 +1,96 @@
+"""Standardising free-text locations ("Bangalore, India", "Pune (Remote)") to one city name."""
+
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
+from pydantic import BaseModel, ConfigDict
+
+# Location text is split on these into parts, e.g. "Pune (Remote)" -> "Pune", "Remote".
+_PART_SEPARATORS = re.compile(r"[,/()|;]|\s[-\u2013]\s")  # \u2013 is an en dash
+
+
+@dataclass(frozen=True, slots=True)
+class NormalizedLocation:
+    city: str | None  # canonical city name; None when no city is given
+    is_remote: bool
+    # True only when the city matched a listed name or alias. An unrecognised city may be a
+    # typo ("Chenai") or a real city we never listed: a location requirement checked against
+    # it must be "unknown", never "not met", so a typo cannot silently exclude a candidate.
+    is_recognised: bool
+
+
+class _CityConfigFile(BaseModel):
+    """Shape of config/cities.yaml, validated so a bad edit fails loudly at startup."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    cities: dict[str, list[str]]
+    remote_markers: list[str] = []
+    non_city_terms: list[str] = []
+
+
+class CityNormalizer:
+    """Maps spellings to a canonical city using a configurable alias table.
+
+    Matching is exact after ignoring case and whitespace; there is no fuzzy or typo matching.
+    Cities not in the table are kept (in title case) rather than discarded, and marked
+    ``is_recognised=False`` so later stages can send them to a human instead of guessing.
+    """
+
+    def __init__(
+        self,
+        city_aliases: Mapping[str, Sequence[str]],
+        remote_markers: Iterable[str] = (),
+        non_city_terms: Iterable[str] = (),
+    ) -> None:
+        self._canonical_by_key: dict[str, str] = {}
+        for canonical, aliases in city_aliases.items():
+            for spelling in (canonical, *aliases):
+                self._canonical_by_key[_match_key(spelling)] = canonical
+        self._remote_patterns = tuple(
+            re.compile(rf"\b{re.escape(_match_key(marker))}\b") for marker in remote_markers
+        )
+        self._non_city_keys = frozenset(_match_key(term) for term in non_city_terms)
+
+    @classmethod
+    def from_yaml_file(cls, path: Path) -> CityNormalizer:
+        config = _CityConfigFile.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+        return cls(config.cities, config.remote_markers, config.non_city_terms)
+
+    def normalize(self, raw_location: str | None) -> NormalizedLocation:
+        if raw_location is None:
+            return NormalizedLocation(city=None, is_remote=False, is_recognised=False)
+
+        city: str | None = None
+        is_recognised = False
+        is_remote = False
+        for part in _PART_SEPARATORS.split(raw_location):
+            key = _match_key(part)
+            for pattern in self._remote_patterns:
+                if pattern.search(key):
+                    is_remote = True
+                    key = _match_key(pattern.sub(" ", key))
+            if not key or key in self._non_city_keys or city is not None:
+                continue
+            listed_city = self._canonical_by_key.get(key)
+            is_recognised = listed_city is not None
+            city = listed_city if listed_city is not None else _title_case(key)
+
+        return NormalizedLocation(city=city, is_remote=is_remote, is_recognised=is_recognised)
+
+    def canonical_city(self, raw_location: str | None) -> str | None:
+        return self.normalize(raw_location).city
+
+
+def _match_key(text: str) -> str:
+    """Case- and whitespace-insensitive form used for all comparisons."""
+    return " ".join(text.casefold().split())
+
+
+def _title_case(key: str) -> str:
+    return " ".join(word.capitalize() for word in key.split())

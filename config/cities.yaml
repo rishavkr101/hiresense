@@ -1,0 +1,40 @@
+# How location text in profiles and briefs is standardised.
+# This is data, not code: add a city or spelling here without touching Python.
+# Matching ignores case and extra spaces.
+
+# Canonical city name -> other spellings that mean the same city.
+cities:
+  Bengaluru: [Bangalore, Banglore, BLR, Bangalore Urban]
+  Mumbai: [Bombay]
+  Chennai: [Madras]
+  Kolkata: [Calcutta]
+  Gurugram: [Gurgaon]
+  Delhi: [New Delhi, Delhi NCR, NCR]
+  Hyderabad: [Secunderabad, Cyberabad]
+  Pune: [Poona]
+  Kochi: [Cochin]
+  Thiruvananthapuram: [Trivandrum]
+  Noida: [Greater Noida]
+  Ahmedabad: []
+  Coimbatore: []
+  Jaipur: []
+
+# Phrases that mean the person works remotely.
+remote_markers: [remote, work from home, wfh, anywhere]
+
+# Words that appear next to a city but are not a city (country, states, work mode).
+non_city_terms:
+  - India
+  - Karnataka
+  - Maharashtra
+  - Tamil Nadu
+  - Telangana
+  - Kerala
+  - Haryana
+  - Uttar Pradesh
+  - West Bengal
+  - Gujarat
+  - Rajasthan
+  - Hybrid
+  - Onsite
+  - On-site
