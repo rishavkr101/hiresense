@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.cache/
+.data/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+.DS_Store
+
+# Private working notes, kept off the repository
+HireSense_Design_Context.md
+HireSense_Design_Context.md.pdf

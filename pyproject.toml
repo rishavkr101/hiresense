@@ -1,0 +1,74 @@
+[project]
+name = "hiresense"
+version = "0.1.0"
+description = "Agentic AI shortlist service: brief in, evidence-backed shortlist out, human approval required."
+readme = "README.md"
+requires-python = ">=3.12"
+# Runtime dependencies are added phase by phase, only when a phase needs them.
+dependencies = [
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "types-pyyaml>=6.0.12.20261206",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hiresense"]
+
+# --- Tooling -----------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# The dataset generator in tools/ is imported by the dataset tests.
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+# Local design notes (not in the repository) contain code samples: don't lint or reformat them.
+extend-exclude = ["HireSense_Design_Context.md"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # import sorting
+    "B",        # bugbear: likely bugs
+    "UP",       # modern syntax
+    "SIM",      # simplifications
+    "RUF",      # ruff-specific
+    "N",        # naming
+    "PT",       # pytest style
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["hiresense", "tools"]
+
+[tool.ruff.lint.per-file-ignores]
+# Planted profiles are prose data: keeping each sentence on one line keeps it readable
+# and greppable, so line length is not enforced there.
+"tools/dataset_generation/planted/*.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src", "tests", "tools"]
+plugins = ["pydantic.mypy"]
+
+[tool.pydantic-mypy]
+init_forbid_extra = true
+init_typed = true
+warn_required_dynamic_aliases = true
