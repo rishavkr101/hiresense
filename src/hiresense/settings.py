@@ -25,6 +25,11 @@ class LLMMode(StrEnum):
     REPLAY = "replay"  # serve recorded responses from the cache, no network
 
 
+class LLMProvider(StrEnum):
+    ANTHROPIC = "anthropic"  # the Anthropic Messages API, through the official SDK
+    OPENAI_COMPATIBLE = "openai_compatible"  # Groq, OpenAI, Cerebras...: needs LLM_BASE_URL
+
+
 class VectorIndexKind(StrEnum):
     FLAT = "flat"  # exact search; the right choice at a few thousand vectors
     HNSW = "hnsw"  # approximate graph index; the scale story
@@ -40,10 +45,14 @@ class Settings(BaseSettings):
 
     # --- LLM ---
     llm_mode: LLMMode = LLMMode.MOCK
-    llm_base_url: str = "https://api.groq.com/openai/v1"
-    llm_model: str = "openai/gpt-oss-120b"
+    llm_provider: LLMProvider = LLMProvider.ANTHROPIC
+    llm_model: str = "claude-opus-5-5"
+    llm_base_url: str | None = None  # required for openai_compatible; unused for anthropic
     llm_api_key: SecretStr | None = None
-    llm_cache_dir: Path = Path(".cache/llm")
+    llm_cache_dir: Path = Path(".cache/llm")  # recorded responses: the cache, and replay mode
+    llm_timeout_seconds: PositiveFloat = 90.0
+    llm_network_retries: int = Field(default=3, ge=0, le=10)  # timeouts, 429s, 5xx
+    llm_effort: str | None = "low"  # Anthropic only: how much the model thinks before answering
 
     # --- Per-run budget ---
     max_steps: PositiveInt = 12
@@ -70,6 +79,12 @@ class Settings(BaseSettings):
     def _check_consistency(self) -> Self:
         if self.llm_mode is LLMMode.LIVE and not _has_value(self.llm_api_key):
             raise ValueError("LLM_MODE=live requires LLM_API_KEY")
+        if (
+            self.llm_mode is LLMMode.LIVE
+            and self.llm_provider is LLMProvider.OPENAI_COMPATIBLE
+            and not (self.llm_base_url or "").strip()
+        ):
+            raise ValueError("LLM_PROVIDER=openai_compatible requires LLM_BASE_URL")
         return self
 
 

@@ -105,6 +105,20 @@ class CityNormalizer:
                 found.append((match.start(), canonical))
         return tuple(dict.fromkeys(canonical for _, canonical in sorted(found)))
 
+    def city_mentions(self, text: str) -> list[tuple[str, str]]:
+        """``(canonical city, the words as written)`` for each city named in ``text``, in
+        order. The written words are an exact substring of ``text``, so they can be quoted."""
+        found: list[tuple[int, int, str]] = []
+        for spelling, canonical in self._canonical_by_key.items():
+            words = r"\s+".join(re.escape(word) for word in spelling.split())
+            for match in re.finditer(rf"(?<!\w){words}(?!\w)", text, flags=re.IGNORECASE):
+                found.append((match.start(), match.end(), canonical))
+        kept: list[tuple[int, int, str]] = []
+        for start, end, canonical in sorted(found, key=lambda m: (m[0], -(m[1] - m[0]))):
+            if not kept or start >= kept[-1][1]:  # the longest spelling at each place wins
+                kept.append((start, end, canonical))
+        return [(canonical, text[start:end]) for start, end, canonical in kept]
+
     def mentions_remote(self, text: str) -> bool:
         key = _match_key(text)
         return any(pattern.search(key) for pattern in self._remote_patterns)

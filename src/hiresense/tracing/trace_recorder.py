@@ -24,6 +24,7 @@ class StepOutcome:
     output: object = None
     decision: str = ""
     llm_call: LLMCallUsage | None = None
+    recorded: TraceStep | None = None  # set once the step has been stored
 
 
 class TraceRecorder:
@@ -107,7 +108,7 @@ class TraceRecorder:
             raise
         if not outcome.decision.strip():
             raise ValueError(f"step {action.value!r} ended without a stated decision")
-        self.record(
+        outcome.recorded = self.record(
             run_id,
             action,
             decision=outcome.decision,

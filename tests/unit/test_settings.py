@@ -54,3 +54,12 @@ def test_invalid_values_fail_at_startup(
 
     with pytest.raises(ValidationError):
         Settings(_env_file=None)
+
+
+def test_an_openai_compatible_provider_needs_a_base_url(clean_env: pytest.MonkeyPatch) -> None:
+    clean_env.setenv("LLM_MODE", "live")
+    clean_env.setenv("LLM_API_KEY", "test-key")
+    clean_env.setenv("LLM_PROVIDER", "openai_compatible")
+
+    with pytest.raises(ValidationError, match="LLM_BASE_URL"):
+        Settings(_env_file=None)

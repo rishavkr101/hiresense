@@ -1,0 +1,16 @@
+# Price per million tokens for each model the gateway may call, in USD.
+#
+# The gateway prices every call from the token counts the provider reports, and refuses a
+# call whose worst case (input tokens + the task's output cap) would break the run's budget.
+# A model missing here can't be used in live mode: the service stops at startup instead of
+# running with an unknown cost. Check these against the providers' pages before final runs.
+
+models:
+  # Anthropic. Source: Anthropic model documentation, checked 2026-12-10.
+  claude-opus-5-5: {input: 4.00, output: 20.00}
+  claude-sonnet-5-5: {input: 2.00, output: 10.00}
+  claude-haiku-5-5: {input: 0.10, output: 0.50}  # prompts up to 100K tokens
+
+  # Groq. Reported price as of 2026-12-01 (up from 0.15 / 0.60); not yet confirmed on
+  # groq.com. The higher figure is used so the budget errs on the safe side.
+  openai/gpt-oss-120b: {input: 0.33, output: 0.71}

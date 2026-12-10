@@ -1,0 +1,167 @@
+"""Brief parsing: the rule-based reader, and the checks on the model's answer."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from hiresense.brief_parsing import (
+    BLOCKING_QUESTIONS,
+    BriefDraft,
+    BriefParseTask,
+    RuleBasedBriefParser,
+)
+from hiresense.llm import InvalidDraftError
+from hiresense.models import RequirementCategory, RequirementKind, RequirementSource
+from hiresense.profile_normalization import CityNormalizer
+from hiresense.retrieval import SearchTokenizer, SkillVocabulary
+
+ROOT = Path(__file__).resolve().parents[2]
+BRIEFS = {b["id"]: b["text"] for b in json.loads((ROOT / "data" / "briefs.json").read_text())}
+_TOKENIZER = SearchTokenizer.from_yaml_file(ROOT / "config" / "search_vocabulary.yaml")
+_GROUPS = SkillVocabulary.from_yaml_file(
+    ROOT / "config" / "skill_aliases.yaml", _TOKENIZER
+).synonym_groups
+PARSER = RuleBasedBriefParser(
+    CityNormalizer.from_yaml_file(ROOT / "config" / "cities.yaml"), _GROUPS
+)
+TASK = BriefParseTask(PARSER)
+
+
+@pytest.mark.parametrize(
+    ("brief_id", "skills"),
+    [
+        ("B1", ["Java", "Kafka", "distributed systems"]),
+        ("B3", ["Go or Java", "PCI-DSS"]),
+        ("B4", ["Rust", "CUDA", "LLM inference serving", "published research"]),
+        ("B5", ["Linux", "scripting", "incident-handling"]),
+    ],
+)
+def test_rules_find_the_skill_must_haves(brief_id: str, skills: list[str]) -> None:
+    parsed = PARSER.parse(BRIEFS[brief_id])
+
+    found = [r.text for r in parsed.must_haves if r.category is RequirementCategory.SKILL]
+    assert found == skills
+    assert not parsed.blocking
+
+
+def test_rules_quote_the_brief_for_every_requirement() -> None:
+    for text in BRIEFS.values():
+        for requirement in PARSER.parse(text).requirements:
+            assert requirement.source_quote
+            assert requirement.source_quote in text
+
+
+def test_rules_read_years_location_and_either_or() -> None:
+    b3 = {r.id: r for r in PARSER.parse(BRIEFS["B3"]).requirements}
+
+    assert b3["M1"].text == "Based in Pune, or remote within India"
+    assert (b3["M2"].category, b3["M2"].min_value) == (RequirementCategory.OTHER, 2.0)
+    assert (b3["M3"].category, b3["M3"].min_value) == (RequirementCategory.YEARS, 8.0)
+    assert b3["M4"].any_of == ("Go", "Java")
+    assert [r.text for r in b3.values() if r.kind is RequirementKind.PREFERENCE] == [
+        "fintech",
+        "Kubernetes",
+    ]
+
+
+def test_rules_skip_the_job_title_and_skills_after_without() -> None:
+    b4 = PARSER.parse(BRIEFS["B4"])  # "Staff ML engineer..."
+    b5 = PARSER.parse(BRIEFS["B5"])  # "...even without the SRE title"
+
+    assert "ML" not in [r.text for r in b4.requirements]
+    assert not any("SRE" in r.text for r in b5.requirements)
+
+
+def test_a_vague_brief_is_blocking_with_questions() -> None:
+    parsed = PARSER.parse(BRIEFS["B2"])
+
+    assert parsed.blocking
+    assert parsed.clarifying_questions == BLOCKING_QUESTIONS
+
+
+def _requirement(**overrides: Any) -> dict[str, Any]:
+    item: dict[str, Any] = {
+        "kind": "must",
+        "category": "skill",
+        "text": "Strong Kafka",
+        "source_quote": "strong Java and Kafka",
+        "either_of": [],
+        "min_value": None,
+        "max_value": None,
+        "definition": "Kafka: building or running event streams in production.",
+    }
+    return {**item, **overrides}
+
+
+def _draft(*requirements: dict[str, Any], blocking: bool = False) -> BriefDraft:
+    return BriefDraft.model_validate(
+        {
+            "requirements": list(requirements),
+            "clarifying_questions": [],
+            "blocking": blocking,
+            "assumptions": ["Remote work is not acceptable."],
+        }
+    )
+
+
+def test_a_good_answer_becomes_requirements_with_ids_quotes_and_definitions() -> None:
+    draft = _draft(
+        _requirement(),
+        _requirement(
+            category="years",
+            text="5-8 years",
+            source_quote="5-8 years",
+            min_value=5,
+            max_value=8,
+            definition="Total professional experience.",
+        ),
+        _requirement(
+            kind="inferred", text="Backend service design", source_quote="Senior backend engineer"
+        ),
+        _requirement(
+            kind="preference",
+            category="industry",
+            text="Product company",
+            source_quote="Product company background preferred",
+        ),
+    )
+
+    parsed = TASK.interpret(draft, BRIEFS["B1"])
+
+    assert [r.id for r in parsed.requirements] == ["M1", "M2", "I1", "P1"]
+    assert parsed.requirements[0].definition is not None
+    assert parsed.requirements[2].source is RequirementSource.INFERRED
+    assert not parsed.blocking
+
+
+@pytest.mark.parametrize(
+    ("bad", "problem"),
+    [
+        (_requirement(source_quote="strong Kafka skills"), "exact quote"),
+        (_requirement(category="years", text="Senior", source_quote="Senior"), "min_value"),
+        (_requirement(either_of=["Java"]), "two alternatives"),
+        (_requirement(category="years", source_quote="5-8 years", min_value=8, max_value=5), "min"),
+    ],
+)
+def test_answers_that_break_a_rule_are_rejected_with_the_reason(
+    bad: dict[str, Any], problem: str
+) -> None:
+    with pytest.raises(InvalidDraftError) as error:
+        TASK.interpret(_draft(bad), BRIEFS["B1"])
+
+    assert problem in str(error.value)
+
+
+def test_no_skill_must_have_makes_the_brief_blocking_whatever_the_model_says() -> None:
+    draft = _draft(
+        _requirement(category="other", text="Smart and fast", source_quote="smart and move fast")
+    )
+
+    parsed = TASK.interpret(draft, BRIEFS["B2"])
+
+    assert parsed.blocking
+    assert parsed.clarifying_questions == BLOCKING_QUESTIONS

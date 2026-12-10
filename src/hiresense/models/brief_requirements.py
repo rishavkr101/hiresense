@@ -57,6 +57,13 @@ class Requirement(BaseModel):
             "postmortems'). Used for meaning matching; the text is used when absent."
         ),
     )
+    source_quote: str | None = Field(
+        default=None,
+        description=(
+            "The exact words in the brief (or clarification) this requirement came from, "
+            "e.g. 'strong Java and Kafka'. Checked to be a substring when the brief is parsed."
+        ),
+    )
     version: int = Field(default=1, ge=1)
 
     @model_validator(mode="after")

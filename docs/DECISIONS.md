@@ -373,3 +373,73 @@ recorded as "unknown".
 with this quote". And the safety property that the LLM can only move a verdict up is
 too important to rely on the agent's code alone: it is checked at the last point before
 anything is stored, so no bug upstream can quietly exclude a candidate.
+
+---
+
+## D19. One gateway for every LLM call, with switchable providers
+
+**Decision.** Every LLM call goes through `LLMGateway` (`hiresense/llm/`). The provider is an
+adapter behind one small interface, `ChatModelClient`, chosen by `LLM_PROVIDER`:
+`anthropic` (the official `anthropic` SDK; used now) or `openai_compatible` (the `openai`
+SDK with `LLM_BASE_URL`, for Groq, OpenAI or Cerebras later). Switching provider is an
+`.env` change. Both ask for JSON that matches a strict schema generated from the task's
+Pydantic model; the full model, with every constraint, validates the reply afterwards.
+
+**Three modes.** `mock`: no LLM, every task uses its rule-based fallback (no key needed).
+`live`: recorded replies first, then the provider. `replay`: recorded replies only, no key
+and no network, so reviewers can rerun the recorded runs and get the same LLM decisions.
+Replies are recorded under `LLM_CACHE_DIR`, keyed by a hash of provider, model and request.
+
+**Why.** The agent never depends on one provider's SDK, tests never touch the network,
+and the repo runs without credentials. The OpenAI-compatible adapter is covered by tests
+with a fake SDK client only; it needs one live call before the final Groq runs.
+
+---
+
+## D20. An exact budget check: a token cap per task, checked before the call
+
+**Decision.** Each task sets `max_output_tokens` (brief parsing 4,000; second opinion
+2,000), which includes the model's hidden thinking. Before a call, the gateway prices the
+worst case: input tokens (counted exactly by Anthropic's token-counting endpoint; a
+cautious over-estimate for providers without one) plus the cap, at `config/prices.yaml`
+prices. If that could break the run's token or cost limit, there is no call: the task
+falls back and the trace says why. After the call, the tokens the provider reports are
+what is recorded and charged. A model with no price can't be used in live mode at all.
+
+**Why.** Checking against the worst case means a run can never overspend, even by one
+call. A model's thinking can make a reply much longer than its visible answer, so a cap
+that includes it is the only way to bound the cost of a call before making it.
+
+---
+
+## D21. One repair attempt, then a rule-based fallback
+
+**Decision.** A reply that fails validation (bad JSON, a broken schema rule, or a task's
+own check, such as a quote that is not in the profile) is sent back once with the list of
+problems. If the second reply also fails, the task's rule-based fallback is used. A reply
+cut off at the cap, or a refusal, goes straight to the fallback. Every attempt's tokens
+are counted. No LLM problem ever stops a run (design test 22).
+
+**Why one retry, not two.** Structured outputs already make the JSON valid; what remains
+are rule failures (a wrong quote), and a model that gets one wrong twice is unlikely to
+get it right a third time. Each retry also costs a full reply.
+
+---
+
+## D22. Brief parsing: every requirement quotes the brief
+
+**Decision.** The LLM parses the brief into must-haves, preferences and inferred
+requirements, each with `source_quote`: the exact words of the brief it came from (code
+checks it is a substring), and a one-line `definition` for the cross-encoder (D15).
+Whether the brief is blocking is decided by a rule as well as the model: with no skill
+must-have there is nothing meaningful to search for, so the recruiter is asked first.
+
+The fallback (and the only parser in mock mode) is rule-based: years from patterns, the
+location from the city list, skills from the skill vocabulary, a skill counted as a
+must-have only in a sentence that states a requirement, never in the role title or after
+"without". On the five briefs it finds the same skill must-haves as the reference
+reading, and marks B2 blocking.
+
+**Why.** A requirement that can't be traced to the brief is one the agent made up, and a
+made-up must-have silently excludes good candidates. The quote makes every requirement
+checkable by the recruiter.

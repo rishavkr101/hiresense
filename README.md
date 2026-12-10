@@ -5,7 +5,8 @@ judges each must-have against evidence quoted from the profile, and recommends a
 **for human approval**.
 
 > Work in progress: being built in phases. Done so far: project setup, dataset, answer key,
-> retrieval, evidence scorer, cross-encoder reranker, storage and run trace.
+> retrieval, evidence scorer, cross-encoder reranker, storage and run trace, LLM gateway
+> (brief parsing and second opinion).
 
 ## Setup (no credentials needed)
 
@@ -25,7 +26,18 @@ Two small local models run on CPU with no API key: an embedding model for semant
 ~80 MB). Both are downloaded once into `.cache/models` on first use. If one can't be
 downloaded, the system falls back (a built-in offline embedder; retrieval order instead of
 reranking) and logs it. Tests never download them.
-To use a live model, copy `.env.example` to `.env` and set `LLM_MODE=live` and `LLM_API_KEY`.
+LLM modes (`LLM_MODE`):
+
+| Mode | What happens | Needs |
+|---|---|---|
+| `mock` (default) | No LLM: rule-based fallbacks for every LLM task | nothing |
+| `replay` | Recorded model replies only, from `LLM_CACHE_DIR` | nothing |
+| `live` | Recorded replies first, then the provider | `LLM_API_KEY` |
+
+To go live, copy `.env.example` to `.env` and set `LLM_MODE=live` and `LLM_API_KEY`. The
+provider is switchable: `LLM_PROVIDER=anthropic` (default) or `openai_compatible` with
+`LLM_BASE_URL` (Groq, OpenAI...). Every model used must have a price in
+`config/prices.yaml`.
 
 ## Development checks
 
@@ -55,6 +67,10 @@ src/hiresense/
   evidence_scoring/         met / not met / unknown per must-have, with an exact quote and the
                             reason for any "not met": the rubric as code (no LLM, no weights)
   ranking/                  cross-encoder: orders candidates and second-opinion cases by meaning
+  llm/                      the LLM gateway: provider adapters, prices, recorded replies, repair,
+                            budget check, fallback
+  brief_parsing/            brief -> requirements (LLM task, and a rule-based parser as fallback)
+  second_opinion/           the LLM's check of "not found" must-haves (can only raise a verdict)
   storage/                  SQLite: runs, requirements, verdict history (the only code with SQL)
   tracing/                  recording each agent step (tokens, cost, latency), JSONL export
   safety/                   detecting instructions hidden in profile text

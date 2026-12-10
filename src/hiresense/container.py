@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from functools import cached_property
 
+from hiresense.brief_parsing import BriefParseTask, RuleBasedBriefParser
 from hiresense.clock import Clock, SystemClock
 from hiresense.evidence_scoring import (
     EvidenceLexicon,
@@ -17,6 +18,14 @@ from hiresense.evidence_scoring import (
     KeywordBaseline,
     LocationCheck,
     YearsCheck,
+)
+from hiresense.llm import (
+    AnthropicClient,
+    ChatModelClient,
+    LLMGateway,
+    OpenAICompatibleClient,
+    PriceTable,
+    RecordedResponses,
 )
 from hiresense.models import RunLimits
 from hiresense.profile_normalization import CityNormalizer, DataQualityChecker, ProfileNormalizer
@@ -29,7 +38,8 @@ from hiresense.retrieval import (
     create_embedder,
 )
 from hiresense.safety import InjectionDetector
-from hiresense.settings import Settings
+from hiresense.second_opinion import SecondOpinionTask
+from hiresense.settings import LLMMode, LLMProvider, Settings
 from hiresense.storage import (
     AssessmentRepository,
     Database,
@@ -167,3 +177,59 @@ class Container:
             TracePayloadCleaner(),
             self.clock,
         )
+
+    # --- LLM ---
+
+    @cached_property
+    def price_table(self) -> PriceTable:
+        return PriceTable.from_yaml_file(self.settings.config_dir / "prices.yaml")
+
+    @cached_property
+    def recorded_responses(self) -> RecordedResponses:
+        return RecordedResponses(self.settings.llm_cache_dir)
+
+    @cached_property
+    def chat_model_client(self) -> ChatModelClient | None:
+        """The provider adapter; only live mode talks to a provider."""
+        settings = self.settings
+        if settings.llm_mode is not LLMMode.LIVE or settings.llm_api_key is None:
+            return None
+        api_key = settings.llm_api_key.get_secret_value()
+        if settings.llm_provider is LLMProvider.ANTHROPIC:
+            return AnthropicClient(
+                api_key,
+                settings.llm_model,
+                timeout_seconds=settings.llm_timeout_seconds,
+                network_retries=settings.llm_network_retries,
+                effort=settings.llm_effort,
+            )
+        assert settings.llm_base_url is not None  # checked by Settings
+        return OpenAICompatibleClient(
+            api_key,
+            settings.llm_model,
+            settings.llm_base_url,
+            timeout_seconds=settings.llm_timeout_seconds,
+            network_retries=settings.llm_network_retries,
+        )
+
+    @cached_property
+    def llm_gateway(self) -> LLMGateway:
+        return LLMGateway(
+            self.settings.llm_mode,
+            self.chat_model_client,
+            self.recorded_responses,
+            self.price_table,
+            self.run_repository,
+            self.trace_recorder,
+            provider=self.settings.llm_provider.value,
+            model=self.settings.llm_model,
+        )
+
+    @cached_property
+    def brief_parse_task(self) -> BriefParseTask:
+        groups = self.skill_vocabulary.synonym_groups
+        return BriefParseTask(RuleBasedBriefParser(self.city_normalizer, groups))
+
+    @cached_property
+    def second_opinion_task(self) -> SecondOpinionTask:
+        return SecondOpinionTask(self.injection_detector)

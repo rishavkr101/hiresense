@@ -1,0 +1,173 @@
+"""The LLM task that turns a brief into requirements.
+
+The model sorts the brief into must-haves, preferences and inferred requirements, writes a
+one-line definition of each (what it means in practice; the reranker compares profile
+sentences against it), and drafts clarifying questions. Code then checks the answer:
+
+- every requirement must quote the exact words of the brief it came from;
+- numbers must be consistent ("5-8 years": min 5, max 8; an either-or needs two options);
+- whether the brief is blocking is decided by a rule as well as by the model: with no
+  skill must-have there is nothing meaningful to search for, so the recruiter is asked.
+
+Anything the checks reject goes back to the model once; after that, the rule-based parser
+reads the brief instead.
+"""
+
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from hiresense.brief_parsing.rule_based_brief_parser import (
+    BLOCKING_QUESTIONS,
+    RuleBasedBriefParser,
+)
+from hiresense.llm import InvalidDraftError, LLMTask
+from hiresense.models import (
+    ParsedBrief,
+    Requirement,
+    RequirementCategory,
+    RequirementKind,
+    RequirementSource,
+    StepAction,
+)
+
+
+class RequirementDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    kind: Literal["must", "preference", "inferred"]
+    category: Literal["skill", "location", "years", "title", "industry", "other"]
+    text: str = Field(description="The requirement in a few words, e.g. 'Strong Kafka'")
+    source_quote: str = Field(description="The exact words of the brief it comes from")
+    either_of: list[str] = Field(
+        description="For 'X or Y' requirements, the options; otherwise an empty list"
+    )
+    min_value: float | None = Field(description="e.g. 5 for '5-8 years' or '5+'; else null")
+    max_value: float | None = Field(description="e.g. 8 for '5-8 years'; else null")
+    definition: str = Field(description="One line: what this means in practice")
+
+
+class BriefDraft(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    requirements: list[RequirementDraft]
+    clarifying_questions: list[str]
+    blocking: bool
+    assumptions: list[str]
+
+
+SYSTEM_PROMPT = """\
+You turn a hiring brief into structured requirements for a candidate search.
+
+Sort what the brief asks for:
+- "must": explicit hard requirements. A candidate who clearly fails one is excluded, so
+  only use "must" for what the brief actually requires.
+- "preference": "preferably", "nice to have", "bonus" and similar. These only affect ranking.
+- "inferred": capabilities the brief implies but does not state.
+
+For every requirement:
+- source_quote: copy the exact words of the brief it comes from, character for character.
+  An inferred requirement quotes the words it was inferred from.
+- category: "location" for where the person must be (name the city, or say "remote within
+  <country>"); "years" only for total years of experience, with min_value/max_value; time
+  spent doing something specific ("2 years managing a team") is "other", with min_value.
+- either_of: the options when the brief accepts any one of several ("Go or Java").
+- definition: one line saying what the requirement means in practice, e.g. "Incident
+  handling: on-call duty, incident response, postmortems, production triage".
+
+Write clarifying questions only where the answer would change who is shortlisted. Set
+blocking to true when the must-haves cannot be determined from the brief (for example, the
+role itself is unclear). Record assumptions you made instead of asking.
+
+Never use name, gender, age, college or prestige as a requirement.\
+"""
+
+
+class BriefParseTask(LLMTask[str, BriefDraft, ParsedBrief]):
+    name = "parse_brief"
+    action = StepAction.PARSE_BRIEF
+    draft_model = BriefDraft
+    max_output_tokens = 4000
+    system_prompt = SYSTEM_PROMPT
+
+    def __init__(self, fallback_parser: RuleBasedBriefParser) -> None:
+        self._fallback_parser = fallback_parser
+
+    def user_message(self, task_input: str) -> str:
+        return f"<brief>\n{task_input}\n</brief>"
+
+    def interpret(self, draft: BriefDraft, task_input: str) -> ParsedBrief:
+        problems: list[str] = []
+        requirements: list[Requirement] = []
+        counters: dict[RequirementKind, int] = {}
+        for position, item in enumerate(draft.requirements, start=1):
+            label = f"requirements[{position - 1}] ({item.text!r})"
+            if not item.source_quote.strip() or item.source_quote not in task_input:
+                problems.append(f"{label}: source_quote is not an exact quote from the brief")
+            if item.category == "years" and item.min_value is None and item.max_value is None:
+                problems.append(f"{label}: a years requirement needs min_value or max_value")
+            kind = RequirementKind(item.kind)
+            counters[kind] = counters.get(kind, 0) + 1
+            try:
+                requirements.append(
+                    Requirement(
+                        id=f"{_ID_PREFIX[kind]}{counters[kind]}",
+                        kind=kind,
+                        category=RequirementCategory(item.category),
+                        text=item.text,
+                        any_of=tuple(item.either_of) or None,
+                        min_value=item.min_value,
+                        max_value=item.max_value,
+                        source=(
+                            RequirementSource.INFERRED
+                            if kind is RequirementKind.INFERRED
+                            else RequirementSource.BRIEF
+                        ),
+                        definition=item.definition.strip() or None,
+                        source_quote=item.source_quote,
+                    )
+                )
+            except ValidationError as error:
+                reasons = "; ".join(e["msg"] for e in error.errors(include_url=False))
+                problems.append(f"{label}: {reasons}")
+        if problems:
+            raise InvalidDraftError(problems)
+
+        has_skill = any(
+            r.is_must_have and r.category is RequirementCategory.SKILL for r in requirements
+        )
+        blocking = draft.blocking or not has_skill
+        questions = tuple(q.strip() for q in draft.clarifying_questions if q.strip())
+        if blocking and not questions:
+            questions = BLOCKING_QUESTIONS
+        return ParsedBrief(
+            requirements=tuple(requirements),
+            clarifying_questions=questions,
+            blocking=blocking,
+            assumptions=tuple(a.strip() for a in draft.assumptions if a.strip()),
+        )
+
+    def fallback(self, task_input: str) -> ParsedBrief:
+        return self._fallback_parser.parse(task_input)
+
+    def describe_input(self, task_input: str) -> object:
+        return {"brief": task_input}
+
+    def describe_result(self, result: ParsedBrief) -> object:
+        return {
+            "requirements": [
+                {"id": r.id, "text": r.text, "quote": r.source_quote} for r in result.requirements
+            ],
+            "blocking": result.blocking,
+            "questions": list(result.clarifying_questions),
+        }
+
+
+_ID_PREFIX = {
+    RequirementKind.MUST: "M",
+    RequirementKind.PREFERENCE: "P",
+    RequirementKind.INFERRED: "I",
+    RequirementKind.UNKNOWN: "U",
+}
