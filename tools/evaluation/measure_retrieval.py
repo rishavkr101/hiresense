@@ -6,7 +6,7 @@ For each brief it compares three search modes (keyword, semantic, hybrid) and th
 writing the query:
 - ``brief``: the raw brief text, i.e. before the agent has understood anything;
 - ``must-haves``: the reference must-have texts, close to what the agent searches with
-  once it has parsed the brief (P8);
+  once it has parsed the brief;
 - ``must-haves + aliases``: the same, with synonym expansion (strategy S1).
 
 Relevant = labelled grade >= 1 (fits and provisional): retrieval must not lose a candidate

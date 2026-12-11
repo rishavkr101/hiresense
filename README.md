@@ -27,7 +27,7 @@ approves it**.
 How it is built and why: [`ENGINEERING_NOTE.md`](ENGINEERING_NOTE.md). Each design
 decision is recorded with its reason in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-## Quick start (about 10 minutes, no credentials)
+## Quick start (a few minutes, no credentials)
 
 Requires [uv](https://docs.astral.sh/uv/), which installs Python 3.12 if needed.
 
@@ -47,6 +47,16 @@ skip the download.
 ```bash
 uv run python -m tools.generate_final_outputs --replay --output-dir /tmp/replayed
 ```
+
+## Recruiter console (local web UI)
+
+```bash
+uv run python ui/serve.py --open         # http://127.0.0.1:8000
+```
+
+Act as the recruiter: write or pick a brief, answer questions, decide on proposed changes,
+give feedback, approve, and inspect the evidence and trace. It uses the LLM settings in
+`.env`, and runs in mock mode with no key when there is none. See [`ui/README.md`](ui/README.md).
 
 ## Running live
 
@@ -142,6 +152,7 @@ src/hiresense/
   profile_normalization/ cities, dated job history, data-quality flags
   settings.py            typed settings; container.py wires everything
 tools/                   dataset generation, labelling, evaluation, demos
+ui/                      the local recruiter console (serve.py + static page)
 tests/                   unit and integration tests
 ```
 

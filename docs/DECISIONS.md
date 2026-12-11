@@ -236,7 +236,7 @@ matching scores every paraphrase fit **not met** (`not_found`), as does the keyw
 baseline. Embedding similarity couldn't separate them either: paraphrase fits scored
 0.17–0.37 against the requirement, while true "not met" cases reached 0.65.
 
-**Decision.** A second-opinion step, built with the LLM gateway (P6/P8):
+**Decision.** A second-opinion step, built with the LLM gateway:
 
 1. **Who is sent:** candidates whose every "not met" is `not_found`. A "not met" from any
    rule (wrong city, adjacent skill...) is final, and a candidate already excluded by a
@@ -558,7 +558,7 @@ stricter than the scorer and hid a grade-3 fit in Hyderabad; that filter is fixe
 to explain to a recruiter. Related skills only widen *who is read*; the scorer still marks
 an adjacent skill "not met", so a broader search never relaxes a verdict. Relaxing what the
 role requires is a different act: it belongs to the recruiter, as a proposed change to a
-must-have that needs their approval (P8b), not to an automatic rung.
+must-have that needs their approval, not to an automatic rung.
 
 ---
 

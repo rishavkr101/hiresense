@@ -57,10 +57,6 @@ class ListQuality:
     def found_recall(self) -> float | None:
         return self.found / self.relevant if self.relevant else None
 
-    @property
-    def qualified_recall(self) -> float | None:
-        return self.qualified_found / self.qualified_labelled if self.qualified_labelled else None
-
 
 def list_quality(run: SystemRun, grades: Mapping[str, int]) -> ListQuality:
     """One run's lists against the labels of its brief (profile id -> grade)."""

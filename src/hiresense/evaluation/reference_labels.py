@@ -81,12 +81,6 @@ class ReferenceLabel(BaseModel):
     def key(self) -> tuple[str, str]:
         return (self.brief_id, self.profile_id)
 
-    def verdict_for(self, requirement_id: str) -> Verdict:
-        for verdict in self.verdicts:
-            if verdict.requirement_id == requirement_id:
-                return verdict.verdict
-        raise KeyError(f"{self.key}: no verdict for {requirement_id!r}")
-
 
 def grade_range(verdicts: Iterable[Verdict]) -> tuple[LabelGrade, LabelGrade]:
     """The grades the rubric allows for these must-have verdicts."""

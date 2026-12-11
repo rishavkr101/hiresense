@@ -4,7 +4,7 @@ HireSense is an agentic shortlisting service. A recruiter gives a hiring brief i
 words. The agent asks questions when the brief is unclear, searches 250 candidate profiles
 through an MCP server, judges every must-have from evidence it can quote, and changes
 strategy when results are thin. It then pauses for the recruiter to approve before
-anything is saved. The reasoning behind each choice is in `docs/DECISIONS.md` (D1–D44);
+anything is saved. The reasoning behind each choice is in `docs/DECISIONS.md` (D1–D45);
 this note is the summary.
 
 ## 1. Overview and assumptions
@@ -68,7 +68,8 @@ The five components:
 
 The HTTP API (`api/`) runs the agent until its next pause, and uses idempotency keys so a
 repeated request never runs twice (D34–D35). Every step is written to a trace: its inputs,
-decision, tokens, cost and latency (D17).
+decision, tokens, cost and latency (D17). A local recruiter console (`ui/`) drives the same
+API from a browser: brief, questions, proposed changes, feedback, approval and the trace.
 
 ## 3. State design
 

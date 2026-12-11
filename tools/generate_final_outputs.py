@@ -458,6 +458,27 @@ def generate(container: Container, output_dir: Path) -> None:
         runner.b5_failure_recovery()
 
 
+def _recorded_model() -> tuple[str, str]:
+    """The provider and model the recordings were made with: replay must ask for the same
+    ones, since a recording is found by a hash that includes them."""
+    pairs = {
+        (record["provider"], record["model"])
+        for path in RECORDINGS.glob("*/*.json")
+        for record in [json.loads(path.read_text(encoding="utf-8"))]
+    }
+    if len(pairs) != 1:
+        raise SystemExit(f"{RECORDINGS} must hold the replies of exactly one model; found {pairs}")
+    return pairs.pop()
+
+
+def _replay_misses(output_dir: Path) -> int:
+    """LLM steps a replay could not answer from the recordings (they fell back to rules)."""
+    return sum(
+        trace.read_text(encoding="utf-8").count("replay mode: no recorded reply")
+        for trace in output_dir.glob("*/trace.jsonl")
+    )
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Write outputs/ for all five briefs.")
     parser.add_argument("--live", action="store_true", help="use the LLM settings in .env")
@@ -477,13 +498,29 @@ def main(argv: Sequence[str] | None = None) -> None:
         if not arguments.keep_recordings and RECORDINGS.exists():
             shutil.rmtree(RECORDINGS)
     elif arguments.replay:
-        os.environ["LLM_MODE"] = "replay"
-        os.environ["LLM_CACHE_DIR"] = str(RECORDINGS)
+        provider, model = _recorded_model()
+        os.environ.update(
+            {
+                "LLM_MODE": "replay",
+                "LLM_CACHE_DIR": str(RECORDINGS),
+                "LLM_PROVIDER": provider,
+                "LLM_MODEL": model,
+            }
+        )
+        print(f"Replaying the recorded replies of {model} ({provider}); no key, no network.")
     else:
         os.environ["LLM_MODE"] = "mock"
     with tempfile.TemporaryDirectory() as folder:
         os.environ["DATABASE_PATH"] = str(Path(folder) / "outputs.db")
         generate(Container(Settings()), arguments.output_dir)
+    if arguments.replay:
+        misses = _replay_misses(arguments.output_dir)
+        if misses:
+            print(
+                f"WARNING: {misses} LLM step(s) had no recording and used the rule-based fallback."
+            )
+        else:
+            print("Every LLM step was answered from the recordings.")
 
 
 if __name__ == "__main__":

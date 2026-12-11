@@ -67,8 +67,8 @@ class Settings(BaseSettings):
     max_rounds: PositiveInt = 6  # search rounds; the agent's main loop limit
     max_second_opinions: int = Field(default=10, ge=0)  # LLM checks of "not found" per run
     parallel_llm_calls: int = Field(default=5, ge=1, le=20)  # second opinions at once
-    max_tokens_per_run: PositiveInt = 40_000
-    max_cost_usd_per_run: PositiveFloat = 0.05
+    max_tokens_per_run: PositiveInt = 400_000
+    max_cost_usd_per_run: PositiveFloat = 0.50
 
     # --- Recency reference date ---
     # NoDecode: pass the raw "YYYY-MM" string to YearMonth's own parser instead of

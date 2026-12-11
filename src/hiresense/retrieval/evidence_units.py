@@ -4,7 +4,7 @@ An evidence unit is one sentence (or one short field) together with the path of 
 it came from, e.g. ``jobs[0].description``. Every unit's text is an exact substring of that
 field, so a unit can be shown to a recruiter as a quote and checked against the profile.
 
-Retrieval embeds units to find profiles by meaning; the evidence scorer (P4) judges each
+Retrieval embeds units to find profiles by meaning; the evidence scorer judges each
 must-have against the same units.
 """
 

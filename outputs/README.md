@@ -16,8 +16,8 @@ LLM_PROVIDER_ORDER=Groq
 uv run python -m tools.generate_final_outputs --live
 ```
 
-To reproduce them with no API key, using the recorded LLM replies in `recordings/llm/`
-(same provider and model settings, `LLM_API_KEY` left empty):
+To reproduce them with no API key and no network, from the recorded LLM replies in
+`recordings/llm/` (the tool reads which model they came from):
 
 ```
 uv run python -m tools.generate_final_outputs --replay --output-dir /tmp/replayed

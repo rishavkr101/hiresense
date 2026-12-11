@@ -8,8 +8,8 @@ says nothing about whether, or why, a profile was planted.
 
 Revisions. The dataset only changes in ways that keep every existing id and label valid:
 
-- **Revision 1** (P1): 80 planted and 170 background profiles, shuffled, ids P0001-P0250.
-- **Revision 2** (P4): 10 planted "paraphrase" profiles (``planted/paraphrase_evidence.py``)
+- **Revision 1**: 80 planted and 170 background profiles, shuffled, ids P0001-P0250.
+- **Revision 2**: 10 planted "paraphrase" profiles (``planted/paraphrase_evidence.py``)
   replace 10 background profiles that were never labelled or referenced, keeping their ids
   (``REVISION_2_SLOTS``). Re-shuffling would have renumbered every profile and invalidated
   the 150 labels made against revision 1.

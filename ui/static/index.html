@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HireSense · Recruiter console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">HS</span>
+      <span class="brand-name">HireSense</span>
+      <span class="brand-sub">Recruiter console</span>
+    </div>
+    <div class="topbar-right">
+      <span id="model-badge" class="badge muted">loading settings…</span>
+      <a class="link" href="/docs" target="_blank" rel="noopener">API docs</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>New search</h2>
+        <label for="brief" class="label">Hiring brief</label>
+        <textarea id="brief" rows="7" maxlength="5000"
+          placeholder="e.g. Senior backend engineer in Bengaluru, 5-8 years, strong Java and Kafka…"></textarea>
+        <div class="label">Or start from a sample</div>
+        <div id="samples" class="chips"></div>
+        <button id="start" class="btn primary wide">Find candidates</button>
+      </section>
+
+      <section class="card">
+        <h2>Runs this session</h2>
+        <ul id="run-list" class="run-list"><li class="empty">No runs yet.</li></ul>
+      </section>
+    </aside>
+
+    <main id="main" class="main">
+      <section class="welcome card">
+        <h1>Shortlist candidates with evidence you can check</h1>
+        <p>Write a brief or pick a sample. The agent asks if the brief is unclear, searches
+          the profiles through the MCP server, judges every must-have from words it can quote,
+          and waits for you before anything is saved.</p>
+        <ol class="steps-list">
+          <li><strong>Brief in.</strong> Vague ones get clarifying questions first.</li>
+          <li><strong>Review the draft.</strong> Each "met" cites the exact words and field.</li>
+          <li><strong>Steer it.</strong> Give feedback, accept or decline proposed changes.</li>
+          <li><strong>Approve.</strong> Only then is the shortlist saved.</li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <div id="busy" class="busy hidden" role="status" aria-live="polite">
+    <div class="busy-box">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <div id="busy-title" class="busy-title">The agent is working…</div>
+        <div id="busy-detail" class="busy-detail"></div>
+        <ul id="busy-feed" class="busy-feed"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

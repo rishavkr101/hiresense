@@ -17,7 +17,7 @@ class RunStatus(StrEnum):
     """Where a run is in the agent's state machine.
 
     The states are those of the agent loop. Which moves between them are allowed is
-    enforced by the agent (P8); storage only records the current one.
+    enforced by the agent (shortlist_agent/); storage only records the current one.
     """
 
     PARSING = "parsing"  # turning the brief into requirements
