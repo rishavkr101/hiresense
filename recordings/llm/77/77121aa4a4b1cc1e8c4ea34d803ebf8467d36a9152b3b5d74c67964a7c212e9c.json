@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile contains no mention of Rust or production systems built with Rust.\"},{\"requirement_id\":\"M4\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"There is no evidence of developing or optimizing CUDA kernels.\"},{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The candidate's work history does not describe LLM inference serving or related scaling work.\"},{\"requirement_id\":\"M6\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No peer‑reviewed research papers or publications are referenced.\"}]}",
+  "tokens_in": 815,
+  "tokens_out": 405,
+  "stop": "complete"
+}

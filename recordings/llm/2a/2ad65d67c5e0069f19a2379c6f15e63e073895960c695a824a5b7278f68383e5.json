@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M4\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile only mentions Python and Django, with no evidence of Go or Java usage.\"}]}",
+  "tokens_in": 612,
+  "tokens_out": 246,
+  "stop": "complete"
+}

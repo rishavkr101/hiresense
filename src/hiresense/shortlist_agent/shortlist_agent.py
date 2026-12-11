@@ -59,6 +59,7 @@ from hiresense.shortlist_agent.agent_memory import (
 from hiresense.shortlist_agent.candidate_standing import (
     Standing,
     relaxation_gains,
+    shows_the_role,
     standings,
     verdicts_by_candidate,
 )
@@ -674,7 +675,9 @@ class ShortlistAgent:
             viable=sum(1 for place in new_places.values() if place is not Standing.EXCLUDED),
             screened_out=memory.found_screened_out,
             qualified=totals[Standing.QUALIFIED],
-            provisional=totals[Standing.PROVISIONAL] + totals[Standing.SECOND_OPINION],
+            provisional=totals[Standing.PROVISIONAL]
+            + totals[Standing.SECOND_OPINION]
+            + totals[Standing.UNCHECKED],
             excluded=totals[Standing.EXCLUDED],
         )
         update = {
@@ -753,6 +756,7 @@ class ShortlistAgent:
             step.output = {
                 "shortlist": [e.profile_id for e in draft.members],
                 "provisional": [e.profile_id for e in draft.provisional],
+                "unchecked": list(draft.unchecked_ids),
                 "excluded": draft.excluded,
                 "reranked_by": "cross-encoder"
                 if self._skills.reranker.is_available
@@ -761,6 +765,11 @@ class ShortlistAgent:
             step.decision = (
                 f"{len(draft.members)} on the shortlist, {len(draft.provisional)} provisional, "
                 f"{draft.excluded} excluded"
+                + (
+                    f", {len(draft.unchecked_ids)} not checked (LLM check limit)"
+                    if draft.unchecked_ids
+                    else ""
+                )
             )
         draft = self._with_rationales(run_id, draft)
         self._stores.recorder.record(
@@ -848,7 +857,7 @@ class ShortlistAgent:
         current = self._stores.assessments.current(run_id)
         places = standings(must_haves, current)
         records = verdicts_by_candidate(current)
-        cases: list[tuple[NormalizedProfile, tuple[Requirement, ...], float]] = []
+        cases: list[tuple[NormalizedProfile, tuple[Requirement, ...], bool, float]] = []
         for profile_id in self.memory(run_id).seen_ids:
             if places.get(profile_id) is not Standing.SECOND_OPINION:
                 continue
@@ -868,8 +877,11 @@ class ShortlistAgent:
                 ),
                 default=0.0,
             )
-            cases.append((candidate, open_ones, promise))
-        cases.sort(key=lambda case: -case[2])  # stable: ties keep the order found
+            shows = shows_the_role(must_haves, records[profile_id])
+            cases.append((candidate, open_ones, shows, promise))
+        # Those showing something of the role first, then the most promising; stable, so
+        # ties keep the order found.
+        cases.sort(key=lambda case: (not case[2], -case[3]))
 
         used = self.memory(run_id).second_opinions_used
         remaining = max(0, self._max_second_opinions - used)
@@ -893,7 +905,7 @@ class ShortlistAgent:
                     run_id,
                 )
 
-        results = await asyncio.gather(*(check(c, o) for c, o, _ in checked))
+        results = await asyncio.gather(*(check(c, o) for c, o, _, _ in checked))
         for result in results:
             self._stores.assessments.append(run_id, second_opinion_records(result))
         if unchecked:
@@ -903,7 +915,7 @@ class ShortlistAgent:
                 decision=f"{len(unchecked)} candidate(s) not checked (limit of "
                 f"{self._max_second_opinions} per run): left unknown, so provisional",
                 latency_ms=0,
-                output={"profile_ids": [c.id for c, _, _ in unchecked]},
+                output={"profile_ids": [c.id for c, _, _, _ in unchecked]},
             )
             self._stores.assessments.append(
                 run_id,
@@ -917,7 +929,7 @@ class ShortlistAgent:
                         decided_by=DecisionSource.UNCHECKED,
                         trace_seq=step.seq,
                     )
-                    for candidate, open_ones, _ in unchecked
+                    for candidate, open_ones, _, _ in unchecked
                     for requirement in open_ones
                 ],
             )

@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile only mentions PHP, WordPress, Vue.js and Laravel, with no Rust experience.\"},{\"requirement_id\":\"M4\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The work history describes PHP and MySQL work, with no mention of CUDA kernel development.\"},{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"There is no reference to LLM inference serving or related large‑scale ML pipelines.\"},{\"requirement_id\":\"M6\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The candidate's description does not include any authored peer‑reviewed research papers.\"}]}",
+  "tokens_in": 702,
+  "tokens_out": 435,
+  "stop": "complete"
+}

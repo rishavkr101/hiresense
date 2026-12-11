@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile shows only embedded firmware work, no backend, DevOps, or sysadmin experience.\"},{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No scripting languages or automation tasks are mentioned in the work history.\"},{\"requirement_id\":\"M6\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"There is no indication of responding to production incidents, triage, or postmortems.\"}]}",
+  "tokens_in": 793,
+  "tokens_out": 529,
+  "stop": "complete"
+}

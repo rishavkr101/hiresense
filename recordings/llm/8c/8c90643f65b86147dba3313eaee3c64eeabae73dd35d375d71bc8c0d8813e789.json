@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No evidence of managing a team of five or more engineers.\"},{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile does not mention PCI-DSS compliance knowledge.\"},{\"requirement_id\":\"P2\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No mention of Kubernetes experience in the work history.\"}]}",
+  "tokens_in": 804,
+  "tokens_out": 596,
+  "stop": "complete"
+}

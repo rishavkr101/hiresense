@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"effects\":[{\"kind\":\"propose_must\",\"profile_id\":null,\"requirement_id\":\"P2\",\"term\":null,\"reason\":\"These look reasonable, but I'd really like people who have run payments services on Kubernetes. Make Kubernetes mandatory.\"}]}",
+  "tokens_in": 1202,
+  "tokens_out": 239,
+  "stop": "complete"
+}

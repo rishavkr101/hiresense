@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile only mentions building Python and Java APIs for analytics, with no indication of ML or LLM work.\"}]}",
+  "tokens_in": 556,
+  "tokens_out": 239,
+  "stop": "complete"
+}

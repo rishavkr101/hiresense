@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile only describes technical writing tasks, no Rust production experience.\"},{\"requirement_id\":\"M4\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile only describes technical writing tasks, no CUDA kernel optimization work.\"},{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile only describes technical writing tasks, no LLM inference serving experience.\"},{\"requirement_id\":\"M6\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile only describes technical writing tasks, no published research listed.\"}]}",
+  "tokens_in": 702,
+  "tokens_out": 372,
+  "stop": "complete"
+}

@@ -1,0 +1,451 @@
+{
+ "run_id": "run_3f7d3b7ca56242e5932ae3198a88c42c",
+ "status": "saved",
+ "results": {
+  "members": [
+   {
+    "profile_id": "P0024",
+    "rank": 1,
+    "standing": "qualified",
+    "title": "Staff ML Engineer",
+    "city": "Hyderabad",
+    "strength": 0.2735338639561622,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Hyderabad location",
+      "quote": "Hyderabad",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "10+ years of experience",
+      "quote": "12",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Rust production experience",
+      "quote": "Built the Rust serving router that handles 2B tokens a day across 600 GPUs.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "CUDA kernel optimization",
+      "quote": "Wrote custom CUDA kernels for fused attention, cutting LLM inference latency by 38%.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "LLM inference serving at scale",
+      "quote": "Wrote custom CUDA kernels for fused attention, cutting LLM inference latency by 38%.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [
+     "Senior ML engineering responsibilities",
+     "Published research"
+    ],
+    "flags": [
+     "stale"
+    ],
+    "rationale": "All must\u2011haves satisfied \u2013 \"Hyderabad\", \"12\" years, Rust and CUDA experience \u2013 but flagged stale, so experience may be outdated."
+   },
+   {
+    "profile_id": "P0185",
+    "rank": 2,
+    "standing": "qualified",
+    "title": "Principal Engineer",
+    "city": "Hyderabad",
+    "strength": 0.10076382844468018,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Hyderabad location",
+      "quote": "Hyderabad",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "10+ years of experience",
+      "quote": "12",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Rust production experience",
+      "quote": "Built the Rust serving layer for our LLM inference platform, handling 50,000 requests per second, and wrote CUDA kernels for its attention layers.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "CUDA kernel optimization",
+      "quote": "Built the Rust serving layer for our LLM inference platform, handling 50,000 requests per second, and wrote CUDA kernels for its attention layers.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "LLM inference serving at scale",
+      "quote": "Built the Rust serving layer for our LLM inference platform, handling 50,000 requests per second, and wrote CUDA kernels for its attention layers.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [
+     "Published research"
+    ],
+    "flags": [],
+    "rationale": "Meets all requirements \u2013 \"Hyderabad\", \"12\" years, Rust serving layer and CUDA kernels \u2013 no flags."
+   },
+   {
+    "profile_id": "P0233",
+    "rank": 3,
+    "standing": "qualified",
+    "title": "Principal ML Engineer",
+    "city": "Hyderabad",
+    "strength": 0.3206398451916099,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Hyderabad location",
+      "quote": "Hyderabad",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "10+ years of experience",
+      "quote": "12",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Rust production experience",
+      "quote": "Designed the Rust token-streaming service and CUDA kernel optimisations for LLM inference serving at 1M requests per hour.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "CUDA kernel optimization",
+      "quote": "Designed the Rust token-streaming service and CUDA kernel optimisations for LLM inference serving at 1M requests per hour.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "LLM inference serving at scale",
+      "quote": "Designed the Rust token-streaming service and CUDA kernel optimisations for LLM inference serving at 1M requests per hour.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [
+     "Senior ML engineering responsibilities"
+    ],
+    "flags": [
+     "adjacent"
+    ],
+    "rationale": "Meets all requirements \u2013 \"Hyderabad\", \"12\" years, Rust token\u2011streaming and CUDA optimisations \u2013 flagged adjacent, indicating related but not direct experience."
+   },
+   {
+    "profile_id": "P0026",
+    "rank": 4,
+    "standing": "qualified",
+    "title": "Staff ML Engineer",
+    "city": "Hyderabad",
+    "strength": 0.21683590510325565,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Hyderabad location",
+      "quote": "Hyderabad",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "10+ years of experience",
+      "quote": "10",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Rust production experience",
+      "quote": "Built Rust services for LLM inference serving at scale and wrote CUDA kernels for int4 dequantisation.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "CUDA kernel optimization",
+      "quote": "Built Rust services for LLM inference serving at scale and wrote CUDA kernels for int4 dequantisation.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "LLM inference serving at scale",
+      "quote": "Built Rust services for LLM inference serving at scale and wrote CUDA kernels for int4 dequantisation.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [
+     "Senior ML engineering responsibilities"
+    ],
+    "flags": [],
+    "rationale": "Meets all must\u2011haves \u2013 \"Hyderabad\", \"10\" years, Rust services and CUDA kernels \u2013 no flags."
+   },
+   {
+    "profile_id": "P0197",
+    "rank": 5,
+    "standing": "qualified",
+    "title": "Member of Technical Staff",
+    "city": "Hyderabad",
+    "strength": 0.0002944550460330488,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Hyderabad location",
+      "quote": "Secunderabad",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "10+ years of experience",
+      "quote": "11",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Rust production experience",
+      "quote": "Wrote GPU kernels in OpenAI Triton for fused MLP layers and built a Rust gRPC front end for TensorRT-LLM serving 400M tokens a day.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "CUDA kernel optimization",
+      "quote": "Wrote GPU kernels in OpenAI Triton for fused MLP layers and built a Rust gRPC front end for TensorRT-LLM serving 400M tokens a day.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "LLM inference serving at scale",
+      "quote": "Wrote GPU kernels in OpenAI Triton for fused MLP layers and built a Rust gRPC front end for TensorRT-LLM serving 400M tokens a day.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [
+     "Senior ML engineering responsibilities"
+    ],
+    "flags": [],
+    "rationale": "Location listed as \"Secunderabad\" despite Hyderabad requirement; otherwise meets \"11\" years, Rust and CUDA experience."
+   }
+  ],
+  "provisional": [
+   {
+    "profile_id": "P0071",
+    "rank": 1,
+    "standing": "provisional",
+    "title": "Staff ML Engineer",
+    "city": "Hyderabad",
+    "strength": 4.5332946514455435e-05,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Hyderabad location",
+      "quote": "Hyderabad",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "10+ years of experience",
+      "quote": "11",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Rust production experience",
+     "CUDA kernel optimization",
+     "LLM inference serving at scale"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Provisional: location confirmed \"Hyderabad\" but Rust, CUDA, LLM experience and years are unconfirmed \u2013 need verification."
+   },
+   {
+    "profile_id": "P0007",
+    "rank": 2,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 3.58906547237109e-05,
+    "evidence": [],
+    "unconfirmed": [
+     "Hyderabad location",
+     "10+ years of experience",
+     "Rust production experience",
+     "CUDA kernel optimization",
+     "LLM inference serving at scale"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Provisional: all key criteria unconfirmed \u2013 location, experience, Rust, CUDA, LLM need confirmation."
+   },
+   {
+    "profile_id": "P0001",
+    "rank": 3,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 2.5926468116083947e-05,
+    "evidence": [],
+    "unconfirmed": [
+     "Hyderabad location",
+     "10+ years of experience",
+     "Rust production experience",
+     "CUDA kernel optimization",
+     "LLM inference serving at scale"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Provisional: all key criteria unconfirmed \u2013 location, experience, Rust, CUDA, LLM need confirmation."
+   },
+   {
+    "profile_id": "P0232",
+    "rank": 4,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.0,
+    "evidence": [],
+    "unconfirmed": [
+     "Hyderabad location",
+     "10+ years of experience",
+     "Rust production experience",
+     "CUDA kernel optimization",
+     "LLM inference serving at scale"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Provisional: all key criteria unconfirmed \u2013 location, experience, Rust, CUDA, LLM need confirmation."
+   }
+  ],
+  "more_qualified_ids": [],
+  "unchecked_ids": [],
+  "assessed": 20,
+  "excluded": 11,
+  "exclusion_reasons": {
+   "adjacent_skill": 3,
+   "not_found": 23
+  },
+  "stop_reason": "5 candidates meet every must-have",
+  "partial": false
+ },
+ "scenarios": {
+  "requirement_id": "M6",
+  "requirement": "Published research",
+  "decision": "approved",
+  "strict": {
+   "name": "A: 'Published research' as a must-have",
+   "must_haves": [
+    "Hyderabad location",
+    "10+ years of experience",
+    "Rust production experience",
+    "CUDA kernel optimization",
+    "LLM inference serving at scale",
+    "Published research"
+   ],
+   "qualified": [
+    "P0024",
+    "P0185"
+   ],
+   "provisional": [
+    "P0026",
+    "P0071",
+    "P0197",
+    "P0001",
+    "P0007",
+    "P0232"
+   ]
+  },
+  "relaxed": {
+   "name": "B: 'Published research' as a preference",
+   "must_haves": [
+    "Hyderabad location",
+    "10+ years of experience",
+    "Rust production experience",
+    "CUDA kernel optimization",
+    "LLM inference serving at scale"
+   ],
+   "qualified": [
+    "P0026",
+    "P0024",
+    "P0233",
+    "P0185",
+    "P0197"
+   ],
+   "provisional": [
+    "P0071",
+    "P0001",
+    "P0007",
+    "P0232"
+   ]
+  },
+  "in_both": [
+   "P0024",
+   "P0185"
+  ],
+  "only_relaxed": [
+   "P0026",
+   "P0233",
+   "P0197"
+  ],
+  "trade_offs": [
+   {
+    "profile_id": "P0026",
+    "gives_up": "Published research",
+    "verdict": "unknown",
+    "reason": null
+   },
+   {
+    "profile_id": "P0233",
+    "gives_up": "Published research",
+    "verdict": "not_met",
+    "reason": "adjacent_skill"
+   },
+   {
+    "profile_id": "P0197",
+    "gives_up": "Published research",
+    "verdict": "unknown",
+    "reason": null
+   }
+  ],
+  "summary": "With 'Published research' as a must-have, 2 qualify; as a preference, 5 do (3 more, each without confirmed evidence of it). The recruiter approved the change."
+ },
+ "feedback": []
+}

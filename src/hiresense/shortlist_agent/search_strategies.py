@@ -87,12 +87,14 @@ class SearchStrategies:
         for requirement in must_haves:
             if requirement.category is RequirementCategory.LOCATION:
                 cities.extend(self._cities.cities_mentioned(requirement.text))
-                include_remote = include_remote or self._cities.mentions_remote(requirement.text)
+                include_remote = include_remote or self._cities.means_whole_country(
+                    requirement.text
+                )
             elif requirement.category is RequirementCategory.YEARS:
                 min_years, max_years = requirement.min_value, requirement.max_value
         if include_remote:
-            # "Pune or remote India" means anywhere in the country, which is how the scorer
-            # reads it too: a city filter here would hide people the scorer would accept.
+            # "Pune or remote India" or "Based in India" means anywhere in the country, which
+            # is how the scorer reads it too: a city filter would hide people it would accept.
             cities = []
         return SearchFilters(
             cities=tuple(dict.fromkeys(cities)),

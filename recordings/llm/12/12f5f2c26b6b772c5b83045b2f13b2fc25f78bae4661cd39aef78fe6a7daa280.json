@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"requirements\":[],\"clarifying_questions\":[\"What specific data technologies or tools are required (e.g., SQL, Python, Spark, etc.)?\",\"What level of experience (years) is expected for this role?\",\"Is there a required location or can the role be remote?\",\"What seniority level (e.g., junior, mid, senior, staff) are you targeting?\",\"Are there any specific AI or machine learning domains the candidate should be familiar with?\"],\"blocking\":true,\"assumptions\":[\"Assume no explicit location requirement unless specified.\",\"Assume \\\"rockstar data person\\\" refers to a senior data professional but exact seniority is unclear.\"]}",
+  "tokens_in": 1088,
+  "tokens_out": 727,
+  "stop": "complete"
+}

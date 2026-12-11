@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Build and maintain Linux images for the internal build farm, with Bash scripts for provisioning.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The description shows DevOps/system‑admin work building Linux images and provisioning scripts.\"},{\"requirement_id\":\"M6\",\"answer\":\"unsure\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile mentions an outage‑alerting dashboard but does not state direct incident response, triage, or post‑mortem work.\"}]}",
+  "tokens_in": 601,
+  "tokens_out": 550,
+  "stop": "complete"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile shows no work related to building or deploying machine-learning or LLM-powered features.\"}]}",
+  "tokens_in": 698,
+  "tokens_out": 360,
+  "stop": "complete"
+}

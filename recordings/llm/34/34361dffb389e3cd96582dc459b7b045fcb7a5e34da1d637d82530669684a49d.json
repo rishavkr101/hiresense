@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile only describes design and prototyping work, with no mention of building or shipping ML/LLM features.\"}]}",
+  "tokens_in": 693,
+  "tokens_out": 267,
+  "stop": "complete"
+}

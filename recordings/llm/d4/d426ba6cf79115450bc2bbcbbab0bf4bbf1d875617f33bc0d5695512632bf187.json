@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"option\":1,\"reason\":\"Asking about making the published‑research requirement a preference could add three candidates, yielding the highest possible qualified count.\"}",
+  "tokens_in": 772,
+  "tokens_out": 117,
+  "stop": "complete"
+}

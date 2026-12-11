@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"option\":2,\"reason\":\"The strict search still yields only one qualified candidate despite full usable pages, so expanding with synonyms should broaden the pool.\"}",
+  "tokens_in": 744,
+  "tokens_out": 256,
+  "stop": "complete"
+}

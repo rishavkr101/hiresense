@@ -122,7 +122,8 @@ def _outcome(
         provisional=tuple(
             pid
             for pid in order
-            if places.get(pid) in (Standing.PROVISIONAL, Standing.SECOND_OPINION)
+            if places.get(pid)
+            in (Standing.PROVISIONAL, Standing.SECOND_OPINION, Standing.UNCHECKED)
         ),
     )
 

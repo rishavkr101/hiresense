@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Run K8s clusters on Linux nodes; wrote Python operators; handled Sev-1 incidents during live streaming events.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The description shows experience operating Kubernetes clusters and handling incidents, which aligns with DevOps/systems administration.\"}]}",
+  "tokens_in": 567,
+  "tokens_out": 322,
+  "stop": "complete"
+}

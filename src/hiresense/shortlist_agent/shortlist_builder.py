@@ -71,8 +71,8 @@ class ShortlistBuilder:
                 continue
             verdicts = records.get(profile_id, {})
             place = standing(must_haves, verdicts.values())
-            # A "not found" nobody checked is unknown: the candidate is provisional.
-            places[Standing.PROVISIONAL if place is Standing.SECOND_OPINION else place].append(
+            # Waiting for a check that hasn't happened: reported apart, never silently dropped.
+            places[Standing.UNCHECKED if place is Standing.SECOND_OPINION else place].append(
                 profile_id
             )
             if place is Standing.EXCLUDED:
@@ -101,6 +101,7 @@ class ShortlistBuilder:
             members=tuple(members),
             provisional=tuple(waiting),
             more_qualified_ids=tuple(pid for pid, _ in qualified[MAX_SHORTLIST_MEMBERS:]),
+            unchecked_ids=tuple(places[Standing.UNCHECKED]),
             assessed=len(found_order),
             excluded=len(places[Standing.EXCLUDED]),
             exclusion_reasons=dict(reasons.most_common()),

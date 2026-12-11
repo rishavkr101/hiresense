@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"option\":1,\"reason\":\"The strict search still returns a full page of usable candidates, so fetching the next page may yield more qualified matches.\"}",
+  "tokens_in": 708,
+  "tokens_out": 336,
+  "stop": "complete"
+}

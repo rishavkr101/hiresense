@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Manage Linux web servers, write Bash and Python automation, and act as first responder for hosting incidents.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The description shows systems administration and automation work.\"}]}",
+  "tokens_in": 560,
+  "tokens_out": 356,
+  "stop": "complete"
+}

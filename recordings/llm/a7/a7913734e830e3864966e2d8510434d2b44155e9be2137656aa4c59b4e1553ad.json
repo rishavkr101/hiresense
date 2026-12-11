@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"rationales\":[{\"profile_id\":\"P0024\",\"rationale\":\"All must‑haves satisfied – \\\"Hyderabad\\\", \\\"12\\\" years, Rust and CUDA experience – but flagged stale, so experience may be outdated.\"},{\"profile_id\":\"P0185\",\"rationale\":\"Meets all requirements – \\\"Hyderabad\\\", \\\"12\\\" years, Rust serving layer and CUDA kernels – no flags.\"},{\"profile_id\":\"P0233\",\"rationale\":\"Meets all requirements – \\\"Hyderabad\\\", \\\"12\\\" years, Rust token‑streaming and CUDA optimisations – flagged adjacent, indicating related but not direct experience.\"},{\"profile_id\":\"P0026\",\"rationale\":\"Meets all must‑haves – \\\"Hyderabad\\\", \\\"10\\\" years, Rust services and CUDA kernels – no flags.\"},{\"profile_id\":\"P0197\",\"rationale\":\"Location listed as \\\"Secunderabad\\\" despite Hyderabad requirement; otherwise meets \\\"11\\\" years, Rust and CUDA experience.\"},{\"profile_id\":\"P0071\",\"rationale\":\"Provisional: location confirmed \\\"Hyderabad\\\" but Rust, CUDA, LLM experience and years are unconfirmed – need verification.\"},{\"profile_id\":\"P0007\",\"rationale\":\"Provisional: all key criteria unconfirmed – location, experience, Rust, CUDA, LLM need confirmation.\"},{\"profile_id\":\"P0001\",\"rationale\":\"Provisional: all key criteria unconfirmed – location, experience, Rust, CUDA, LLM need confirmation.\"},{\"profile_id\":\"P0232\",\"rationale\":\"Provisional: all key criteria unconfirmed – location, experience, Rust, CUDA, LLM need confirmation.\"}]}",
+  "tokens_in": 1392,
+  "tokens_out": 1154,
+  "stop": "complete"
+}

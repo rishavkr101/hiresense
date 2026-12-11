@@ -135,3 +135,18 @@ def test_invalid_job_dates_are_flagged() -> None:
     assessment = _assess_years(jobs, claimed=6, min_value=3)
     assert assessment.verdict is Verdict.MET
     assert AssessmentFlag.CONTRADICTION in assessment.flags
+
+
+@pytest.mark.parametrize(
+    ("requirement_text", "city", "verdict"),
+    [
+        ("Based in India", "Pune", Verdict.MET),  # names the country and no city
+        ("Based in India", "Remote, India", Verdict.MET),
+        ("Based in India", "Remote", Verdict.UNKNOWN),
+        ("Bengaluru, India", "Pune", Verdict.NOT_MET),  # names a city: means that city
+    ],
+)
+def test_a_requirement_naming_only_the_country_accepts_any_city_in_it(
+    requirement_text: str, city: str, verdict: Verdict
+) -> None:
+    assert _assess_location(requirement_text, city).verdict is verdict

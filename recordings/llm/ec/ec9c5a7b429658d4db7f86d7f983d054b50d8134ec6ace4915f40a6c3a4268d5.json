@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile does not mention any PCI-DSS compliance work or related experience.\"}]}",
+  "tokens_in": 604,
+  "tokens_out": 251,
+  "stop": "complete"
+}

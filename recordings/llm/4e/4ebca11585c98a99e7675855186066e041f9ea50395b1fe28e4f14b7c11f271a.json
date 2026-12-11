@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile shows only design system work and no machine learning or LLM development.\"}]}",
+  "tokens_in": 692,
+  "tokens_out": 271,
+  "stop": "complete"
+}

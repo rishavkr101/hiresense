@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Run the incident response rotation for ticketing APIs; debug Linux kernel and network issues; write Go and shell scripts for remediation.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The SRE role involves incident response, Linux kernel and network debugging, and scripting, which are core DevOps and systems administration tasks.\"}]}",
+  "tokens_in": 568,
+  "tokens_out": 430,
+  "stop": "complete"
+}

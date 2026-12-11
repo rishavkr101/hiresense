@@ -1,0 +1,574 @@
+{
+ "run_id": "run_0245aa78183f478b90942326a5e50dd4",
+ "status": "saved",
+ "results": {
+  "members": [
+   {
+    "profile_id": "P0027",
+    "rank": 1,
+    "standing": "qualified",
+    "title": "Lead Engineer",
+    "city": "Bengaluru",
+    "strength": 0.10528652694990413,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "8",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Architected the shipment-tracking platform: Java services consuming Apache Kafka topics across 120 partitions, scaled for 5x peak-season traffic.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Architected the shipment-tracking platform: Java services consuming Apache Kafka topics across 120 partitions, scaled for 5x peak-season traffic.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Built a distributed inventory reservation service in Java using Kafka and Redis.",
+      "source_field": "jobs[1].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [
+     "stale"
+    ],
+    "rationale": "Met Bengaluru \"Bengaluru\", experience \"8\" years, Java and Kafka experience, and scalable systems, but flagged as stale."
+   },
+   {
+    "profile_id": "P0031",
+    "rank": 2,
+    "standing": "qualified",
+    "title": "Engineer II",
+    "city": "Bengaluru",
+    "strength": 0.0565486392327682,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "5",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Wrote high-throughput event consumers in Java 17 for a pub-sub log built on Apache Kafka, scaling matchmaking across a distributed fleet.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Wrote high-throughput event consumers in Java 17 for a pub-sub log built on Apache Kafka, scaling matchmaking across a distributed fleet.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Wrote high-throughput event consumers in Java 17 for a pub-sub log built on Apache Kafka, scaling matchmaking across a distributed fleet.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Met all must\u2011haves: Bengaluru \"Bengaluru\", experience \"5\" years, Java, Kafka, and scalable distributed systems."
+   },
+   {
+    "profile_id": "P0152",
+    "rank": 3,
+    "standing": "qualified",
+    "title": "Senior Backend Engineer",
+    "city": "Bengaluru",
+    "strength": 0.05577671978705976,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bangalore",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "6",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Designed an event-driven settlement system on Kafka Streams and Java 17, handling 40k transactions per second with exactly-once processing across a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Designed an event-driven settlement system on Kafka Streams and Java 17, handling 40k transactions per second with exactly-once processing across a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Designed an event-driven settlement system on Kafka Streams and Java 17, handling 40k transactions per second with exactly-once processing across a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Met all must\u2011haves: Bengaluru \"Bangalore\", experience \"6\" years, Java, Kafka, and scalable distributed systems."
+   },
+   {
+    "profile_id": "P0041",
+    "rank": 4,
+    "standing": "qualified",
+    "title": "Senior Software Engineer",
+    "city": "Bengaluru",
+    "strength": 0.014400979887601953,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "7",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Led the migration of payment services to Spring Boot microservices deployed across three availability zones.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Built Kafka pipelines processing 1M events/day for order tracking.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Led the migration of payment services to Spring Boot microservices deployed across three availability zones.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Met all must\u2011haves: Bengaluru \"Bengaluru\", experience \"7\" years, Java, Kafka, and scalable distributed systems."
+   },
+   {
+    "profile_id": "P0246",
+    "rank": 5,
+    "standing": "qualified",
+    "title": "Senior Software Engineer",
+    "city": "Bengaluru",
+    "strength": 0.012121436429880913,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru, Karnataka",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "6",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Built Java ingestion services publishing viewing events to Kafka and scaled the pipeline to 3 billion events per day on a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Built Java ingestion services publishing viewing events to Kafka and scaled the pipeline to 3 billion events per day on a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Built Java ingestion services publishing viewing events to Kafka and scaled the pipeline to 3 billion events per day on a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Met all must\u2011haves: Bengaluru \"Bengaluru\", experience \"6\" years, Java, Kafka, and scalable distributed systems."
+   }
+  ],
+  "provisional": [
+   {
+    "profile_id": "P0065",
+    "rank": 1,
+    "standing": "provisional",
+    "title": "Senior Software Engineer",
+    "city": "Bengaluru",
+    "strength": 0.30789929881297845,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "7",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Built Java Spring Boot services for retail billing and designed their horizontal scaling across a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Built Java Spring Boot services for retail billing and designed their horizontal scaling across a distributed cluster.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Kafka"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Met Bengaluru \"Bengaluru\", experience \"7\" years, Java and scalable systems; Kafka proficiency is unconfirmed."
+   },
+   {
+    "profile_id": "P0059",
+    "rank": 2,
+    "standing": "provisional",
+    "title": "Senior Software Engineer",
+    "city": "Bengaluru",
+    "strength": 0.21362181471849265,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Built Java services that stream patient appointment events through Kafka to a distributed notification system.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Built Java services that stream patient appointment events through Kafka to a distributed notification system.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Built Java services that stream patient appointment events through Kafka to a distributed notification system.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "5-8 years experience"
+    ],
+    "preferences_met": [],
+    "flags": [
+     "contradiction"
+    ],
+    "rationale": "Bengaluru \"Bengaluru\", Java, Kafka and scalable systems confirmed, but 5\u20118 years experience is unconfirmed; profile has a contradiction flag."
+   },
+   {
+    "profile_id": "P0077",
+    "rank": 3,
+    "standing": "provisional",
+    "title": "Senior Software Engineer",
+    "city": null,
+    "strength": 0.09558263723351389,
+    "evidence": [
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "7",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Built listing-update pipelines on Apache Kafka in Java, serving 8M updates a day across a distributed set of consumers.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Built listing-update pipelines on Apache Kafka in Java, serving 8M updates a day across a distributed set of consumers.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scalable distributed systems",
+      "quote": "Built listing-update pipelines on Apache Kafka in Java, serving 8M updates a day across a distributed set of consumers.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Bengaluru"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Met experience \"7\" years, Java, Kafka and scalable systems; Bengaluru location is unconfirmed."
+   },
+   {
+    "profile_id": "P0063",
+    "rank": 4,
+    "standing": "provisional",
+    "title": "Solutions Consultant",
+    "city": "Bengaluru",
+    "strength": 0.009145922052598784,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "8",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Built Kafka consumers in Java for the order pipeline.",
+      "source_field": "jobs[1].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Built Kafka consumers in Java for the order pipeline.",
+      "source_field": "jobs[1].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Scalable distributed systems"
+    ],
+    "preferences_met": [],
+    "flags": [
+     "stale"
+    ],
+    "rationale": "Met Bengaluru \"Bengaluru\", experience \"8\" years, Java and Kafka; scalable systems unconfirmed and profile flagged as stale."
+   },
+   {
+    "profile_id": "P0082",
+    "rank": 5,
+    "standing": "provisional",
+    "title": "Member of Technical Staff",
+    "city": "Bengaluru",
+    "strength": 5.816080718207893e-05,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "BLR",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "5-8 years experience",
+      "quote": "6",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Java",
+      "quote": "Built the bank's event streaming backbone on Confluent Platform in Java: producers, consumers and stream processors moving 500M records a day.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Kafka",
+      "quote": "Built the bank's event streaming backbone on Confluent Platform in Java: producers, consumers and stream processors moving 500M records a day.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Scalable distributed systems"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Bengaluru \"BLR\", experience \"6\" years, Java and Kafka confirmed; scalable systems unconfirmed."
+   },
+   {
+    "profile_id": "P0001",
+    "rank": 6,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.3040919597406149,
+    "evidence": [],
+    "unconfirmed": [
+     "Bengaluru",
+     "5-8 years experience",
+     "Java",
+     "Kafka",
+     "Scalable distributed systems"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves (Bengaluru, experience, Java, Kafka, scalable systems) are unconfirmed; need full verification."
+   },
+   {
+    "profile_id": "P0007",
+    "rank": 7,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 3.26713925186982e-05,
+    "evidence": [],
+    "unconfirmed": [
+     "Bengaluru",
+     "5-8 years experience",
+     "Java",
+     "Kafka",
+     "Scalable distributed systems"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves (Bengaluru, experience, Java, Kafka, scalable systems) are unconfirmed; need full verification."
+   },
+   {
+    "profile_id": "P0232",
+    "rank": 8,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.0,
+    "evidence": [],
+    "unconfirmed": [
+     "Bengaluru",
+     "5-8 years experience",
+     "Java",
+     "Kafka",
+     "Scalable distributed systems"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves (Bengaluru, experience, Java, Kafka, scalable systems) are unconfirmed; need full verification."
+   }
+  ],
+  "more_qualified_ids": [],
+  "unchecked_ids": [],
+  "assessed": 18,
+  "excluded": 5,
+  "exclusion_reasons": {
+   "adjacent_skill": 1,
+   "not_found": 2,
+   "recruiter_feedback": 1,
+   "weak_wording": 2
+  },
+  "stop_reason": "6 candidates meet every must-have",
+  "partial": false
+ },
+ "scenarios": null,
+ "feedback": [
+  {
+   "feedback_id": "ee149e5f-c1d4-4a61-8f86-8305ec2084ba",
+   "text": "Drop P0061, their Kafka work looks too shallow for this role. Prefer people from product companies.",
+   "effects": [
+    {
+     "kind": "drop",
+     "profile_id": "P0061",
+     "requirement_id": null,
+     "term": null,
+     "reason": "their Kafka work looks too shallow for this role"
+    },
+    {
+     "kind": "prefer",
+     "profile_id": null,
+     "requirement_id": "P1",
+     "term": null,
+     "reason": "Prefer people from product companies"
+    }
+   ],
+   "read_by": "llm"
+  }
+ ]
+}

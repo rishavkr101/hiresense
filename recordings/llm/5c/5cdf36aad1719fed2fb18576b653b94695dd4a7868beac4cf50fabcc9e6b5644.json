@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M6\",\"answer\":\"met\",\"quote\":\"First author of a study on low-bit attention kernels accepted at a major machine-learning conference in 2024.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The profile states they were first author of a study accepted at a major machine-learning conference, indicating a peer-reviewed research paper.\"}]}",
+  "tokens_in": 642,
+  "tokens_out": 388,
+  "stop": "complete"
+}

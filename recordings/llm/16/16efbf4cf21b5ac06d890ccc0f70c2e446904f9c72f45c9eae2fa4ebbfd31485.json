@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"unsure\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile mentions directing architecture for 12 teams but does not state managing a team of five or more for two years.\"},{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No mention of PCI-DSS compliance or related work.\"}]}",
+  "tokens_in": 642,
+  "tokens_out": 501,
+  "stop": "complete"
+}

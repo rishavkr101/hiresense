@@ -194,3 +194,66 @@ def test_keyword_baseline_says_met_for_any_mention() -> None:
     assert baseline.assess(_skill("Strong Kafka"), candidate).verdict is Verdict.MET
     unrelated = NORMALIZER.normalize(CandidateProfile.model_validate({"id": "P2"}))
     assert baseline.assess(_skill("Strong Kafka"), unrelated).verdict is Verdict.NOT_MET
+
+
+def test_a_requirement_naming_no_known_skill_needs_all_its_words() -> None:
+    """ "Android engineering" is not shown by "senior engineering roles"."""
+    jobs = [_job("Built sourcing pipelines for senior engineering roles.")]
+    assessment = _assess(_skill("Android engineering"), jobs=jobs)
+    assert assessment.verdict is Verdict.NOT_MET
+    assert assessment.not_met_reason is NotMetReason.NOT_FOUND
+
+
+def test_a_shortfall_other_jobs_could_cover_goes_to_the_second_opinion() -> None:
+    """Only one job uses the requirement's words, but a longer one may say it differently:
+    the missing years rest on wording, so the verdict is "not found", not "too few years"."""
+    jobs = [
+        _job("Ran campus hiring drives for software engineers.", start="2025-01"),
+        _job(
+            "Built sourcing pipelines for senior engineering roles.", start="2012-01", end="2024-12"
+        ),
+    ]
+    requirement = _skill("Hiring software engineers", category="other", min_value=3)
+    assessment = _assess(requirement, jobs=jobs)
+    assert assessment.verdict is Verdict.NOT_MET
+    assert assessment.not_met_reason is NotMetReason.NOT_FOUND
+
+
+@pytest.mark.parametrize(
+    ("requirement", "sentence"),
+    [
+        ("Has hired engineers", "Grew the team from 2 to 6 engineers through hiring."),
+        ("Technical recruiting", "Technical recruiter for platform teams since 2019."),
+        ("Shipped apps", "Shipped the app to 2M users."),
+    ],
+)
+def test_a_requirement_naming_no_known_skill_accepts_other_word_forms(
+    requirement: str, sentence: str
+) -> None:
+    assessment = _assess(_skill(requirement, category="other"), jobs=[_job(sentence)])
+    assert assessment.verdict is Verdict.MET
+
+
+def test_described_work_may_spread_over_two_sentences_of_one_job() -> None:
+    jobs = [_job("Leading 6 engineers on the acquiring platform. Grew the team through hiring.")]
+    assessment = _assess(_skill("Has hired engineers", category="other"), jobs=jobs)
+    assert assessment.verdict is Verdict.MET
+
+
+def test_words_from_different_jobs_do_not_combine() -> None:
+    jobs = [
+        _job("Built Android apps for retail.", start="2022-01"),
+        _job("Ran warehouse automation projects.", start="2018-01", end="2021-12"),
+    ]
+    assessment = _assess(_skill("Android warehouse", category="other"), jobs=jobs)
+    assert assessment.verdict is Verdict.NOT_MET
+
+
+def test_alternatives_in_a_requirement_need_only_one() -> None:
+    requirement = _skill(
+        "Background in backend, payroll, or systems administration", category="other"
+    )
+    met = _assess(requirement, jobs=[_job("Led systems administration for 400 Linux hosts.")])
+    missing = _assess(requirement, jobs=[_job("Ran the systems team for marketing.")])
+    assert met.verdict is Verdict.MET
+    assert missing.verdict is Verdict.NOT_MET

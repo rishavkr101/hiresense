@@ -63,8 +63,7 @@ _YEARS_MINIMUM = re.compile(
 )
 
 BLOCKING_QUESTIONS = (
-    "Which role is this: for example ML engineer, data scientist, data engineer, or LLM "
-    "application developer?",
+    "What role is this, and what will the person do day to day?",
     "Which city is the role in, or is remote work acceptable?",
     "What seniority or years of experience are you looking for?",
     "Which skills or tools are must-haves?",

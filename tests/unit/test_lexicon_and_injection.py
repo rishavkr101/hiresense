@@ -81,3 +81,12 @@ def test_injections_are_detected(detector: InjectionDetector, sentence: str) -> 
 )
 def test_ordinary_sentences_are_not_injections(detector: InjectionDetector, sentence: str) -> None:
     assert not detector.is_injection(sentence)
+
+
+def test_weak_wording_counts_only_when_it_qualifies_the_mention(lexicon: EvidenceLexicon) -> None:
+    near = TOKENIZER.tokenize("Familiar with Rust tooling")
+    far = TOKENIZER.tokenize(
+        "Shipped features in the learning Android app with 13k daily users, working in Kotlin."
+    )
+    assert lexicon.is_weak_before(near, near.index("rust"))
+    assert not lexicon.is_weak_before(far, far.index("kotlin"))

@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"option\":1,\"reason\":\"With only 2 qualified candidates and no further search strategies, making the 'Relevant background' requirement a preference could add 2 more qualified people, likely without compromising the core role.\"}",
+  "tokens_in": 803,
+  "tokens_out": 277,
+  "stop": "complete"
+}

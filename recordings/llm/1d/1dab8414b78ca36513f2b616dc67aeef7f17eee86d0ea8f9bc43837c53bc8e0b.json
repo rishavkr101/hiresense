@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile only mentions Python, Power BI, and SQL, with no evidence of Rust work.\"},{\"requirement_id\":\"M4\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No mention of CUDA or kernel optimization in any job description.\"},{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Candidate's work history describes data analytics tasks, not LLM inference serving.\"},{\"requirement_id\":\"M6\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"There is no reference to authored research papers or publications.\"}]}",
+  "tokens_in": 758,
+  "tokens_out": 323,
+  "stop": "complete"
+}

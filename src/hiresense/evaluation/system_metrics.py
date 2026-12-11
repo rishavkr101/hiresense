@@ -36,6 +36,7 @@ class SystemRun:
     shortlist: tuple[str, ...]
     provisional: tuple[str, ...]
     note: str = ""
+    unchecked: tuple[str, ...] = ()  # waiting for an LLM check: reported, not excluded
 
 
 @dataclass(frozen=True, slots=True)
@@ -66,7 +67,7 @@ def list_quality(run: SystemRun, grades: Mapping[str, int]) -> ListQuality:
     relevant = {pid for pid, grade in grades.items() if grade >= RELEVANT}
     good = {pid for pid, grade in grades.items() if grade >= STRONG_OR_QUALIFIED}
     assessed, qualified = set(run.assessed), set(run.qualified)
-    listed = set(run.qualified) | set(run.shortlist) | set(run.provisional)
+    listed = set(run.qualified) | set(run.shortlist) | set(run.provisional) | set(run.unchecked)
     order = [pid for pid in (*run.shortlist, *run.provisional) if pid in grades]
     shortlisted = [pid for pid in run.shortlist if pid in grades]
     return ListQuality(

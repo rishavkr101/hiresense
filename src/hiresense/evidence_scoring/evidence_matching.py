@@ -30,6 +30,7 @@ from hiresense.retrieval.skill_vocabulary import (
     SkillVocabulary,
     contains_any,
     phrase_spans,
+    word_stem,
 )
 from hiresense.safety import InjectionDetector
 
@@ -97,6 +98,7 @@ class EvidenceFindings:
     evidence_months: int  # months in jobs whose text shows the skill, each job counted once
     evidence_dates_complete: bool  # every such job has valid dates, so the months are exact
     stale: bool
+    described_months: int = 0  # months in all dated jobs that have a description
 
     def evidence(self) -> list[SentenceMatch]:
         """Evidence sentences, best first: job text, then the stronger action word."""
@@ -107,6 +109,18 @@ class EvidenceFindings:
 
     def first(self, condition: Callable[[SentenceMatch], bool]) -> SentenceMatch | None:
         return next((m for m in self.matches if condition(m)), None)
+
+
+def _all_word_spans(
+    tokens: Sequence[str], words: Sequence[str], job_words: set[str] | frozenset[str]
+) -> list[tuple[int, int]]:
+    """Where the requirement's words sit in the sentence, in any form, provided the
+    sentence and the rest of its job's description together contain all of them; none
+    otherwise. The sentence must hold at least one, so the quote shows part of the work."""
+    wanted = {word_stem(word) for word in words}
+    spans = [(i, i + 1) for i, token in enumerate(tokens) if word_stem(token) in wanted]
+    found = {word_stem(tokens[start]) for start, _ in spans} | (job_words & wanted)
+    return spans if spans and found == wanted else []
 
 
 class EvidenceMatcher:
@@ -133,6 +147,13 @@ class EvidenceMatcher:
         required_team_size = _required_team_size(requirement_text)
         prepared = self._prepare(candidate)
 
+        # The words of each job's description, in common form: a described piece of work
+        # ("has hired engineers") may spread over two sentences of the same job.
+        job_words: dict[int, set[str]] = {}
+        for unit, tokens in zip(prepared.units, prepared.tokens, strict=True):
+            if unit.job_index is not None and unit.source is UnitSource.JOB_DESCRIPTION:
+                job_words.setdefault(unit.job_index, set()).update(map(word_stem, tokens))
+
         matches: list[SentenceMatch] = []
         injected_mention = False
         for unit, tokens, injected in zip(
@@ -141,7 +162,8 @@ class EvidenceMatcher:
             if injected:
                 injected_mention = injected_mention or contains_any(tokens, terms.matching)
                 continue
-            matches.append(self._match(unit, tokens, terms, candidate, required_team_size))
+            context = job_words.get(unit.job_index, set()) if unit.job_index is not None else set()
+            matches.append(self._match(unit, tokens, terms, candidate, required_team_size, context))
 
         work_evidence = [m for m in matches if m.is_evidence and m.in_work_text]
         # Each job counts once, however many of its sentences show the skill.
@@ -157,6 +179,14 @@ class EvidenceMatcher:
             required_months=None if min_years is None else math.ceil(min_years * 12),
             evidence_months=sum(months or 0 for months in months_by_job.values()),
             evidence_dates_complete=all(months is not None for months in months_by_job.values()),
+            described_months=sum(
+                months or 0
+                for months in {
+                    m.unit.job_index: m.job_months
+                    for m in matches
+                    if m.unit.source is UnitSource.JOB_DESCRIPTION
+                }.values()
+            ),
             stale=most_recent is not None and most_recent > STALE_AFTER_MONTHS,
         )
 
@@ -167,9 +197,20 @@ class EvidenceMatcher:
         terms: RequirementTerms,
         candidate: NormalizedProfile,
         required_team_size: int | None,
+        job_words: set[str] | frozenset[str] = frozenset(),
     ) -> SentenceMatch:
-        spans = [span for phrase in terms.matching for span in phrase_spans(tokens, phrase)]
+        if terms.word_alternatives:
+            spans = [
+                span
+                for words in terms.word_alternatives
+                for span in _all_word_spans(tokens, words, job_words)
+            ]
+        else:
+            spans = [span for phrase in terms.matching for span in phrase_spans(tokens, phrase)]
         mentions = any(not self._lexicon.is_negated(tokens, start) for start, _ in spans)
+        # Weak only when the weak words qualify the mention ("familiar with Rust"), not when
+        # they sit elsewhere in the sentence ("the learning app ... in Kotlin").
+        weak = bool(spans) and all(self._lexicon.is_weak_before(tokens, s) for s, _ in spans)
         team_size = _stated_team_size(unit.text) if required_team_size is not None else None
         if team_size is not None and unit.source in WORK_SOURCES:
             mentions = True  # "Manage 8 engineers" is people management without the word
@@ -185,7 +226,7 @@ class EvidenceMatcher:
             mentions=mentions,
             adjacent=contains_any(tokens, terms.adjacent),
             unverified=contains_any(tokens, terms.unverified),
-            weak=self._lexicon.is_weak(tokens),
+            weak=weak,
             action=self._lexicon.action_strength(tokens),
             team_size=team_size,
             job_months=job_months,

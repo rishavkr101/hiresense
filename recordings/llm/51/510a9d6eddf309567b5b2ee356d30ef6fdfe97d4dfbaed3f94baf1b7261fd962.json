@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\n  \"checks\": [\n    {\n      \"requirement_id\": \"M3\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"The profile describes product design work and contains no mention of Rust or production systems.\"\n    },\n    {\n      \"requirement_id\": \"M4\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"There is no evidence of CUDA kernel development or optimization in the candidate's history.\"\n    },\n    {\n      \"requirement_id\": \"M5\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"The candidate's experience is in design, with no reference to LLM inference serving or scaling pipelines.\"\n    },\n    {\n      \"requirement_id\": \"M6\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"The profile does not mention any authored peer‑reviewed research papers.\"\n    }\n  ]\n}",
+  "tokens_in": 753,
+  "tokens_out": 347,
+  "stop": "complete"
+}

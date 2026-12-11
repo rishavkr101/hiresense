@@ -112,6 +112,12 @@ def test_city_or_remote_in_the_country_does_not_filter_on_city() -> None:
     assert not plan.filters.include_remote
 
 
+def test_a_country_with_no_city_does_not_filter_on_city() -> None:
+    anywhere = (_requirement("M1", "location", "Based in India"), *B4[2:])
+
+    assert STRATEGIES.plan(Strategy.STRICT, anywhere).filters.cities == ()
+
+
 def test_one_city_still_filters_on_that_city() -> None:
     plan = STRATEGIES.plan(Strategy.STRICT, B4)
 
@@ -209,13 +215,12 @@ def test_a_thin_round_moves_one_rung_up(last: Strategy, following: Strategy) -> 
     assert step.strategy is following
 
 
-def test_any_untried_rung_and_finishing_are_on_the_menu() -> None:
+def test_any_untried_rung_is_on_the_menu_but_not_finishing_while_search_is_open() -> None:
     menu = PLANNER.menu(_memory(_observation(Strategy.STRICT, hits=3, viable=1)), B4, {})
 
     assert [o.label() for o in menu.options] == [
         "search with S1_expand_terms",
         "search with S2_meaning",
-        "finish and draft the shortlist",
     ]
 
 

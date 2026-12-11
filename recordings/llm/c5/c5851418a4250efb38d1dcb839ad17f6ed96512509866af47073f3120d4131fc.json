@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\n  \"checks\": [\n    {\n      \"requirement_id\": \"M3\",\n      \"answer\": \"met\",\n      \"quote\": \"Built Kubeflow pipelines and an MLflow model registry; automated model deployment and drift monitoring.\",\n      \"source_field\": \"jobs[0].description\",\n      \"reason\": \"The description shows experience building pipelines and automating deployments, which aligns with backend/DevOps work.\"\n    },\n    {\n      \"requirement_id\": \"M4\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"The profile does not mention Linux, command‑line work, or system‑administration tasks.\"\n    },\n    {\n      \"requirement_id\": \"M6\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"There is no evidence of responding to production incidents, triaging, or writing post‑mortems.\"\n    }\n  ]\n}",
+  "tokens_in": 605,
+  "tokens_out": 572,
+  "stop": "complete"
+}

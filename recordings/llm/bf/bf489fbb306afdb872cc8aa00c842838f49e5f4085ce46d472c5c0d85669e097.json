@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"option\":2,\"reason\":\"Only one qualified candidate after expanding terms, so we need a broader meaning-based search to increase the qualified pool.\"}",
+  "tokens_in": 746,
+  "tokens_out": 144,
+  "stop": "complete"
+}

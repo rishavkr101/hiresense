@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from enum import StrEnum
 from pathlib import Path
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import Field, PositiveFloat, PositiveInt, SecretStr, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -48,6 +48,11 @@ class Settings(BaseSettings):
     llm_provider: LLMProvider = LLMProvider.ANTHROPIC
     llm_model: str = "claude-opus-5-5"
     llm_base_url: str | None = None  # required for openai_compatible; unused for anthropic
+    # openai_compatible only: "json_schema" (strict, the default) or "json_object" for hosts
+    # that offer only plain JSON mode.
+    llm_json_mode: Literal["json_schema", "json_object"] = "json_schema"
+    # OpenRouter only: hosts allowed to serve the model, comma-separated (e.g. "Groq").
+    llm_provider_order: str = ""
     llm_api_key: SecretStr | None = None
     llm_cache_dir: Path = Path(".cache/llm")  # recorded responses: the cache, and replay mode
     # Live mode: answer a repeated request from its recording. Off for measurements, so every

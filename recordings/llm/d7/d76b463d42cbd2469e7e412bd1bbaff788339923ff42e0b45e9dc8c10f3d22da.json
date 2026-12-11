@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"effects\":[{\"kind\":\"drop\",\"profile_id\":\"P0061\",\"requirement_id\":null,\"term\":null,\"reason\":\"their Kafka work looks too shallow for this role\"},{\"kind\":\"prefer\",\"profile_id\":null,\"requirement_id\":\"P1\",\"term\":null,\"reason\":\"Prefer people from product companies\"}]}",
+  "tokens_in": 1102,
+  "tokens_out": 278,
+  "stop": "complete"
+}

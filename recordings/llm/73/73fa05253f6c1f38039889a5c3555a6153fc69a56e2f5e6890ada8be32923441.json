@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Head of a payments group of 7 engineers: hired four of them, ran their one-to-ones and yearly reviews.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The description shows they led a group of 7 engineers, satisfying the 5+ team size requirement for over two years.\"}]}",
+  "tokens_in": 635,
+  "tokens_out": 397,
+  "stop": "complete"
+}

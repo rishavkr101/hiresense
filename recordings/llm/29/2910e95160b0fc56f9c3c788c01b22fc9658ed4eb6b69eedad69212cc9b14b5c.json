@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"unsure\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No evidence of team management is provided.\"},{\"requirement_id\":\"M5\",\"answer\":\"unsure\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile does not mention PCI-DSS knowledge.\"},{\"requirement_id\":\"P2\",\"answer\":\"unsure\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No mention of Kubernetes experience is found.\"}]}",
+  "tokens_in": 686,
+  "tokens_out": 436,
+  "stop": "complete"
+}

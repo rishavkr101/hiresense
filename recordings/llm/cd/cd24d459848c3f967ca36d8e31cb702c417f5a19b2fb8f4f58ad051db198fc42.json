@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Systems Administrator\",\"source_field\":\"jobs[0].title\",\"reason\":\"Title shows systems administration experience\"},{\"requirement_id\":\"M4\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No Linux experience is mentioned in the profile\"}]}",
+  "tokens_in": 586,
+  "tokens_out": 503,
+  "stop": "complete"
+}

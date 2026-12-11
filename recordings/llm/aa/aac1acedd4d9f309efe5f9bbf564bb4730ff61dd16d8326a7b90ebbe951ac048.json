@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile only mentions maintaining Java batch jobs and no machine-learning or LLM work.\"}]}",
+  "tokens_in": 566,
+  "tokens_out": 258,
+  "stop": "complete"
+}

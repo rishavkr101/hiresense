@@ -14,6 +14,7 @@ from hiresense.llm import (
     ChatMessage,
     ChatRequest,
     CompletionStop,
+    JsonMode,
     ModelPrice,
     OpenAICompatibleClient,
     PriceTable,
@@ -149,7 +150,7 @@ class FakeOpenAICompletions:
         )
 
 
-def _openai(completions: FakeOpenAICompletions) -> OpenAICompatibleClient:
+def _openai(completions: FakeOpenAICompletions, **options: Any) -> OpenAICompatibleClient:
     sdk = SimpleNamespace(chat=SimpleNamespace(completions=completions))
     return OpenAICompatibleClient(
         "key",
@@ -158,6 +159,7 @@ def _openai(completions: FakeOpenAICompletions) -> OpenAICompatibleClient:
         timeout_seconds=5,
         network_retries=0,
         sdk_client=sdk,  # type: ignore[arg-type]
+        **options,
     )
 
 
@@ -176,6 +178,28 @@ def test_openai_compatible_requests_a_strict_json_schema() -> None:
         200,
         30,
     )
+
+
+def test_openai_compatible_plain_json_mode_puts_the_schema_in_the_instructions() -> None:
+    completions = FakeOpenAICompletions()
+
+    _openai(completions, json_mode=JsonMode.JSON_OBJECT).complete(REQUEST)
+
+    sent = completions.kwargs
+    assert sent["response_format"] == {"type": "json_object"}
+    assert sent["messages"][0]["content"].startswith("Be exact.")
+    assert '"count"' in sent["messages"][0]["content"]
+
+
+def test_openai_compatible_pins_the_hosts_with_no_fallback() -> None:
+    completions = FakeOpenAICompletions()
+
+    _openai(completions, provider_order=("Groq",)).complete(REQUEST)
+    pinned = completions.kwargs["extra_body"]
+    _openai(completions).complete(REQUEST)
+
+    assert pinned == {"provider": {"order": ["Groq"], "allow_fallbacks": False}}
+    assert completions.kwargs["extra_body"] is None
 
 
 def test_openai_compatible_marks_a_cut_off_reply() -> None:

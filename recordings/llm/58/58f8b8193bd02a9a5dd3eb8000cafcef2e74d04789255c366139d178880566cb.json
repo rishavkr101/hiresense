@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Lead incident management for a hosting platform serving 50k customers; built Linux capacity tooling in Python; cut MTTR by 45%.\",\"source_field\":\"jobs[0].description\",\"reason\":\"Demonstrates professional experience in incident management, Linux tooling, and automation, which are core DevOps and systems administration tasks.\"}]}",
+  "tokens_in": 618,
+  "tokens_out": 420,
+  "stop": "complete"
+}

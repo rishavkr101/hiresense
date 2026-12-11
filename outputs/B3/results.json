@@ -1,0 +1,601 @@
+{
+ "run_id": "run_78dcd562a1474f01945690e683ca5e12",
+ "status": "saved",
+ "results": {
+  "members": [
+   {
+    "profile_id": "P0080",
+    "rank": 1,
+    "standing": "qualified",
+    "title": "Engineering Manager",
+    "city": "Pune",
+    "strength": 0.07540213627678337,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Pune or remote India",
+      "quote": "Pune",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "Total experience >=8 years",
+      "quote": "12",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "2+ years managing a team of 5+",
+      "quote": "Managed a team of 9 engineers building the card payments platform in Java.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Proficiency in Go or Java",
+      "quote": "Managed a team of 9 engineers building the card payments platform in Java.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "PCI-DSS compliance knowledge",
+      "quote": "Led PCI-DSS Level 1 certification and quarterly audits.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "P2",
+      "requirement": "Kubernetes experience",
+      "quote": "Built loan disbursement services in Java and Spring Boot on Kubernetes.",
+      "source_field": "jobs[1].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [
+     "Fintech background",
+     "Hiring experience",
+     "Payments platform experience"
+    ],
+    "flags": [],
+    "rationale": "All required criteria are met: location \"Pune\", experience \"12\" years, team \"Managed a team of 9 engineers building the card payments platform in Java.\", Java proficiency, PCI-DSS knowledge, Kubernetes experience."
+   }
+  ],
+  "provisional": [
+   {
+    "profile_id": "P0170",
+    "rank": 1,
+    "standing": "provisional",
+    "title": "Engineering Manager",
+    "city": null,
+    "strength": 0.035438636724444306,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Pune or remote India",
+      "quote": "Remote, India",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "Total experience >=8 years",
+      "quote": "10",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "2+ years managing a team of 5+",
+      "quote": "Lead a team of 7 engineers that owns the payment gateway written in Go.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Proficiency in Go or Java",
+      "quote": "Lead a team of 7 engineers that owns the payment gateway written in Go.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "PCI-DSS compliance knowledge",
+      "quote": "Own the PCI-DSS controls for the cardholder data environment and the annual QSA audit.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Kubernetes experience"
+    ],
+    "preferences_met": [
+     "Fintech background",
+     "Hiring experience",
+     "Payments platform experience"
+    ],
+    "flags": [],
+    "rationale": "Location \"Remote, India\", experience \"10\", team \"Lead a team of 7 engineers that owns the payment gateway written in Go.\", Go proficiency, PCI-DSS knowledge are met; Kubernetes experience is unconfirmed and should be verified."
+   },
+   {
+    "profile_id": "P0198",
+    "rank": 2,
+    "standing": "provisional",
+    "title": "Senior Java Developer",
+    "city": "Chennai",
+    "strength": 0.023097564553513028,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Pune or remote India",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "Total experience >=8 years",
+      "quote": "15",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Proficiency in Go or Java",
+      "quote": "Senior Java Developer",
+      "source_field": "jobs[0].title",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "2+ years managing a team of 5+",
+     "PCI-DSS compliance knowledge",
+     "Kubernetes experience"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Location \"Chennai\" and experience \"15\" years, Java proficiency \"Senior Java Developer\" are met; 2+ years managing a team, PCI-DSS knowledge, and Kubernetes experience are unconfirmed and need checking."
+   },
+   {
+    "profile_id": "P0063",
+    "rank": 3,
+    "standing": "provisional",
+    "title": "Solutions Consultant",
+    "city": "Bengaluru",
+    "strength": 0.0019274558781207673,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Pune or remote India",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "Total experience >=8 years",
+      "quote": "8",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Proficiency in Go or Java",
+      "quote": "Built Kafka consumers in Java for the order pipeline.",
+      "source_field": "jobs[1].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "2+ years managing a team of 5+",
+     "PCI-DSS compliance knowledge",
+     "Kubernetes experience"
+    ],
+    "preferences_met": [],
+    "flags": [
+     "stale"
+    ],
+    "rationale": "Location \"Bengaluru\" and experience \"8\" years, Java proficiency \"Built Kafka consumers in Java for the order pipeline.\" are met; team management, PCI-DSS knowledge, and Kubernetes experience are unconfirmed; flag: stale."
+   },
+   {
+    "profile_id": "P0001",
+    "rank": 4,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.018121948136224794,
+    "evidence": [],
+    "unconfirmed": [
+     "Location: Pune or remote India",
+     "Total experience >=8 years",
+     "2+ years managing a team of 5+",
+     "Proficiency in Go or Java",
+     "PCI-DSS compliance knowledge",
+     "Kubernetes experience"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All required criteria are unconfirmed: location, total experience, team management, Go/Java proficiency, PCI-DSS knowledge, and Kubernetes experience need verification."
+   },
+   {
+    "profile_id": "P0007",
+    "rank": 5,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 7.786494850980999e-05,
+    "evidence": [],
+    "unconfirmed": [
+     "Location: Pune or remote India",
+     "Total experience >=8 years",
+     "2+ years managing a team of 5+",
+     "Proficiency in Go or Java",
+     "PCI-DSS compliance knowledge",
+     "Kubernetes experience"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All required criteria are unconfirmed: location, total experience, team management, Go/Java proficiency, PCI-DSS knowledge, and Kubernetes experience need verification."
+   },
+   {
+    "profile_id": "P0232",
+    "rank": 6,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.0,
+    "evidence": [],
+    "unconfirmed": [
+     "Location: Pune or remote India",
+     "Total experience >=8 years",
+     "2+ years managing a team of 5+",
+     "Proficiency in Go or Java",
+     "PCI-DSS compliance knowledge",
+     "Kubernetes experience"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All required criteria are unconfirmed: location, total experience, team management, Go/Java proficiency, PCI-DSS knowledge, and Kubernetes experience need verification."
+   }
+  ],
+  "more_qualified_ids": [],
+  "unchecked_ids": [
+   "P0056",
+   "P0133",
+   "P0160",
+   "P0011",
+   "P0206",
+   "P0094",
+   "P0099",
+   "P0122",
+   "P0116",
+   "P0043",
+   "P0119",
+   "P0162",
+   "P0060",
+   "P0121",
+   "P0108",
+   "P0038",
+   "P0164",
+   "P0142",
+   "P0062",
+   "P0204",
+   "P0125",
+   "P0235",
+   "P0079",
+   "P0058",
+   "P0217",
+   "P0157",
+   "P0107",
+   "P0073",
+   "P0051",
+   "P0025",
+   "P0037",
+   "P0175",
+   "P0014",
+   "P0057",
+   "P0145",
+   "P0071",
+   "P0143",
+   "P0159",
+   "P0113",
+   "P0109",
+   "P0237",
+   "P0092",
+   "P0112",
+   "P0236",
+   "P0229",
+   "P0104",
+   "P0176",
+   "P0167",
+   "P0029",
+   "P0151",
+   "P0134",
+   "P0086",
+   "P0005",
+   "P0233",
+   "P0105",
+   "P0179",
+   "P0085",
+   "P0013",
+   "P0187",
+   "P0205",
+   "P0053",
+   "P0096",
+   "P0097",
+   "P0008",
+   "P0135",
+   "P0169",
+   "P0123",
+   "P0153",
+   "P0197",
+   "P0172",
+   "P0054",
+   "P0203",
+   "P0150"
+  ],
+  "assessed": 92,
+  "excluded": 12,
+  "exclusion_reasons": {
+   "not_found": 30
+  },
+  "stop_reason": "every search strategy has been tried",
+  "partial": false
+ },
+ "scenarios": {
+  "requirement_id": "P2",
+  "requirement": "Kubernetes experience",
+  "decision": "approved",
+  "strict": {
+   "name": "A: 'Kubernetes experience' as a must-have",
+   "must_haves": [
+    "Location: Pune or remote India",
+    "Total experience >=8 years",
+    "2+ years managing a team of 5+",
+    "Proficiency in Go or Java",
+    "PCI-DSS compliance knowledge",
+    "Kubernetes experience"
+   ],
+   "qualified": [
+    "P0080"
+   ],
+   "provisional": [
+    "P0056",
+    "P0133",
+    "P0160",
+    "P0170",
+    "P0011",
+    "P0206",
+    "P0094",
+    "P0099",
+    "P0122",
+    "P0116",
+    "P0001",
+    "P0007",
+    "P0232",
+    "P0043",
+    "P0198",
+    "P0119",
+    "P0162",
+    "P0060",
+    "P0121",
+    "P0108",
+    "P0038",
+    "P0164",
+    "P0142",
+    "P0062",
+    "P0204",
+    "P0125",
+    "P0235",
+    "P0079",
+    "P0063",
+    "P0058",
+    "P0217",
+    "P0157",
+    "P0107",
+    "P0073",
+    "P0051",
+    "P0025",
+    "P0037",
+    "P0175",
+    "P0014",
+    "P0057",
+    "P0145",
+    "P0071",
+    "P0143",
+    "P0159",
+    "P0113",
+    "P0109",
+    "P0237",
+    "P0092",
+    "P0112",
+    "P0236",
+    "P0229",
+    "P0104",
+    "P0176",
+    "P0167",
+    "P0029",
+    "P0151",
+    "P0134",
+    "P0086",
+    "P0005",
+    "P0233",
+    "P0105",
+    "P0179",
+    "P0085",
+    "P0013",
+    "P0187",
+    "P0205",
+    "P0053",
+    "P0096",
+    "P0097",
+    "P0008",
+    "P0135",
+    "P0169",
+    "P0123",
+    "P0153",
+    "P0197",
+    "P0172",
+    "P0054",
+    "P0203",
+    "P0150"
+   ]
+  },
+  "relaxed": {
+   "name": "B: 'Kubernetes experience' as a preference",
+   "must_haves": [
+    "Location: Pune or remote India",
+    "Total experience >=8 years",
+    "2+ years managing a team of 5+",
+    "Proficiency in Go or Java",
+    "PCI-DSS compliance knowledge"
+   ],
+   "qualified": [
+    "P0133",
+    "P0160",
+    "P0170",
+    "P0080",
+    "P0094",
+    "P0116"
+   ],
+   "provisional": [
+    "P0056",
+    "P0011",
+    "P0206",
+    "P0099",
+    "P0122",
+    "P0001",
+    "P0007",
+    "P0232",
+    "P0043",
+    "P0198",
+    "P0119",
+    "P0162",
+    "P0060",
+    "P0121",
+    "P0108",
+    "P0038",
+    "P0164",
+    "P0142",
+    "P0062",
+    "P0204",
+    "P0125",
+    "P0235",
+    "P0079",
+    "P0063",
+    "P0058",
+    "P0217",
+    "P0157",
+    "P0107",
+    "P0073",
+    "P0051",
+    "P0025",
+    "P0037",
+    "P0175",
+    "P0014",
+    "P0057",
+    "P0145",
+    "P0071",
+    "P0143",
+    "P0159",
+    "P0113",
+    "P0109",
+    "P0237",
+    "P0092",
+    "P0112",
+    "P0236",
+    "P0229",
+    "P0104",
+    "P0176",
+    "P0167",
+    "P0029",
+    "P0151",
+    "P0134",
+    "P0086",
+    "P0005",
+    "P0233",
+    "P0105",
+    "P0179",
+    "P0085",
+    "P0013",
+    "P0187",
+    "P0205",
+    "P0053",
+    "P0096",
+    "P0097",
+    "P0008",
+    "P0135",
+    "P0169",
+    "P0123",
+    "P0153",
+    "P0197",
+    "P0172",
+    "P0054",
+    "P0203",
+    "P0150"
+   ]
+  },
+  "in_both": [
+   "P0080"
+  ],
+  "only_relaxed": [
+   "P0133",
+   "P0160",
+   "P0170",
+   "P0094",
+   "P0116"
+  ],
+  "trade_offs": [
+   {
+    "profile_id": "P0133",
+    "gives_up": "Kubernetes experience",
+    "verdict": "unknown",
+    "reason": null
+   },
+   {
+    "profile_id": "P0160",
+    "gives_up": "Kubernetes experience",
+    "verdict": "unknown",
+    "reason": null
+   },
+   {
+    "profile_id": "P0170",
+    "gives_up": "Kubernetes experience",
+    "verdict": "unknown",
+    "reason": null
+   },
+   {
+    "profile_id": "P0094",
+    "gives_up": "Kubernetes experience",
+    "verdict": "unknown",
+    "reason": null
+   },
+   {
+    "profile_id": "P0116",
+    "gives_up": "Kubernetes experience",
+    "verdict": "unknown",
+    "reason": null
+   }
+  ],
+  "summary": "With 'Kubernetes experience' as a must-have, 1 qualify; as a preference, 6 do (5 more, each without confirmed evidence of it). The recruiter approved the change."
+ },
+ "feedback": [
+  {
+   "feedback_id": "12621fe4-417b-4f51-85fe-f0dd168e0af0",
+   "text": "These look reasonable, but I'd really like people who have run payments services on Kubernetes. Make Kubernetes mandatory.",
+   "effects": [
+    {
+     "kind": "propose_must",
+     "profile_id": null,
+     "requirement_id": "P2",
+     "term": null,
+     "reason": "These look reasonable, but I'd really like people who have run payments services on Kubernetes. Make Kubernetes mandatory."
+    }
+   ],
+   "read_by": "llm"
+  }
+ ]
+}

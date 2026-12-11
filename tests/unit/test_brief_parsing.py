@@ -164,15 +164,46 @@ def test_answers_that_break_a_rule_are_rejected_with_the_reason(
     assert problem in str(error.value)
 
 
-def test_no_skill_must_have_makes_the_brief_blocking_whatever_the_model_says() -> None:
+def test_without_a_must_have_to_judge_the_brief_is_blocking_whatever_the_model_says() -> None:
     draft = _draft(
-        _requirement(category="other", text="Smart and fast", source_quote="smart and move fast")
+        _requirement(
+            category="location", text="Based in Bengaluru", source_quote="smart and move fast"
+        )
     )
 
     parsed = TASK.interpret(draft, BRIEFS["B2"])
 
     assert parsed.blocking
     assert parsed.clarifying_questions == BLOCKING_QUESTIONS
+
+
+def test_the_model_may_ask_when_the_role_itself_is_unclear() -> None:
+    draft = _draft(
+        _requirement(category="other", text="Smart and fast", source_quote="smart and move fast"),
+        blocking=True,
+    )
+
+    assert TASK.interpret(draft, BRIEFS["B2"]).blocking
+
+
+def test_a_clear_brief_for_a_described_role_is_not_blocking() -> None:
+    """A technical recruiter is described work ("other"), not a tool: still a clear brief."""
+    brief = "Technical recruiter in Bengaluru with 3+ years of hiring software engineers."
+    draft = _draft(
+        _requirement(
+            category="other",
+            text="3+ years hiring software engineers",
+            source_quote="3+ years of hiring software engineers",
+        )
+    )
+
+    assert not TASK.interpret(draft, brief).blocking
+
+
+def test_the_default_questions_name_no_particular_role() -> None:
+    text = " ".join(BLOCKING_QUESTIONS).lower()
+    assert "ml engineer" not in text
+    assert "data scientist" not in text
 
 
 def _answered_b2() -> str:
@@ -249,6 +280,33 @@ def test_an_exclusion_inside_a_definition_is_fine() -> None:
     )
 
     assert not TASK.interpret(draft, _answered_b2()).blocking
+
+
+def test_a_requirement_the_recruiter_stated_in_an_answer_is_a_must_have() -> None:
+    """Live finding: the model filed the role the recruiter described as merely inferred,
+    so the answered brief looked like it had nothing to search for."""
+    draft = _draft(
+        _requirement(category="location", text="Bengaluru", source_quote="Bengaluru only."),
+        _requirement(
+            kind="inferred",
+            category="other",
+            text="Builds ML/LLM features and ships them to production",
+            source_quote="builds machine-learning or LLM-powered features",
+        ),
+        _requirement(
+            kind="inferred", category="other", text="Moves fast", source_quote="move fast"
+        ),
+        blocking=True,
+    )
+
+    parsed = TASK.interpret(draft, _answered_b2())
+
+    stated = [r for r in parsed.requirements if r.text.startswith("Builds")]
+    assert (stated[0].id, stated[0].kind) == ("M2", RequirementKind.MUST)
+    assert stated[0].source is RequirementSource.CLARIFICATION
+    inferred = [r for r in parsed.requirements if r.text == "Moves fast"]
+    assert inferred[0].kind is RequirementKind.INFERRED  # quoted from the brief, not an answer
+    assert not parsed.blocking
 
 
 def test_once_answered_a_brief_with_only_facts_is_still_blocking() -> None:

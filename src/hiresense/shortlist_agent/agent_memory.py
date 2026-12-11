@@ -100,6 +100,9 @@ class DraftShortlist(BaseModel):
     members: tuple[ShortlistEntry, ...]
     provisional: tuple[ShortlistEntry, ...]
     more_qualified_ids: tuple[str, ...] = ()  # qualified, but beyond the five
+    # Kept out only by a "not found" the LLM did not get to check (limit reached, or no
+    # LLM): not excluded and not provisional. A person can ask for them to be checked.
+    unchecked_ids: tuple[str, ...] = ()
     assessed: int
     excluded: int
     exclusion_reasons: dict[str, int] = {}

@@ -1,0 +1,232 @@
+{
+ "run_id": "run_3a08984d22ae4b4f960beb4aba69c7d8",
+ "status": "saved",
+ "results": {
+  "members": [
+   {
+    "profile_id": "P0182",
+    "rank": 1,
+    "standing": "qualified",
+    "title": "AI Engineer",
+    "city": "Bengaluru",
+    "strength": 0.0002812253256777576,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "4",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Build and ship ML/LLM-powered features",
+      "quote": "Built a retrieval-augmented support assistant with LangChain, OpenAI APIs and pgvector, cutting ticket volume by 22%.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Meets Bengaluru location (\"Bengaluru\"), 4 years experience (\"4\"), and built a retrieval-augmented support assistant with LangChain, OpenAI APIs and pgvector, cutting ticket volume by 22%."
+   },
+   {
+    "profile_id": "P0015",
+    "rank": 2,
+    "standing": "qualified",
+    "title": "Staff Engineer, ML Systems",
+    "city": "Bengaluru",
+    "strength": 0.00015816783952405416,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "13",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Build and ship ML/LLM-powered features",
+      "quote": "Built a Rust inference server and hand-tuned CUDA kernels for LLM serving at 50k requests per second.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Meets Bengaluru location (\"Bengaluru\"), 13 years experience (\"13\"), and built a Rust inference server and hand\u2011tuned CUDA kernels for LLM serving at 50k requests per second."
+   },
+   {
+    "profile_id": "P0250",
+    "rank": 3,
+    "standing": "qualified",
+    "title": "Computer Vision Engineer",
+    "city": "Bengaluru",
+    "strength": 0.00010915619733724994,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "6",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Build and ship ML/LLM-powered features",
+      "quote": "Built PyTorch models for parcel damage detection and deployed them on edge devices with TensorRT.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Meets Bengaluru location (\"Bengaluru\"), 6 years experience (\"6\"), and built PyTorch models for parcel damage detection deployed on edge devices with TensorRT."
+   }
+  ],
+  "provisional": [
+   {
+    "profile_id": "P0247",
+    "rank": 1,
+    "standing": "provisional",
+    "title": "Data Scientist",
+    "city": "Bengaluru",
+    "strength": 0.00044527549042276747,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Bengaluru",
+      "quote": "Bengaluru",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "5",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Build and ship ML/LLM-powered features"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Bengaluru location (\"Bengaluru\") and 5 years experience (\"5\") are confirmed; building ML/LLM\u2011powered features is unconfirmed, needs verification."
+   },
+   {
+    "profile_id": "P0007",
+    "rank": 2,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.00024614670468003035,
+    "evidence": [],
+    "unconfirmed": [
+     "Bengaluru",
+     "3+ years experience",
+     "Build and ship ML/LLM-powered features"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Bengaluru, 3+ years experience, and ML/LLM\u2011powered feature building are all unconfirmed; require confirmation."
+   },
+   {
+    "profile_id": "P0001",
+    "rank": 3,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.00016302808068910222,
+    "evidence": [],
+    "unconfirmed": [
+     "Bengaluru",
+     "3+ years experience",
+     "Build and ship ML/LLM-powered features"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Bengaluru, 3+ years experience, and ML/LLM\u2011powered feature building are all unconfirmed; require confirmation."
+   },
+   {
+    "profile_id": "P0232",
+    "rank": 4,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.0,
+    "evidence": [],
+    "unconfirmed": [
+     "Bengaluru",
+     "3+ years experience",
+     "Build and ship ML/LLM-powered features"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Bengaluru, 3+ years experience, and ML/LLM\u2011powered feature building are all unconfirmed; require confirmation."
+   }
+  ],
+  "more_qualified_ids": [],
+  "unchecked_ids": [
+   "P0151",
+   "P0010",
+   "P0050",
+   "P0190",
+   "P0161",
+   "P0070",
+   "P0034",
+   "P0202",
+   "P0028",
+   "P0100",
+   "P0033",
+   "P0051",
+   "P0027",
+   "P0106",
+   "P0156",
+   "P0236",
+   "P0163",
+   "P0092",
+   "P0219",
+   "P0031",
+   "P0246",
+   "P0063",
+   "P0041",
+   "P0065"
+  ],
+  "assessed": 41,
+  "excluded": 10,
+  "exclusion_reasons": {
+   "not_found": 10
+  },
+  "stop_reason": "every search strategy has been tried",
+  "partial": false
+ },
+ "scenarios": null,
+ "feedback": []
+}

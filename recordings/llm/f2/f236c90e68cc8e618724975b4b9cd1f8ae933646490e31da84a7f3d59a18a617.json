@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"rationales\":[{\"profile_id\":\"P0182\",\"rationale\":\"Meets Bengaluru location (\\\"Bengaluru\\\"), 4 years experience (\\\"4\\\"), and built a retrieval-augmented support assistant with LangChain, OpenAI APIs and pgvector, cutting ticket volume by 22%.\"},{\"profile_id\":\"P0015\",\"rationale\":\"Meets Bengaluru location (\\\"Bengaluru\\\"), 13 years experience (\\\"13\\\"), and built a Rust inference server and hand‑tuned CUDA kernels for LLM serving at 50k requests per second.\"},{\"profile_id\":\"P0250\",\"rationale\":\"Meets Bengaluru location (\\\"Bengaluru\\\"), 6 years experience (\\\"6\\\"), and built PyTorch models for parcel damage detection deployed on edge devices with TensorRT.\"},{\"profile_id\":\"P0247\",\"rationale\":\"Bengaluru location (\\\"Bengaluru\\\") and 5 years experience (\\\"5\\\") are confirmed; building ML/LLM‑powered features is unconfirmed, needs verification.\"},{\"profile_id\":\"P0007\",\"rationale\":\"Bengaluru, 3+ years experience, and ML/LLM‑powered feature building are all unconfirmed; require confirmation.\"},{\"profile_id\":\"P0001\",\"rationale\":\"Bengaluru, 3+ years experience, and ML/LLM‑powered feature building are all unconfirmed; require confirmation.\"},{\"profile_id\":\"P0232\",\"rationale\":\"Bengaluru, 3+ years experience, and ML/LLM‑powered feature building are all unconfirmed; require confirmation.\"}]}",
+  "tokens_in": 800,
+  "tokens_out": 866,
+  "stop": "complete"
+}

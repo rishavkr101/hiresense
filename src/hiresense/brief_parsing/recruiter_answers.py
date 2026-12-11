@@ -10,7 +10,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Final
 
-from hiresense.models import ParsedBrief, RequirementSource
+from hiresense.models import ParsedBrief, Requirement, RequirementKind, RequirementSource
 
 ANSWERS_HEADING: Final = "Recruiter's answers to the clarifying questions:"
 
@@ -30,16 +30,30 @@ def answers_start(text: str) -> int:
 
 
 def mark_clarification_sources(parsed: ParsedBrief, text: str) -> ParsedBrief:
-    """Requirements whose quote appears only in the answers came from a clarification."""
+    """Requirements whose quote appears only in the answers came from a clarification.
+
+    The recruiter stated those in answer to "what is required?", so one the parser filed as
+    merely inferred becomes a must-have (with the next free M id). Preferences stay as they
+    are: an answer can name a nice-to-have.
+    """
     start = answers_start(text)
     if start == len(text):
         return parsed
-    requirements = tuple(
-        requirement.model_copy(update={"source": RequirementSource.CLARIFICATION})
-        if requirement.source is RequirementSource.BRIEF
-        and requirement.source_quote
-        and text.find(requirement.source_quote) >= start
-        else requirement
-        for requirement in parsed.requirements
-    )
-    return parsed.model_copy(update={"requirements": requirements})
+    next_must = 1 + sum(r.kind is RequirementKind.MUST for r in parsed.requirements)
+    requirements: list[Requirement] = []
+    for requirement in parsed.requirements:
+        quote = requirement.source_quote
+        from_answers = bool(quote) and text.find(quote or "") >= start
+        if from_answers and requirement.kind is RequirementKind.INFERRED:
+            requirement = requirement.model_copy(
+                update={
+                    "id": f"M{next_must}",
+                    "kind": RequirementKind.MUST,
+                    "source": RequirementSource.CLARIFICATION,
+                }
+            )
+            next_must += 1
+        elif from_answers and requirement.source is RequirementSource.BRIEF:
+            requirement = requirement.model_copy(update={"source": RequirementSource.CLARIFICATION})
+        requirements.append(requirement)
+    return parsed.model_copy(update={"requirements": tuple(requirements)})

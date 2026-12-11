@@ -2000,7 +2000,7 @@
   {
    "profile_id": "P0171",
    "requirement_id": "B1-M3",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -2049,7 +2049,7 @@
   {
    "profile_id": "P0189",
    "requirement_id": "B1-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -2413,14 +2413,14 @@
   {
    "profile_id": "P0047",
    "requirement_id": "B3-M4",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0047",
    "requirement_id": "B3-M5",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -3029,7 +3029,7 @@
   {
    "profile_id": "P0197",
    "requirement_id": "B4-M6",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -3351,21 +3351,21 @@
   {
    "profile_id": "P0170",
    "requirement_id": "B5-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
   {
    "profile_id": "P0170",
    "requirement_id": "B5-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
   {
    "profile_id": "P0170",
    "requirement_id": "B5-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
@@ -3570,16 +3570,16 @@
   {
    "profile_id": "P0002",
    "requirement_id": "B1-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0002",
    "requirement_id": "B1-M5",
-   "system": "unknown",
+   "system": "met",
    "gold": "unknown",
-   "quote_exact": null
+   "quote_exact": true
   },
   {
    "profile_id": "P0063",
@@ -3612,7 +3612,7 @@
   {
    "profile_id": "P0063",
    "requirement_id": "B1-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
@@ -3670,12 +3670,12 @@
    "requirement_id": "B1-M3",
    "system": "met",
    "gold": "met",
-   "quote_exact": true
+   "quote_exact": false
   },
   {
    "profile_id": "P0068",
    "requirement_id": "B1-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -3815,9 +3815,9 @@
   {
    "profile_id": "P0189",
    "requirement_id": "B1-M4",
-   "system": "unknown",
+   "system": "met",
    "gold": "met",
-   "quote_exact": null
+   "quote_exact": true
   },
   {
    "profile_id": "P0189",
@@ -3850,14 +3850,14 @@
   {
    "profile_id": "P0223",
    "requirement_id": "B1-M4",
-   "system": "not_met",
+   "system": "met",
    "gold": "not_met",
-   "quote_exact": null
+   "quote_exact": true
   },
   {
    "profile_id": "P0223",
    "requirement_id": "B1-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -3920,7 +3920,7 @@
   {
    "profile_id": "P0249",
    "requirement_id": "B1-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4018,7 +4018,7 @@
   {
    "profile_id": "P0039",
    "requirement_id": "B2-M1",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4060,7 +4060,7 @@
   {
    "profile_id": "P0088",
    "requirement_id": "B2-M1",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4081,7 +4081,7 @@
   {
    "profile_id": "P0098",
    "requirement_id": "B2-M1",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4111,7 +4111,7 @@
    "requirement_id": "B2-M2",
    "system": "met",
    "gold": "met",
-   "quote_exact": true
+   "quote_exact": false
   },
   {
    "profile_id": "P0107",
@@ -4123,7 +4123,7 @@
   {
    "profile_id": "P0129",
    "requirement_id": "B2-M1",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "unknown",
    "quote_exact": null
   },
@@ -4144,7 +4144,7 @@
   {
    "profile_id": "P0191",
    "requirement_id": "B2-M1",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4167,7 +4167,7 @@
    "requirement_id": "B3-M1",
    "system": "met",
    "gold": "met",
-   "quote_exact": true
+   "quote_exact": false
   },
   {
    "profile_id": "P0047",
@@ -4179,19 +4179,19 @@
   {
    "profile_id": "P0047",
    "requirement_id": "B3-M3",
-   "system": "not_met",
-   "gold": "not_met",
-   "quote_exact": null
-  },
-  {
-   "profile_id": "P0047",
-   "requirement_id": "B3-M4",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0047",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0047",
    "requirement_id": "B3-M5",
    "system": "not_met",
    "gold": "not_met",
@@ -4228,7 +4228,7 @@
   {
    "profile_id": "P0051",
    "requirement_id": "B3-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4249,21 +4249,21 @@
   {
    "profile_id": "P0092",
    "requirement_id": "B3-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0092",
    "requirement_id": "B3-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0092",
    "requirement_id": "B3-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4307,7 +4307,7 @@
    "requirement_id": "B3-M1",
    "system": "met",
    "gold": "met",
-   "quote_exact": true
+   "quote_exact": false
   },
   {
    "profile_id": "P0113",
@@ -4319,21 +4319,21 @@
   {
    "profile_id": "P0113",
    "requirement_id": "B3-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0113",
    "requirement_id": "B3-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0113",
    "requirement_id": "B3-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4403,7 +4403,7 @@
   {
    "profile_id": "P0199",
    "requirement_id": "B3-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4419,7 +4419,7 @@
    "requirement_id": "B3-M2",
    "system": "met",
    "gold": "met",
-   "quote_exact": true
+   "quote_exact": false
   },
   {
    "profile_id": "P0204",
@@ -4482,7 +4482,7 @@
    "requirement_id": "B3-M1",
    "system": "met",
    "gold": "met",
-   "quote_exact": true
+   "quote_exact": false
   },
   {
    "profile_id": "P0248",
@@ -4494,7 +4494,7 @@
   {
    "profile_id": "P0248",
    "requirement_id": "B3-M3",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4508,7 +4508,7 @@
   {
    "profile_id": "P0248",
    "requirement_id": "B3-M5",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4550,7 +4550,7 @@
   {
    "profile_id": "P0046",
    "requirement_id": "B4-M6",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4571,28 +4571,28 @@
   {
    "profile_id": "P0057",
    "requirement_id": "B4-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0057",
    "requirement_id": "B4-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0057",
    "requirement_id": "B4-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0057",
    "requirement_id": "B4-M6",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4655,7 +4655,7 @@
   {
    "profile_id": "P0140",
    "requirement_id": "B4-M3",
-   "system": "not_met",
+   "system": "unknown",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4718,7 +4718,7 @@
   {
    "profile_id": "P0147",
    "requirement_id": "B4-M6",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4760,7 +4760,7 @@
   {
    "profile_id": "P0183",
    "requirement_id": "B4-M6",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4844,7 +4844,7 @@
   {
    "profile_id": "P0211",
    "requirement_id": "B4-M6",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4865,28 +4865,28 @@
   {
    "profile_id": "P0218",
    "requirement_id": "B4-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0218",
    "requirement_id": "B4-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0218",
    "requirement_id": "B4-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0218",
    "requirement_id": "B4-M6",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -4984,21 +4984,21 @@
   {
    "profile_id": "P0048",
    "requirement_id": "B5-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
   {
    "profile_id": "P0048",
    "requirement_id": "B5-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
   {
    "profile_id": "P0048",
    "requirement_id": "B5-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
@@ -5026,9 +5026,9 @@
   {
    "profile_id": "P0090",
    "requirement_id": "B5-M4",
-   "system": "met",
+   "system": "unknown",
    "gold": "unknown",
-   "quote_exact": true
+   "quote_exact": null
   },
   {
    "profile_id": "P0090",
@@ -5124,21 +5124,21 @@
   {
    "profile_id": "P0170",
    "requirement_id": "B5-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
   {
    "profile_id": "P0170",
    "requirement_id": "B5-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
   {
    "profile_id": "P0170",
    "requirement_id": "B5-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
@@ -5229,9 +5229,9 @@
   {
    "profile_id": "P0184",
    "requirement_id": "B5-M3",
-   "system": "unknown",
+   "system": "met",
    "gold": "not_met",
-   "quote_exact": null
+   "quote_exact": false
   },
   {
    "profile_id": "P0184",
@@ -5243,9 +5243,9 @@
   {
    "profile_id": "P0184",
    "requirement_id": "B5-M5",
-   "system": "unknown",
+   "system": "met",
    "gold": "not_met",
-   "quote_exact": null
+   "quote_exact": true
   },
   {
    "profile_id": "P0222",
@@ -5294,47 +5294,47 @@
    "requirement_id": "B5-M2",
    "system": "met",
    "gold": "met",
-   "quote_exact": true
+   "quote_exact": false
   },
   {
    "profile_id": "P0243",
    "requirement_id": "B5-M3",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   },
   {
    "profile_id": "P0243",
    "requirement_id": "B5-M4",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "unknown",
    "quote_exact": null
   },
   {
    "profile_id": "P0243",
    "requirement_id": "B5-M5",
-   "system": "unknown",
+   "system": "not_met",
    "gold": "not_met",
    "quote_exact": null
   }
  ],
  "baseline_usage": {
   "llm_calls": 53,
-  "tokens_in": 56779,
-  "tokens_out": 18224,
-  "cost_usd": 0.014789899999999998
+  "tokens_in": 36102,
+  "tokens_out": 36855,
+  "cost_usd": 0.03808071
  },
  "improved_usage": {
   "llm_calls": 14,
-  "tokens_in": 14546,
-  "tokens_out": 2327,
-  "cost_usd": 0.0026181000000000004
+  "tokens_in": 8955,
+  "tokens_out": 5408,
+  "cost_usd": 0.00679483
  },
  "conditions": {
-  "model": "claude-haiku-5-5",
-  "provider": "anthropic",
+  "model": "openai/gpt-oss-120b",
+  "provider": "openai_compatible",
   "llm_mode": "live",
   "machine": "Darwin arm64, Python 3.12.12",
-  "date": "2026-12-10"
+  "date": "2026-12-11"
  }
 }

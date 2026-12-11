@@ -1,0 +1,5340 @@
+{
+ "rules": [
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M5",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M2",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "not_met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M6",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "not_met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M2",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  }
+ ],
+ "improved": [
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M2",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "not_met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M6",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "not_met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M6",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M2",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M4",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  }
+ ],
+ "baseline": [
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0002",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0063",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0065",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M4",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0068",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0119",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0152",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0171",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0189",
+   "requirement_id": "B1-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0223",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0246",
+   "requirement_id": "B1-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M4",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0249",
+   "requirement_id": "B1-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0015",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0024",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0026",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0028",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M1",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0039",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0042",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M1",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M2",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0088",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M1",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0098",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0107",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0129",
+   "requirement_id": "B2-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0191",
+   "requirement_id": "B2-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0047",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M1",
+   "system": "not_met",
+   "gold": "met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M3",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0051",
+   "requirement_id": "B3-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M3",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M4",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0092",
+   "requirement_id": "B3-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0094",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0113",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0160",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0199",
+   "requirement_id": "B3-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0204",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0206",
+   "requirement_id": "B3-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0248",
+   "requirement_id": "B3-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0046",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0057",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0096",
+   "requirement_id": "B4-M6",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0140",
+   "requirement_id": "B4-M6",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0147",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0183",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M4",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0197",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M3",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M4",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M5",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0211",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M2",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M3",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M4",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0218",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M1",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M2",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0232",
+   "requirement_id": "B4-M6",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0020",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0048",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "unknown",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0090",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0101",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0110",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0170",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0172",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M3",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0179",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M3",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "not_met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0184",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M1",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": false
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M3",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M4",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0222",
+   "requirement_id": "B5-M5",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M1",
+   "system": "not_met",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M2",
+   "system": "met",
+   "gold": "met",
+   "quote_exact": true
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M3",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M4",
+   "system": "unknown",
+   "gold": "unknown",
+   "quote_exact": null
+  },
+  {
+   "profile_id": "P0243",
+   "requirement_id": "B5-M5",
+   "system": "unknown",
+   "gold": "not_met",
+   "quote_exact": null
+  }
+ ],
+ "baseline_usage": {
+  "llm_calls": 53,
+  "tokens_in": 56779,
+  "tokens_out": 16805,
+  "cost_usd": 0.014080399999999998
+ },
+ "improved_usage": {
+  "llm_calls": 14,
+  "tokens_in": 14546,
+  "tokens_out": 2317,
+  "cost_usd": 0.0026130999999999997
+ },
+ "conditions": {
+  "model": "claude-haiku-5-5",
+  "provider": "anthropic",
+  "llm_mode": "live",
+  "machine": "Darwin arm64, Python 3.12.12",
+  "date": "2026-12-11"
+ }
+}

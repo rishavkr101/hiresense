@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M5\",\"answer\":\"unsure\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Candidate built Kafka consumers, indicating experience with a distributed system but does not clearly show design or scaling work.\"}]}",
+  "tokens_in": 602,
+  "tokens_out": 387,
+  "stop": "complete"
+}

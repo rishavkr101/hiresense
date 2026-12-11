@@ -7,10 +7,11 @@ sentences against it), and drafts clarifying questions. Code then checks the ans
 - every requirement must quote the exact words of the brief it came from;
 - numbers must be consistent ("5-8 years": min 5, max 8; an either-or needs two options);
 - whether the brief is blocking is decided by a rule as well as by the model: with no
-  skill must-have there is nothing meaningful to search for, so the recruiter is asked.
+  must-have the evidence can be judged on (a skill, or described work such as "technical
+  recruiting" or "ships ML features to production") there is nothing meaningful to search
+  for, so the recruiter is asked; the model may also ask when the role itself is unclear.
   Once the recruiter has answered, the questions are settled: the brief goes ahead if it
-  has any must-have the evidence can be judged on (a skill, or other work such as "ships
-  ML features to production"), whatever the model's flag says; we never ask twice.
+  has such a must-have, whatever the model's flag says; we never ask twice.
 
 Anything the checks reject goes back to the model once; after that, the rule-based parser
 reads the brief instead.
@@ -103,6 +104,11 @@ Write clarifying questions only where the answer would change who is shortlisted
 blocking to true when the must-haves cannot be determined from the brief (for example, the
 role itself is unclear). Record assumptions you made instead of asking.
 
+A must-have needs the brief to name a skill, a tool or a concrete piece of work. Never
+invent one from a label of praise or a vague area ("a ninja developer", "a tech wizard",
+"someone to help with our cloud stuff"): those name no skill. If the brief names neither the
+role nor its core skills, write no skill must-haves, set blocking to true and ask.
+
 An exclusion ("pure reporting does not count", "no agency work") is never a requirement of
 its own: a profile can't show what someone doesn't do. Put it in the definition of the
 requirement it narrows.
@@ -173,24 +179,26 @@ class BriefParseTask(LLMTask[str, BriefDraft, ParsedBrief]):
         if problems:
             raise InvalidDraftError(problems)
 
-        if ANSWERS_HEADING in task_input:  # the recruiter has answered: never block on taste
-            blocking = not any(
-                r.is_must_have and r.category in JUDGED_FROM_EVIDENCE for r in requirements
-            )
-        else:
-            blocking = draft.blocking or not any(
-                r.is_must_have and r.category is RequirementCategory.SKILL for r in requirements
-            )
+        stated = mark_clarification_sources(
+            ParsedBrief(requirements=tuple(requirements)), task_input
+        )
+        requirements = list(stated.requirements)
+        searchable = any(
+            r.is_must_have and r.category in JUDGED_FROM_EVIDENCE for r in requirements
+        )
+        if ANSWERS_HEADING in task_input:  # the recruiter has answered: we never ask twice
+            blocking = not searchable
+        else:  # ask when the model finds the role unclear, or there is nothing to judge on
+            blocking = draft.blocking or not searchable
         questions = tuple(q.strip() for q in draft.clarifying_questions if q.strip())
         if blocking and not questions:
             questions = BLOCKING_QUESTIONS
-        parsed = ParsedBrief(
+        return ParsedBrief(
             requirements=tuple(requirements),
             clarifying_questions=questions,
             blocking=blocking,
             assumptions=tuple(a.strip() for a in draft.assumptions if a.strip()),
         )
-        return mark_clarification_sources(parsed, task_input)
 
     def fallback(self, task_input: str) -> ParsedBrief:
         return self._fallback_parser.parse(task_input)

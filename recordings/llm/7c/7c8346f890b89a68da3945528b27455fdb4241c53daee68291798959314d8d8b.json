@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M5\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile only mentions maintaining Java batch jobs for payroll processing, with no evidence of designing or implementing scalable distributed systems.\"}]}",
+  "tokens_in": 557,
+  "tokens_out": 187,
+  "stop": "complete"
+}

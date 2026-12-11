@@ -37,7 +37,7 @@ class LocationCheck:
         self, requirement: Requirement, candidate: NormalizedProfile
     ) -> RequirementAssessment:
         wanted = self._cities.cities_mentioned(requirement.text)
-        anywhere_in_country = self._cities.mentions_remote(requirement.text)
+        anywhere_in_country = self._cities.means_whole_country(requirement.text)
         location = candidate.location
         raw = candidate.profile.city
         quote = EvidenceQuote(quote=raw, source_field="city") if raw and raw.strip() else None

@@ -229,3 +229,26 @@ def test_a_preference_weight_raised_by_feedback_outweighs_another_preference() -
 
     assert order({}) == ["A", "B"]
     assert order({"P9": 2.0}) == ["B", "A"]
+
+
+def test_candidates_waiting_for_a_check_are_listed_apart_from_the_provisional_list() -> None:
+    unchecked = {
+        "M1": AssessmentRecord(
+            assessment=RequirementAssessment(
+                profile_id="P9", requirement_id="M1", verdict=Verdict.UNKNOWN
+            ),
+            decided_by=DecisionSource.UNCHECKED,
+        )
+    }
+    draft = BUILDER.build(
+        [JAVA],
+        {"P9": unchecked},
+        {"P9": NORMALIZER.normalize(CandidateProfile(id="P9", title="Engineer"))},
+        found_order=["P9"],
+        stop_reason="done",
+        partial=False,
+    )
+
+    assert draft.unchecked_ids == ("P9",)
+    assert draft.provisional == ()
+    assert draft.excluded == 0

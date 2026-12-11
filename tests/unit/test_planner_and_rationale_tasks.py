@@ -126,6 +126,22 @@ def test_a_quote_the_evidence_does_not_contain_is_refused() -> None:
         )
 
 
+def test_quoting_a_label_the_model_was_given_is_accepted() -> None:
+    texts = WRITER.interpret(
+        _draft(P1="Rust shown.", P2='Rust shown; "CUDA" is still "unconfirmed".'), ENTRIES
+    )
+
+    assert texts["P2"] == 'Rust shown; "CUDA" is still "unconfirmed".'
+
+
+def test_a_quote_with_a_different_hyphen_character_is_accepted() -> None:
+    entries = RationaleRequest((_entry("P1", "Hand-tuned CUDA kernels."),))
+
+    texts = WRITER.interpret(_draft(P1='Shown: "Hand\u2011tuned CUDA kernels".'), entries)
+
+    assert "P1" in texts
+
+
 def test_another_candidates_quote_is_refused() -> None:
     with pytest.raises(InvalidDraftError, match="P2"):
         WRITER.interpret(_draft(P1="Rust shown.", P2='"Built a Rust inference server."'), ENTRIES)

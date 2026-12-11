@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"option\":1,\"reason\":\"Since all search strategies are exhausted and only 1 candidate meets all must‑haves, asking the recruiter to make the published‑research requirement optional could add four more qualified candidates, the greatest gain.\"}",
+  "tokens_in": 772,
+  "tokens_out": 203,
+  "stop": "complete"
+}

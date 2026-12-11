@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Profile does not mention leading or managing a team.\"},{\"requirement_id\":\"M5\",\"answer\":\"unsure\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"No explicit reference to PCI-DSS knowledge despite payments platform work.\"},{\"requirement_id\":\"P2\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"Kubernetes is not mentioned in any job description.\"}]}",
+  "tokens_in": 803,
+  "tokens_out": 499,
+  "stop": "complete"
+}

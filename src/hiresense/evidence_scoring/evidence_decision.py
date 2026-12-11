@@ -6,8 +6,10 @@ The rules, in the order they are applied:
    - a team size the requirement names but the profile doesn't state → **unknown**;
      a stated size below it → **not met** (team too small);
    - years the requirement names ("2+ years managing") that the evidence's jobs don't
-     cover → **not met** when those jobs' dates are all valid, **unknown** when some are
-     missing;
+     cover → **unknown** when some of those jobs' dates are missing; **not met, not found**
+     when the profile's other described jobs could make up the gap (the shortfall rests on
+     wording the rules didn't recognise, so the second opinion may still confirm it);
+     otherwise **not met** (too few years);
    - otherwise **met**, quoting the best sentence (flagged "stale" if the most recent such
      job ended more than 5 years ago). Shown only in a self-assessing summary → **unknown**.
 2. **Not shown:**
@@ -65,9 +67,11 @@ def decide(findings: EvidenceFindings) -> Decision:
             findings.required_months is not None
             and findings.evidence_months < findings.required_months
         ):
-            if findings.evidence_dates_complete:
-                return decision(Verdict.NOT_MET, best, reason=NotMetReason.TOO_FEW_YEARS_DOING_IT)
-            return decision(Verdict.UNKNOWN, best)
+            if not findings.evidence_dates_complete:
+                return decision(Verdict.UNKNOWN, best)
+            if findings.described_months >= findings.required_months:
+                return decision(Verdict.NOT_MET, None, reason=NotMetReason.NOT_FOUND)
+            return decision(Verdict.NOT_MET, best, reason=NotMetReason.TOO_FEW_YEARS_DOING_IT)
         if best.in_work_text or best.action >= MODERATE_ACTION:
             stale = (AssessmentFlag.STALE,) if findings.stale else ()
             return decision(Verdict.MET, best, *stale)

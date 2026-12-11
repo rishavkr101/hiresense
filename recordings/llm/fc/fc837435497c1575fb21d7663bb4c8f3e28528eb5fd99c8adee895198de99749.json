@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The profile only mentions Java, REST APIs, and database work, with no mention of machine learning or LLM features.\"}]}",
+  "tokens_in": 763,
+  "tokens_out": 301,
+  "stop": "complete"
+}

@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Systems Administrator\",\"source_field\":\"jobs[0].title\",\"reason\":\"The title directly shows professional systems administration experience.\"},{\"requirement_id\":\"M4\",\"answer\":\"met\",\"quote\":\"Patched kernels, wrote systemd units and maintained iptables rules across 300 bare-metal servers.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The description references Linux kernel, systemd, and iptables, indicating Linux proficiency.\"}]}",
+  "tokens_in": 608,
+  "tokens_out": 459,
+  "stop": "complete"
+}

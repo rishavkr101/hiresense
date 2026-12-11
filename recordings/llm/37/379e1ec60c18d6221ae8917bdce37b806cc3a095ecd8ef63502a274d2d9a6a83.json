@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\n  \"checks\": [\n    {\n      \"requirement_id\": \"M3\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"The profile contains no description of managing a team of five or more engineers.\"\n    },\n    {\n      \"requirement_id\": \"M5\",\n      \"answer\": \"not_met\",\n      \"quote\": \"\",\n      \"source_field\": \"\",\n      \"reason\": \"There is no mention of PCI-DSS knowledge or related payment platform experience.\"\n    }\n  ]\n}",
+  "tokens_in": 727,
+  "tokens_out": 424,
+  "stop": "complete"
+}

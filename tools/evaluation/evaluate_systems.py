@@ -166,6 +166,7 @@ async def _improved(
         qualified=members + (draft.more_qualified_ids if draft else ()),
         shortlist=members,
         provisional=tuple(e.profile_id for e in draft.provisional) if draft else (),
+        unchecked=draft.unchecked_ids if draft else (),
         note="; ".join(notes) or (memory.stop_reason or ""),
     )
 
@@ -525,8 +526,8 @@ def _efficiency(runs: Sequence[Mapping[str, Any]]) -> dict[str, float]:
 def _system_run(run: Mapping[str, Any]) -> SystemRun:
     fields = SystemRun.__dataclass_fields__
     values = {k: v for k, v in run.items() if k in fields}
-    for key in ("assessed", "qualified", "shortlist", "provisional"):
-        values[key] = tuple(values[key])
+    for key in ("assessed", "qualified", "shortlist", "provisional", "unchecked"):
+        values[key] = tuple(values.get(key, ()))
     return SystemRun(**values)
 
 

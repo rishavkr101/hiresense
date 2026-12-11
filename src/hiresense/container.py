@@ -29,6 +29,7 @@ from hiresense.evidence_scoring import (
 from hiresense.llm import (
     AnthropicClient,
     ChatModelClient,
+    JsonMode,
     LLMGateway,
     OpenAICompatibleClient,
     PriceTable,
@@ -267,6 +268,10 @@ class Container:
             settings.llm_base_url,
             timeout_seconds=settings.llm_timeout_seconds,
             network_retries=settings.llm_network_retries,
+            json_mode=JsonMode(settings.llm_json_mode),
+            provider_order=tuple(
+                name.strip() for name in settings.llm_provider_order.split(",") if name.strip()
+            ),
         )
 
     @cached_property

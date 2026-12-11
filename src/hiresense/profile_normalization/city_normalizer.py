@@ -123,6 +123,14 @@ class CityNormalizer:
         key = _match_key(text)
         return any(pattern.search(key) for pattern in self._remote_patterns)
 
+    def means_whole_country(self, text: str) -> bool:
+        """Whether a location requirement accepts anywhere in the country: it says remote or
+        anywhere ("Pune or remote India"), or names the country and no city ("Based in
+        India"). "Bengaluru, India" names a city, so it means Bengaluru."""
+        if self.mentions_remote(text):
+            return True
+        return self.mentions_country(text) and not self.cities_mentioned(text)
+
     def mentions_country(self, text: str | None) -> bool:
         if text is None or self._country is None:
             return False

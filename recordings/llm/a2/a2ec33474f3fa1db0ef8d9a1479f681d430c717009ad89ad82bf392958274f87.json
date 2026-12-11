@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"met\",\"quote\":\"Administered 300 RHEL servers with Ansible and Bash scripting; incident commander for data-centre outages.\",\"source_field\":\"jobs[0].description\",\"reason\":\"The profile shows Systems Administrator work administering servers, satisfying a systems administration background.\"}]}",
+  "tokens_in": 567,
+  "tokens_out": 364,
+  "stop": "complete"
+}

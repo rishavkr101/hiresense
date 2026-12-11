@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"checks\":[{\"requirement_id\":\"M3\",\"answer\":\"not_met\",\"quote\":\"\",\"source_field\":\"\",\"reason\":\"The work history mentions only Java development, REST APIs, and database optimizations, with no evidence of building or shipping ML/LLM-powered features.\"}]}",
+  "tokens_in": 762,
+  "tokens_out": 284,
+  "stop": "complete"
+}

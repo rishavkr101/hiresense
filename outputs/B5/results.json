@@ -1,0 +1,722 @@
+{
+ "run_id": "run_e9de4c76c5264963881c9f0dd4c0c477",
+ "status": "saved",
+ "results": {
+  "members": [
+   {
+    "profile_id": "P0101",
+    "rank": 1,
+    "standing": "qualified",
+    "title": "Systems Administrator",
+    "city": "Chennai",
+    "strength": 0.2741242829056286,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "7",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "Systems Administrator",
+      "source_field": "jobs[0].title",
+      "decided_by": "llm_second_opinion"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "Patched kernels, wrote systemd units and maintained iptables rules across 300 bare-metal servers.",
+      "source_field": "jobs[0].description",
+      "decided_by": "llm_second_opinion"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "Wrote Python scripts to rotate logs and clean full disks.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M6",
+      "requirement": "Incident handling",
+      "quote": "First responder for production incidents and author of the incident reviews.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves met: 7 years experience (\"7\"), Linux admin (\"Patched kernels, wrote systemd units and maintained iptables rules across 300 bare-metal servers.\"), Python scripting (\"Wrote Python scripts to rotate logs and clean full disks.\"), incident response (\"First responder for production incidents and author of the incident reviews.\")"
+   },
+   {
+    "profile_id": "P0019",
+    "rank": 2,
+    "standing": "qualified",
+    "title": "DevOps Engineer",
+    "city": "Chennai",
+    "strength": 0.25050958902801684,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "5",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "DevOps Engineer",
+      "source_field": "jobs[0].title",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "Ran the on-call rotation for 40 Linux hosts;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "wrote Python and Bash automation;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M6",
+      "requirement": "Incident handling",
+      "quote": "Ran the on-call rotation for 40 Linux hosts;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves met: 5 years experience (\"5\"), Linux on\u2011call for 40 hosts (\"Ran the on-call rotation for 40 Linux hosts;\"), scripting (\"wrote Python and Bash automation;\"), incident handling (same evidence as Linux)."
+   },
+   {
+    "profile_id": "P0126",
+    "rank": 3,
+    "standing": "qualified",
+    "title": "Backend Engineer",
+    "city": "Chennai",
+    "strength": 0.029378888136996004,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "6",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "Backend Engineer",
+      "source_field": "jobs[0].title",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "diagnosed production incidents on Linux with strace and perf;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "wrote Go and shell tooling to automate rollbacks.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M6",
+      "requirement": "Incident handling",
+      "quote": "Primary on-call for the checkout service;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves met: 6 years experience (\"6\"), Linux troubleshooting (\"diagnosed production incidents on Linux with strace and perf;\"), scripting (\"wrote Go and shell tooling to automate rollbacks.\"), on\u2011call role (\"Primary on-call for the checkout service;\")."
+   },
+   {
+    "profile_id": "P0222",
+    "rank": 4,
+    "standing": "qualified",
+    "title": "Systems Administrator",
+    "city": "Chennai",
+    "strength": 0.0241882070532809,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Madras",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "9",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "Administered 300 RHEL servers with Ansible and Bash scripting; incident commander for data-centre outages.",
+      "source_field": "jobs[0].description",
+      "decided_by": "llm_second_opinion"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "Administered 300 RHEL servers with Ansible and Bash scripting;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "Administered 300 RHEL servers with Ansible and Bash scripting;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M6",
+      "requirement": "Incident handling",
+      "quote": "incident commander for data-centre outages.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves met: 9 years experience (\"9\"), Linux admin (\"Administered 300 RHEL servers with Ansible and Bash scripting;\"), scripting (same evidence), incident commander (\"incident commander for data-centre outages.\")."
+   },
+   {
+    "profile_id": "P0172",
+    "rank": 5,
+    "standing": "qualified",
+    "title": "Senior Site Reliability Engineer",
+    "city": "Chennai",
+    "strength": 0.00960516264814725,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "8",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "Lead incident management for a hosting platform serving 50k customers; built Linux capacity tooling in Python; cut MTTR by 45%.",
+      "source_field": "jobs[0].description",
+      "decided_by": "llm_second_opinion"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "built Linux capacity tooling in Python;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "built Linux capacity tooling in Python;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M6",
+      "requirement": "Incident handling",
+      "quote": "Lead incident management for a hosting platform serving 50k customers;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves met: 8 years experience (\"8\"), Linux tooling (\"built Linux capacity tooling in Python;\"), scripting (same evidence), incident leadership (\"Lead incident management for a hosting platform serving 50k customers;\")."
+   }
+  ],
+  "provisional": [
+   {
+    "profile_id": "P0137",
+    "rank": 1,
+    "standing": "provisional",
+    "title": "Systems Engineer",
+    "city": "Chennai",
+    "strength": 0.23964223696486195,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "Manage Linux web servers, write Bash and Python automation, and act as first responder for hosting incidents.",
+      "source_field": "jobs[0].description",
+      "decided_by": "llm_second_opinion"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "Manage Linux web servers, write Bash and Python automation, and act as first responder for hosting incidents.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "Manage Linux web servers, write Bash and Python automation, and act as first responder for hosting incidents.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M6",
+      "requirement": "Incident handling",
+      "quote": "Manage Linux web servers, write Bash and Python automation, and act as first responder for hosting incidents.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "3+ years experience"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Location confirmed (\"Chennai\"); background, Linux, scripting and incident handling confirmed, but 3+ years experience is unconfirmed \u2013 needs verification."
+   },
+   {
+    "profile_id": "P0020",
+    "rank": 2,
+    "standing": "provisional",
+    "title": "Backend Engineer",
+    "city": "Chennai",
+    "strength": 0.10985455701401409,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "5",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "Backend Engineer",
+      "source_field": "jobs[0].title",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "Built Java services deployed on Linux servers and wrote Bash scripts for deployments and log analysis.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "Built Java services deployed on Linux servers and wrote Bash scripts for deployments and log analysis.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Incident handling"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Location confirmed (\"Chennai\"), 5 years experience (\"5\"), relevant background and Linux/scripting confirmed, but incident handling is unconfirmed \u2013 verify on\u2011call experience."
+   },
+   {
+    "profile_id": "P0130",
+    "rank": 3,
+    "standing": "provisional",
+    "title": "DevOps Engineer",
+    "city": "Chennai",
+    "strength": 0.023724255096675605,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "4",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "DevOps Engineer",
+      "source_field": "jobs[0].title",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "Built Jenkins CI/CD pipelines and Python deployment scripts;",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M6",
+      "requirement": "Incident handling",
+      "quote": "took part in the on-call rotation and handled production incidents for the billing service.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Linux"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Location and 4 years experience confirmed (\"4\"), relevant background and scripting confirmed, but Linux experience is unconfirmed \u2013 need confirmation of Linux work."
+   },
+   {
+    "profile_id": "P0131",
+    "rank": 4,
+    "standing": "provisional",
+    "title": "Systems Engineer",
+    "city": "Chennai",
+    "strength": 0.006002519897120967,
+    "evidence": [
+     {
+      "requirement_id": "M1",
+      "requirement": "Location: Chennai",
+      "quote": "Chennai",
+      "source_field": "city",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M2",
+      "requirement": "3+ years experience",
+      "quote": "5",
+      "source_field": "years_experience",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M3",
+      "requirement": "Relevant background",
+      "quote": "Build and maintain Linux images for the internal build farm, with Bash scripts for provisioning.",
+      "source_field": "jobs[0].description",
+      "decided_by": "llm_second_opinion"
+     },
+     {
+      "requirement_id": "M4",
+      "requirement": "Linux",
+      "quote": "Build and maintain Linux images for the internal build farm, with Bash scripts for provisioning.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     },
+     {
+      "requirement_id": "M5",
+      "requirement": "Scripting",
+      "quote": "Build and maintain Linux images for the internal build farm, with Bash scripts for provisioning.",
+      "source_field": "jobs[0].description",
+      "decided_by": "rules"
+     }
+    ],
+    "unconfirmed": [
+     "Incident handling"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "Location and 5 years experience confirmed (\"5\"), Linux and scripting confirmed, but incident handling is unconfirmed \u2013 verify on\u2011call or incident response experience."
+   },
+   {
+    "profile_id": "P0001",
+    "rank": 5,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.06234719412317417,
+    "evidence": [],
+    "unconfirmed": [
+     "Location: Chennai",
+     "3+ years experience",
+     "Relevant background",
+     "Linux",
+     "Scripting",
+     "Incident handling"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves unconfirmed \u2013 location, experience, background, Linux, scripting and incident handling need verification."
+   },
+   {
+    "profile_id": "P0007",
+    "rank": 6,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.0014378749353804736,
+    "evidence": [],
+    "unconfirmed": [
+     "Location: Chennai",
+     "3+ years experience",
+     "Relevant background",
+     "Linux",
+     "Scripting",
+     "Incident handling"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves unconfirmed \u2013 location, experience, background, Linux, scripting and incident handling need verification."
+   },
+   {
+    "profile_id": "P0232",
+    "rank": 7,
+    "standing": "provisional",
+    "title": null,
+    "city": null,
+    "strength": 0.0,
+    "evidence": [],
+    "unconfirmed": [
+     "Location: Chennai",
+     "3+ years experience",
+     "Relevant background",
+     "Linux",
+     "Scripting",
+     "Incident handling"
+    ],
+    "preferences_met": [],
+    "flags": [],
+    "rationale": "All must\u2011haves unconfirmed \u2013 location, experience, background, Linux, scripting and incident handling need verification."
+   }
+  ],
+  "more_qualified_ids": [
+   "P0110",
+   "P0132"
+  ],
+  "unchecked_ids": [
+   "P0193",
+   "P0049",
+   "P0064",
+   "P0227",
+   "P0226",
+   "P0006",
+   "P0205",
+   "P0234",
+   "P0005",
+   "P0012",
+   "P0043",
+   "P0198",
+   "P0157",
+   "P0022",
+   "P0106",
+   "P0104",
+   "P0025",
+   "P0127",
+   "P0138",
+   "P0099",
+   "P0170"
+  ],
+  "assessed": 39,
+  "excluded": 4,
+  "exclusion_reasons": {
+   "not_found": 7,
+   "weak_wording": 3
+  },
+  "stop_reason": "every search strategy has been tried",
+  "partial": false
+ },
+ "scenarios": {
+  "requirement_id": "M3",
+  "requirement": "Relevant background",
+  "decision": "declined",
+  "strict": {
+   "name": "A: 'Relevant background' as a must-have",
+   "must_haves": [
+    "Location: Chennai",
+    "3+ years experience",
+    "Linux",
+    "Scripting",
+    "Incident handling",
+    "Relevant background"
+   ],
+   "qualified": [
+    "P0172",
+    "P0222",
+    "P0132",
+    "P0110",
+    "P0126",
+    "P0101",
+    "P0019"
+   ],
+   "provisional": [
+    "P0193",
+    "P0049",
+    "P0064",
+    "P0137",
+    "P0020",
+    "P0227",
+    "P0130",
+    "P0226",
+    "P0001",
+    "P0007",
+    "P0232",
+    "P0131",
+    "P0006",
+    "P0205",
+    "P0234",
+    "P0005",
+    "P0012",
+    "P0043",
+    "P0198",
+    "P0157",
+    "P0022",
+    "P0106",
+    "P0104",
+    "P0025",
+    "P0127",
+    "P0138",
+    "P0099",
+    "P0170"
+   ]
+  },
+  "relaxed": {
+   "name": "B: 'Relevant background' as a preference",
+   "must_haves": [
+    "Location: Chennai",
+    "3+ years experience",
+    "Linux",
+    "Scripting",
+    "Incident handling"
+   ],
+   "qualified": [
+    "P0172",
+    "P0193",
+    "P0222",
+    "P0064",
+    "P0132",
+    "P0110",
+    "P0126",
+    "P0101",
+    "P0019"
+   ],
+   "provisional": [
+    "P0049",
+    "P0137",
+    "P0020",
+    "P0227",
+    "P0130",
+    "P0226",
+    "P0001",
+    "P0007",
+    "P0232",
+    "P0131",
+    "P0006",
+    "P0205",
+    "P0234",
+    "P0005",
+    "P0012",
+    "P0043",
+    "P0198",
+    "P0157",
+    "P0022",
+    "P0106",
+    "P0104",
+    "P0025",
+    "P0127",
+    "P0138",
+    "P0099",
+    "P0170"
+   ]
+  },
+  "in_both": [
+   "P0172",
+   "P0222",
+   "P0132",
+   "P0110",
+   "P0126",
+   "P0101",
+   "P0019"
+  ],
+  "only_relaxed": [
+   "P0193",
+   "P0064"
+  ],
+  "trade_offs": [
+   {
+    "profile_id": "P0193",
+    "gives_up": "Relevant background",
+    "verdict": "unknown",
+    "reason": null
+   },
+   {
+    "profile_id": "P0064",
+    "gives_up": "Relevant background",
+    "verdict": "unknown",
+    "reason": null
+   }
+  ],
+  "summary": "With 'Relevant background' as a must-have, 7 qualify; as a preference, 9 do (2 more, each without confirmed evidence of it). The recruiter declined the change; the requirements stay as they were."
+ },
+ "feedback": []
+}

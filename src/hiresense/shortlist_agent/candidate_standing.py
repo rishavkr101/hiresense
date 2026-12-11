@@ -2,16 +2,19 @@
 
 - qualified: every must-have met.
 - provisional: nothing failed, something unknown. A person must look.
-- second opinion: the only failures are "not found" (the skill may be there in other words).
-  The LLM checks these: "met" raises the verdict; a confirmed "not met" is final; unchecked,
-  they become unknown, so the candidate is provisional.
+- second opinion: the only failures are "not found" (the skill may be there in other
+  words). The LLM checks these: "met" raises the verdict; a confirmed "not met" is final.
+  Absence alone never excludes anyone: candidates who show something of the role are
+  checked first (``shows_the_role``), the rest after them while the limit lasts.
+- unchecked: waiting for a second opinion that did not happen (the per-run limit ran out,
+  or no LLM). Reported on their own, not mixed into the provisional list.
 - excluded: a must-have failed for a reason the profile positively states (another city,
   too few years, only a related skill...). Final.
 """
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from enum import StrEnum
 
 from hiresense.models import (
@@ -27,6 +30,7 @@ class Standing(StrEnum):
     QUALIFIED = "qualified"
     PROVISIONAL = "provisional"
     SECOND_OPINION = "second_opinion"
+    UNCHECKED = "unchecked"
     EXCLUDED = "excluded"
 
 
@@ -43,7 +47,29 @@ def standing(must_haves: Sequence[Requirement], records: Iterable[AssessmentReco
         return Standing.SECOND_OPINION if still_open else Standing.EXCLUDED
     if all(r.assessment.verdict is Verdict.MET for r in assessed):
         return Standing.QUALIFIED
+    if any(r.decided_by is DecisionSource.UNCHECKED for r in assessed):
+        return Standing.UNCHECKED
     return Standing.PROVISIONAL
+
+
+_JUDGED_FROM_EVIDENCE = (RequirementCategory.SKILL, RequirementCategory.OTHER)
+
+
+def shows_the_role(
+    must_haves: Sequence[Requirement], records: Mapping[str, AssessmentRecord]
+) -> bool:
+    """Whether the profile shows something of the role: some skill or work must-have is met
+    or at least claimed. Such a "not found" is more likely a paraphrase than a different
+    profession, so it is checked first. A role defined by a single skill or piece of work
+    has nothing else to show it, so every candidate counts."""
+    judged = [r for r in must_haves if r.category in _JUDGED_FROM_EVIDENCE]
+    if len(judged) <= 1:
+        return True
+    return any(
+        (record := records.get(r.id)) is not None
+        and record.assessment.verdict is not Verdict.NOT_MET
+        for r in judged
+    )
 
 
 def _open_to_second_opinion(record: AssessmentRecord) -> bool:

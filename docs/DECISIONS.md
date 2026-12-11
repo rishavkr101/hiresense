@@ -855,3 +855,74 @@ repeated 3 times per brief; verdict accuracy is measured once over every holdout
 **Why.** The comparison should isolate how candidates are found and judged, state its
 conditions and run count, and let anyone re-render the report without spending anything.
 
+
+---
+
+## D44. Absence never excludes; the rules hand over to the LLM where wording varies
+
+**Decision.**
+- **One blocking rule for every brief.** The agent asks before searching only when the
+  model finds the role unclear, or no must-have can be judged from a profile. Described
+  work counts as well as named skills ("technical recruiting", "ships ML features"). The
+  default questions name no particular role.
+- **Second-opinion queue order.** A candidate kept out only by "not found" verdicts is
+  never excluded for that alone. Candidates who show something of the role (a skill or
+  work must-have met or claimed) are checked first, then the most promising.
+- **Unchecked candidates are listed separately.** Those the per-run limit doesn't reach
+  are reported in their own list, not mixed into the provisional list, so the provisional
+  list stays the real "maybe" pile.
+- **Requirements naming no known skill.** When the rules fall back to the requirement's
+  own words, all of them must appear. They can be in any form ("hired" or "hiring") and
+  spread over one job's description, but they can't be combined across different jobs.
+  "Android engineering" is not shown by "senior engineering roles"; "has hired engineers"
+  is shown by "Leading 6 engineers… grew the team through hiring".
+- **Weak wording must qualify the mention.** It counts only when it sits right before the
+  mention ("familiar with Rust"), not elsewhere in the sentence ("the learning app…
+  working in Kotlin").
+- **Missing years may be a wording gap.** When the jobs using the requirement's words are
+  too short, but the profile's other described jobs could cover the years, the verdict is
+  "not found" rather than "too few years". The second opinion can then read those jobs.
+
+**Why.** The rules are precise but literal. Wherever a profile can say the same thing in
+other words, a verdict built only on the rules not recognising the wording must stay open
+for the LLM to check, never become a final exclusion. Briefs outside the evaluation set
+(a recruiter role, a vague mobile brief) showed where that line had been drawn too
+tightly. On the tune labels, the rules' verdicts are unchanged.
+
+**Next step (not built).** The remaining gap is translation. The LLM writes requirements
+in the recruiter's words, while the rules match a fixed vocabulary. The parser could also
+write, once per brief, the evidence terms for each must-have ("Android engineering" →
+android, kotlin, jetpack, play store). Code would filter out generic words and show the
+terms in the trace. The rules would then match those terms deterministically, and the
+second opinion would remain the safety net for wording neither anticipated.
+
+---
+
+## D45. Any OpenAI-compatible host, and who decides when the search ends
+
+**Provider.** The reported runs use `openai/gpt-oss-120b`, served by Groq through
+OpenRouter: an open model on a fast host, with strict JSON-schema output, at about $0.009
+per run. The OpenAI-compatible adapter gained two optional settings:
+- `LLM_PROVIDER_ORDER` (OpenRouter only) names the hosts allowed to serve the model, with
+  no fallback to others, so the speed and price measured are the ones chosen.
+- `LLM_JSON_MODE=json_object` serves models whose host offers only plain JSON mode: the
+  schema goes into the instructions, and the gateway's validation and single repair
+  attempt apply exactly as for strict schemas.
+
+Claude Haiku 5.5 was evaluated too (`reports/evaluation_haiku/`); the design holds on both.
+
+**Finishing is not on the planner's menu while searching is open.** When too few qualify
+and a broader rung hasn't been tried, stopping can only return a thinner list. The planner
+still chooses among the searches, and diminishing returns end the search through the stall
+rule. Once searching is exhausted, finishing and the must-have proposal are offered as
+before.
+
+**What the recruiter states in an answer is a must-have.** A requirement quoted from the
+recruiter's answers to the clarifying questions answers "what is required?", so one the
+parser filed as merely inferred becomes a must-have. Preferences stay preferences.
+
+**Rationale quotes.** The quote check accepts the labels the model was shown about that
+candidate (a requirement, a flag, "unconfirmed"), which state no fact about the profile,
+and treats hyphen and dash variants as the same character. Quoted profile facts must still
+be copied exactly.
+

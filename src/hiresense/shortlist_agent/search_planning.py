@@ -11,10 +11,12 @@ Rules decide what is *allowed*; a planner chooses among it. Each round:
      so new ids alone never dwindle;
    - open: searching can still help.
 2. ``RuleBasedPlanner.menu`` lists the valid moves with a reason each, and the rules' own
-   choice. Open: another page of the same strategy (only after a full, useful page), any
-   rung not yet tried, or finish. Exhausted: finish, or, once per run and only when too few
-   qualify, propose turning one must-have into a preference: a request to the recruiter,
-   never applied without their approval.
+   choice. Open: another page of the same strategy (only after a full, useful page) or any
+   rung not yet tried. Finishing is not offered while searching is open: too few qualify,
+   and a broader search hasn't been tried yet, so stopping would only return a thinner list.
+   Diminishing returns end the search through the stall rule instead. Exhausted: finish,
+   or, once per run and only when too few qualify, propose turning one must-have into a
+   preference: a request to the recruiter, never applied without their approval.
 3. The LLM planner may pick any option on the menu instead (planner_task.py); code accepts
    nothing that is not on it, and the rules' choice stands whenever the LLM can't answer.
 
@@ -179,7 +181,7 @@ class RuleBasedPlanner:
             )
         for following in LADDER[memory.strategy_index + 1 :]:
             searches.append(NextStep(NextStepKind.SEARCH, following, _why_change(last, following)))
-        options = (*searches, finish)
+        options = tuple(searches) or (finish,)
         return PlanningMenu(state, options, options[0])
 
     def _proposals(

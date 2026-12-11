@@ -22,6 +22,8 @@ NO_ACTION = 0.0
 
 # A negation this many tokens before a mention negates it ("no production Kafka").
 _NEGATION_WINDOW = 3
+# How far before a mention weak wording still qualifies it ("assisted the team with Kafka").
+_WEAK_WINDOW = 5
 
 
 class _LexiconFile(BaseModel):
@@ -72,6 +74,10 @@ class EvidenceLexicon:
 
     def is_weak(self, tokens: Sequence[str]) -> bool:
         return contains_any(tokens, self._weak)
+
+    def is_weak_before(self, tokens: Sequence[str], mention_index: int) -> bool:
+        """Whether weak wording appears shortly before the token at ``mention_index``."""
+        return self.is_weak(tokens[max(0, mention_index - _WEAK_WINDOW) : mention_index])
 
     def is_negated(self, tokens: Sequence[str], mention_index: int) -> bool:
         """Whether a negation word appears shortly before the token at ``mention_index``."""

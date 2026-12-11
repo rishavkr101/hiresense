@@ -1,208 +1,152 @@
 # HireSense
 
-An agentic AI shortlist service. Give it a hiring brief; it searches candidate profiles,
-judges each must-have against evidence quoted from the profile, and recommends a shortlist
-**for human approval**.
+An agentic shortlisting service. A recruiter describes a role in plain words. HireSense
+asks questions when the brief is unclear, searches candidate profiles, judges every
+must-have against evidence quoted word for word from the profile, adapts its search when
+results are thin, and recommends a shortlist **that is saved only after the recruiter
+approves it**.
 
-> Work in progress: being built in phases. Done so far: project setup, dataset, answer key,
-> retrieval, evidence scorer, cross-encoder reranker, storage and run trace, LLM gateway
-> (brief parsing and second opinion), MCP server with an approval-gated save, an
-> independent MCP client, the agent loop (search, adapt, propose a must-have change for
-> approval when a brief is hard to fill, assess, draft a shortlist for approval), and the
-> HTTP API.
+- **The agent reaches candidate data only through an MCP server.** The server itself
+  refuses to save a shortlist without the recruiter's single-use approval token.
+- **Verdicts are made by code, not by the LLM.** The LLM reads the brief, chooses the next
+  search move, checks skills described in other words, writes rationales and reads
+  feedback. It can never exclude a candidate.
+- **Every step is traced,** with its decision, tokens, cost and latency. Every "met"
+  cites its exact source.
 
-## Setup (no credentials needed)
+**Measured on held-out labels** against an LLM-first baseline (both live on
+`gpt-oss-120b` served by Groq, [`reports/evaluation.md`](reports/evaluation.md)):
 
-Requires [uv](https://docs.astral.sh/uv/). It installs Python 3.12 automatically if missing.
-
-```bash
-uv sync          # create .venv and install dependencies
-uv run pytest    # run the test suite
-```
-
-Runs and their traces are kept in a SQLite file (`.data/hiresense.db`, created on first
-use; no database server needed).
-
-By default the service runs in **mock mode** (`LLM_MODE=mock`) and makes no LLM calls.
-Two small local models run on CPU with no API key: an embedding model for semantic search
-(all-MiniLM-L6-v2, ~90 MB) and a cross-encoder for reranking (ms-marco-MiniLM-L-6-v2,
-~80 MB). Both are downloaded once into `.cache/models` on first use. If one can't be
-downloaded, the system falls back (a built-in offline embedder; retrieval order instead of
-reranking) and logs it. Tests never download them.
-
-LLM modes (`LLM_MODE`):
-
-| Mode | What happens | Needs |
+| | Baseline | HireSense |
 |---|---|---|
-| `mock` (default) | No LLM: rule-based fallbacks for every LLM task | nothing |
-| `replay` | Recorded model replies only, from `LLM_CACHE_DIR` | nothing |
-| `live` | Recorded replies first, then the provider | `LLM_API_KEY` |
+| Good candidates found and judged qualified | 60% | **90%** |
+| Shortlisted candidates who are good | 72% | **100%** |
+| "Met" verdicts backed by an exact quote | 64% | **100%** |
+| Cost per run | $0.0151 | **$0.0088 (42% less)** |
 
-To go live, copy `.env.example` to `.env` and set `LLM_MODE=live` and `LLM_API_KEY`. The
-provider is switchable: `LLM_PROVIDER=anthropic` (default) or `openai_compatible` with
-`LLM_BASE_URL` (Groq, OpenAI...). Every model used must have a price in
-`config/prices.yaml`.
+How it is built and why: [`ENGINEERING_NOTE.md`](ENGINEERING_NOTE.md). Each design
+decision is recorded with its reason in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
-## MCP server and an independent client
+## Quick start (about 10 minutes, no credentials)
 
-Candidate data is reached only through three MCP tools: `search_profiles`, `read_profile`
-and `save_shortlist`. Saving is refused unless it carries the recruiter's approval token
-for exactly that shortlist; the check is inside the server.
+Requires [uv](https://docs.astral.sh/uv/), which installs Python 3.12 if needed.
 
 ```bash
-uv run python -m hiresense.mcp_server              # serve the tools over stdio
-uv run python -m tools.mcp_client_demo             # independent client: list, search, read,
-                                                   # and the approval gate in action
-uv run python -m tools.mcp_client_demo --hashing   # the same, without the embedding model
+uv sync                                  # install
+uv run pytest                            # the test suite
+uv run python -m tools.run_all_briefs    # the agent on all five briefs, no LLM calls
 ```
 
-Any MCP client can launch the server with the command `uv run python -m hiresense.mcp_server`
-from the repository folder.
+This runs in **mock mode**: every LLM task falls back to a rule-based version, so the
+whole flow works offline with no key. Two small local models (an embedding model and a
+cross-encoder, about 170 MB together) are downloaded once on first use. Add `--hashing` to
+skip the download.
+
+**To replay the recorded live runs with no key:**
+
+```bash
+uv run python -m tools.generate_final_outputs --replay --output-dir /tmp/replayed
+```
+
+## Running live
+
+Copy `.env.example` to `.env`, set `LLM_MODE=live`, and choose a provider:
+
+| Provider | Settings |
+|---|---|
+| Any OpenAI-compatible API. Tested: gpt-oss-120b served by Groq, through OpenRouter | `LLM_PROVIDER=openai_compatible`, `LLM_BASE_URL=https://openrouter.ai/api/v1`, `LLM_MODEL=openai/gpt-oss-120b`, `LLM_PROVIDER_ORDER=Groq`, `LLM_API_KEY=...` |
+| Anthropic | `LLM_PROVIDER=anthropic`, `LLM_MODEL=claude-haiku-5-5` (or another Claude model), `LLM_API_KEY=...` |
+
+Every model must have a price in `config/prices.yaml`. The gateway prices every call and
+refuses one that could break the run's budget (`MAX_TOKENS_PER_RUN`,
+`MAX_COST_USD_PER_RUN`).
+
+| `LLM_MODE` | What happens | Needs |
+|---|---|---|
+| `mock` | No LLM: rule-based fallbacks | nothing |
+| `replay` | Recorded replies only | nothing |
+| `live` | The provider, with replies recorded | `LLM_API_KEY` |
+
+## What to look at
+
+| | Where |
+|---|---|
+| One live run per brief, each showing a required behaviour (clarifying, adapting, the hard-to-fill trade-off, feedback, failure recovery) | [`outputs/`](outputs/README.md) |
+| Baseline vs HireSense on the held-out labels: quality, cost, latency, safety | [`reports/evaluation.md`](reports/evaluation.md) |
+| Briefs the system had never seen, run once | [`reports/unseen_briefs.md`](reports/unseen_briefs.md) |
+| The dataset and how it was made | [`data/DATASET.md`](data/DATASET.md) |
+| The answer key: rubric, labels, how they were made | [`labels/`](labels/LABELLING_NOTES.md) |
 
 ## HTTP API
 
 ```bash
-uv run python -m hiresense.api                     # http://127.0.0.1:8000, docs at /docs
+uv run python -m hiresense.api           # http://127.0.0.1:8000, interactive docs at /docs
 ```
 
 | Method and path | What it does |
 |---|---|
-| `POST /runs` | Start a run from `{"brief_text": ..., "brief_id": ...}`; works until the run pauses |
-| `GET /runs/{id}` | Status, requirements, open questions or proposal, cost, next actions |
-| `POST /runs/{id}/clarify` | Answer the clarifying questions; the run continues |
-| `POST /runs/{id}/requirements/approve` | `{"approve": true}` or `false` for a proposed must-have change |
-| `POST /runs/{id}/refine` | Feedback on the draft, e.g. `{"feedback": "Reject P0042, Kafka too shallow"}`; re-ranks |
-| `POST /runs/{id}/approve` | Approve the draft; it is saved through the MCP profile server |
-| `POST /runs/{id}/reject` | Reject the draft with `{"reason": ...}` |
-| `GET /runs/{id}/results` | Shortlist and provisional list, with evidence and rationales; the scenario comparison and the feedback given |
+| `POST /runs` | Start a run from `{"brief_text": ...}`. It works until the run pauses for the recruiter. |
+| `GET /runs/{id}` | Status, requirements, open questions or proposal, cost, allowed next actions |
+| `POST /runs/{id}/clarify` | Answer the clarifying questions |
+| `POST /runs/{id}/requirements/approve` | Approve or decline a proposed must-have change |
+| `POST /runs/{id}/refine` | Feedback on the draft, e.g. `{"feedback": "Drop P0042, prefer fintech"}` |
+| `POST /runs/{id}/approve` | Approve the draft; it is saved through the MCP server |
+| `POST /runs/{id}/reject` | Reject the draft, with a reason |
+| `GET /runs/{id}/results` | The shortlist and provisional list with quoted evidence and rationales, the scenario comparison, and the feedback given |
 | `GET /runs/{id}/trace` | Every step, as JSON or JSONL (`?format=jsonl`) |
 
-Every write accepts an `Idempotency-Key` header: repeating a request returns the first
-response (header `Idempotent-Replayed: true`) instead of running it again.
+Every write accepts an `Idempotency-Key` header. A repeated request returns the first
+response instead of running again.
+
+## MCP server
+
+The three tools (`search_profiles`, `read_profile`, `save_shortlist`) are served over
+stdio:
 
 ```bash
-curl -X POST localhost:8000/runs -H 'Content-Type: application/json' \
-     -H 'Idempotency-Key: b5-1' -d '{"brief_text": "Site Reliability Engineer, Chennai, 3+ years..."}'
-curl -X POST localhost:8000/runs/RUN_ID/approve
+uv run python -m hiresense.mcp_server
+uv run python -m tools.mcp_client_demo   # an independent client: the tools and the approval gate
 ```
 
-## The agent on all five briefs
+## Reproducing the results
 
 ```bash
-uv run python -m tools.run_all_briefs             # mock mode: no LLM calls, no credentials
-uv run python -m tools.run_all_briefs --hashing   # the same, without the embedding model
-uv run python -m tools.run_all_briefs --live      # the LLM settings in .env (costs money)
-```
-
-It starts the MCP server as its own process, runs each brief until it pauses for the
-recruiter, answers B2's clarifying questions with the scripted answers, approves B4's
-proposed must-have change (`--decline-changes` declines it), and prints each run's
-strategy changes, stop reason, shortlist and provisional list, next to the answer key's
-grades. For B4 it also prints the scenario comparison: who qualifies with "published
-research" as a must-have and as a preference, and what each extra candidate gives up.
-
-Scripted recruiter feedback re-ranks a draft (`{first}` is the first shortlisted id):
-
-```bash
-uv run python -m tools.run_all_briefs --brief B1 \
-    --feedback "B1=Reject {first}, Kafka too shallow. Prefer product companies."
-```
-
-### Recruiter feedback is not model learning
-
-Feedback changes **this run's state only**: who is dropped or demoted, how much each
-preference counts, one extra search, or a proposed must-have change (which still needs
-approval). It is stored with its effect (`feedback` table, the trace's `apply_feedback`
-step). No model or weight is updated, and a new run of the same brief starts without it.
-Learning from feedback would be a separate, deliberate step: adding it to the labels and
-re-checking the rules and thresholds offline, measured on the holdout before release.
-
-## Development checks
-
-```bash
-uv run ruff check .      # lint
-uv run ruff format .     # format
-uv run mypy              # strict type check
+uv run python -m tools.evaluation.evaluate_systems --live    # baseline vs HireSense
+uv run python -m tools.evaluation.check_unseen_briefs --live # unseen briefs
+uv run python -m tools.generate_final_outputs --live         # outputs/ and recordings/llm/
+uv run python -m tools.evaluation.measure_evidence_scorer    # rules vs keyword baseline (tune labels)
+uv run python -m tools.dataset_generation.build_dataset      # rebuild data/ (deterministic)
 ```
 
 ## Layout
 
 ```
-config/                     data-driven settings: cities, search and skill vocabulary, evidence
-                            words, injection patterns
-docs/DECISIONS.md           design decisions and their reasons
-data/                       profiles, briefs, generation manifest; see data/DATASET.md
-labels/                     the answer key: rubric, 160 labels, tune/holdout split;
-                            see labels/LABELLING_NOTES.md
+config/                  data, not code: cities, skill vocabulary, evidence words, prices
 src/hiresense/
-  settings.py               typed settings from environment variables (the only place env is read)
-  container.py              the one place that builds and wires all components
-  clock.py                  the current time, replaceable in tests
-  models/                   core data models and their validation rules
-  data_loading/             reading profiles.json and briefs.json, tolerating messy records
-  profile_normalization/    canonical city, dated job history, data-quality flags
-  retrieval/                hybrid search: BM25 keyword + embedding search, fused (RRF)
-  evidence_scoring/         met / not met / unknown per must-have, with an exact quote and the
-                            reason for any "not met": the rubric as code (no LLM, no weights)
-  ranking/                  cross-encoder: orders candidates and second-opinion cases by meaning
-  llm/                      the LLM gateway: provider adapters, prices, recorded replies, repair,
-                            budget check, fallback
-  brief_parsing/            brief -> requirements (LLM task, and a rule-based parser as fallback)
-  second_opinion/           the LLM's check of "not found" must-haves (can only raise a verdict)
-  profile_tools/            search, read, save: the only operations on candidate data
-  mcp_server/               those three as MCP tools (python -m hiresense.mcp_server, stdio)
-  mcp_client/               the agent's MCP client: timeout, retries, one trace step per call
-  shortlist_agent/          the agent: a saved state machine; strategy ladder, stopping rules,
-                            the LLM planner choosing from the rules' menu, must-have changes
-                            for approval, second-opinion routing, the lists and rationales
-  api/                      the HTTP API (FastAPI): python -m hiresense.api
-  storage/                  SQLite: runs, requirements, verdicts, approvals, shortlists,
-                            idempotency keys (the only SQL)
-  tracing/                  recording each agent step (tokens, cost, latency), JSONL export
-  safety/                   detecting instructions hidden in profile text
-  evaluation/               the answer key's models and checks, ranking metrics
-tools/dataset_generation/   builds data/ (a development tool, not part of the service)
-tools/labelling/            selects profiles to label, checks and splits labels
-tools/evaluation/           measurements against the answer key, written to reports/
-tools/run_all_briefs.py     the agent on all five briefs
-tools/mcp_client_demo.py    an independent MCP client: the tools and the approval gate
-tests/
-  unit/                     fast tests, one behaviour each
-  integration/              checks across modules, e.g. the committed dataset
+  api/                   HTTP API (FastAPI)
+  shortlist_agent/       the agent: a saved state machine; strategy ladder, planner,
+                         second-opinion routing, feedback, scenario comparison
+  brief_parsing/         brief -> requirements (LLM task, with a rule-based fallback)
+  evidence_scoring/      met / not met / unknown per must-have, with an exact quote
+  second_opinion/        the LLM's check of skills described in other words
+  ranking/               cross-encoder ordering
+  retrieval/             hybrid search: BM25 + embeddings
+  llm/                   the gateway: providers, prices, budget, repair, fallback, recordings
+  mcp_server/            the profile tools over MCP
+  mcp_client/            the agent's MCP client: timeouts, retries, tracing
+  profile_tools/         search, read, save: the only operations on candidate data
+  storage/               SQLite repositories (the only SQL)
+  tracing/               the step-by-step trace
+  safety/                detecting instructions hidden in profiles
+  models/                data models and their validation
+  profile_normalization/ cities, dated job history, data-quality flags
+  settings.py            typed settings; container.py wires everything
+tools/                   dataset generation, labelling, evaluation, demos
+tests/                   unit and integration tests
 ```
 
-Regenerate the dataset (deterministic):
+## Development
 
 ```bash
-uv run python -m tools.dataset_generation.build_dataset
-```
-
-Rebuild the labelling selection, then check and split labels written by the labeller
-(see `labels/LABELLING_NOTES.md` for the full process):
-
-```bash
-uv run python -m tools.labelling.select_profiles --packet-dir PACKET_DIR
-uv run python -m tools.labelling.finalize_labels --packet-dir PACKET_DIR
-uv run python -m tools.labelling.compare_with_manifest
-```
-
-Measure retrieval against the tune labels (writes `reports/retrieval.md`):
-
-```bash
-uv run python -m tools.evaluation.measure_retrieval
-```
-
-Measure the evidence scorer against the keyword baseline, and the cross-encoder reranker
-(write `reports/evidence_scorer.md` and `reports/reranker.md`):
-
-```bash
-uv run python -m tools.evaluation.measure_evidence_scorer
-uv run python -m tools.evaluation.measure_reranker
-```
-
-Label profiles added in a later dataset revision, without touching existing labels:
-
-```bash
-uv run python -m tools.labelling.label_additions prepare --packet-dir PACKET_DIR
-uv run python -m tools.labelling.label_additions finalize --packet-dir PACKET_DIR
+uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest
 ```

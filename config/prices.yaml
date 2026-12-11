@@ -14,3 +14,9 @@ models:
   # Groq. Reported price as of 2026-12-01 (up from 0.15 / 0.60); not yet confirmed on
   # groq.com. The higher figure is used so the budget errs on the safe side.
   openai/gpt-oss-120b: {input: 0.33, output: 0.71}
+
+  # OpenRouter (OpenAI-compatible). Source: openrouter.ai/api/v1/models, checked 2026-12-11.
+  qwen/qwen4-35b-a3b: {input: 0.024, output: 0.144}
+  # Served by Groq through OpenRouter (LLM_PROVIDER_ORDER=Groq): Groq's own price, checked
+  # 2026-12-11 on openrouter.ai.
+  meta-llama/llama-3.3-70b-instruct: {input: 0.59, output: 0.79}

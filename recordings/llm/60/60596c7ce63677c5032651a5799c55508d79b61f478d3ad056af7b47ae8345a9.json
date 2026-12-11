@@ -1,0 +1,8 @@
+{
+  "provider": "openai_compatible",
+  "model": "openai/gpt-oss-120b",
+  "text": "{\"option\":2,\"reason\":\"Only one qualified was found despite many usable candidates, so we should broaden the search with synonyms to increase qualified hits.\"}",
+  "tokens_in": 651,
+  "tokens_out": 260,
+  "stop": "complete"
+}
